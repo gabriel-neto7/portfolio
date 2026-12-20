@@ -35,8 +35,8 @@ test('um único h1, frase central no topo e link de pular para o conteúdo', () 
     assert.equal((h.match(/<h1/g) || []).length, 1);
     assert.match(h, /class="pular" href="#conteudo"/);
   }
-  assert.match(paginas.pt, /Dev full stack em formação\. Entreguei o site de um cliente real/);
-  assert.match(paginas.en, /Full stack developer in training\. I shipped a website for a real client/);
+  assert.match(paginas.pt, /Dev full stack em formação\. Estou fazendo o site de um cliente real/);
+  assert.match(paginas.en, /Full stack developer in training\. I'm building a website for a real client/);
 });
 
 test('sem script ou estilo embutido, sem formulário, sem recurso de fora', () => {
