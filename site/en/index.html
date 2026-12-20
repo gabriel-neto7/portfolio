@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Vicente Neto | Full stack developer in training</title>
+  <meta name="description" content="Full stack developer in training. I shipped a website for a real client and I'm building Throttle, a rate-limiting API in Python.">
+  <link rel="alternate" hreflang="pt-BR" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/fila.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+
+  <header class="topo">
+    <nav class="nav" aria-label="Sections">
+      <a href="#projetos">Projects</a>
+      <a href="#ia">How I work with AI</a>
+      <a href="#antes">Before code</a>
+      <a href="#contato">Contact</a>
+    </nav>
+    <a class="idioma" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="nome">
+      <div class="abertura-texto">
+        <h1 id="nome">Gabriel Vicente Neto</h1>
+        <p class="manchete">Full stack developer in training. I shipped a website for a real client and I'm building Throttle, a rate-limiting API in Python.</p>
+        <p class="linha-fila">At the counter of Poupatempo, São Paulo's public service center, I manage lines of people. In Throttle, I manage lines of requests.</p>
+        <ul class="links">
+          <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
+          <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <figure class="fila" data-fila
+        data-texto-pausar="Pause" data-texto-continuar="Resume" data-texto-rodar="Run demo">
+        <figcaption>
+          <strong>Throttle's sliding window.</strong>
+          Up to 5 requests every 6 seconds. Anything beyond that waits.
+        </figcaption>
+        <div class="trilho" aria-hidden="true">
+          <div class="janela"><span>last 6 s</span></div>
+          <span class="raia raia-liberada">allowed</span>
+          <span class="raia raia-espera">waiting</span>
+        </div>
+        <p class="placar">
+          <span>Allowed <b data-liberadas>0</b></span>
+          <span>Waiting (HTTP 429) <b data-bloqueadas>0</b></span>
+        </p>
+        <div class="controles">
+          <button type="button" data-acao="rajada">Send 8 at once</button>
+          <button type="button" data-acao="pausar" aria-pressed="false">Pause</button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="projetos" class="secao" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projects</h2>
+
+      <article class="caso">
+        <h3>Website for Sudeste Montagens e Estruturas Metálicas</h3>
+        <p class="estado">Real client, a steel structures company in Pradópolis, Brazil. The test page is live; the final version is waiting on the owners' answers.</p>
+        <img class="print" src="../img/sudeste-640.webp" srcset="../img/sudeste-640.webp 640w, ../img/sudeste-1280.webp 1280w" sizes="(min-width: 60rem) 40rem, 100vw" width="640" height="358" alt="Top of the Sudeste website: a photo of a warehouse with a steel roof next to the headline about manufacturing and assembling steel structures, in navy blue.">
+        <dl class="ficha">
+          <dt>Problem</dt>
+          <dd>The company only had an old website and no Google profile. People looking for steel structures in the area couldn't find Sudeste.</dd>
+          <dt>What I did</dt>
+          <dd>I agreed the brief with the owners, kept the visual identity from their own presentation and grouped the job photos by type of service. The quote request builds the message and opens WhatsApp, without storing anyone's data.</dd>
+          <dt>Result</dt>
+          <dd>43 automated tests, a check for known vulnerabilities (CVEs) before every release, and a mobile Lighthouse score of 98 for performance, 100 for accessibility and 100 for best practices.</dd>
+          <dt>Stack</dt>
+          <dd>HTML, CSS and JavaScript with no framework, tests with the Node.js test runner, Cloudflare Workers.</dd>
+          <dt>My part and the AI's</dt>
+          <dd>The code was written with Claude Code. I set the scope, the security rules and what went in or stayed out, reviewed every delivery and turned down what didn't fit.</dd>
+        </dl>
+        <p class="acoes"><a href="https://sudeste-site.gabrielneto-prod.workers.dev/">See the test page</a></p>
+      </article>
+
+      <article class="caso">
+        <h3>Throttle</h3>
+        <p class="estado">In progress. Paused while I finish CS50P, Harvard's Python course.</p>
+        <dl class="ficha">
+          <dt>Problem</dt>
+          <dd>An open API can be brought down or abused by a single client that sends too many requests.</dd>
+          <dt>What I did</dt>
+          <dd>I designed a multi-tenant API: each company that signs up gets a key, and the service counts and limits the requests of each of its clients. Before starting the project, I validated the sliding window logic in a separate script. It's the same logic as the demo at the top of this page.</dd>
+          <dt>Stack</dt>
+          <dd>Python, FastAPI, PostgreSQL and Redis, in a modular monolith with per-tenant separation.</dd>
+          <dt>My part and the AI's</dt>
+          <dd>I'm learning Python from scratch with this project. The architecture decisions are mine, and every step is documented.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="ia" class="secao" aria-labelledby="titulo-ia">
+      <h2 id="titulo-ia">How I work with AI</h2>
+      <ul class="regras">
+        <li><strong>A brief before any code.</strong> Nothing starts without a scope approved in writing.</li>
+        <li><strong>Security from the first commit.</strong> Passwords only as hashes, sensitive data encrypted, and a CVE check before release.</li>
+        <li><strong>Review by an outside judge.</strong> I ask a different AI to attack the plan before building.</li>
+        <li><strong>Tests before delivery.</strong> Nothing ships with a failing test.</li>
+      </ul>
+    </section>
+
+    <section id="antes" class="secao" aria-labelledby="titulo-antes">
+      <h2 id="titulo-antes">Before code</h2>
+      <p class="intro">Before programming, I worked in customer service and with business systems. Three situations that show how I solve problems.</p>
+
+      <article class="caso caso-curto">
+        <h3>The checkout that didn't update stock</h3>
+        <p class="estado">Favo supermarket</p>
+        <p>For ten days, sales at the main checkout didn't reduce the stock, and support couldn't find the cause. I spent three days testing the connection between the terminals, on site and through remote access, until I proved they weren't talking to the server. I called the system vendor with the diagnosis ready, and they reconfigured the database.</p>
+        <p class="licao">Escalating with a diagnosis is different from escalating with a symptom.</p>
+      </article>
+
+      <article class="caso caso-curto">
+        <h3>Six systems in one shift</h3>
+        <p class="estado">Poupatempo, Pradópolis</p>
+        <p>I serve 25 to 40 people a day using six systems in the same shift, such as the ones for driver's licenses and vehicle records. Our office often ranks second or third in productivity.</p>
+        <p class="licao">Double-checking exists because something still slips through. It's the same reason automated tests exist.</p>
+      </article>
+
+      <article class="caso caso-curto">
+        <h3>The express lane that wasn't express</h3>
+        <p class="estado">Real Mais supermarket</p>
+        <p>For months I watched the Friday sale lines and saw that the express checkout, next to the butcher counter, was getting big shopping carts. I suggested moving the checkouts around and putting the fastest operator there. The change worked and stayed.</p>
+        <p class="licao">Before changing a flow, look at its data.</p>
+      </article>
+    </section>
+
+    <section id="contato" class="secao contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contact</h2>
+      <p>I'm looking for my first job as a junior full stack developer, preferably remote. I live in Pradópolis, São Paulo, Brazil.</p>
+      <ul class="links">
+        <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
+        <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Static site, no cookies and no tracking. Source code on <a href="https://github.com/gabriel-neto7/portfolio">GitHub</a>.</p>
+  </footer>
+</body>
+</html>

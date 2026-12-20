@@ -1,0 +1,8 @@
+{
+  "_explicacao": "Respostas no formato do OSV.dev para os pacotes do lock de exemplo. Os ids são de exemplo; as CVEs são reais (jQuery CVE-2020-11023 e lodash CVE-2019-10744). Só para testes.",
+  "lote": { "results": [ { "vulns": [ { "id": "EXEMPLO-JQUERY-1" } ] }, { "vulns": [ { "id": "EXEMPLO-LODASH-1" } ] } ] },
+  "detalhes": {
+    "EXEMPLO-JQUERY-1": { "id": "EXEMPLO-JQUERY-1", "aliases": ["CVE-2020-11023"], "summary": "XSS no jQuery antes da 3.5.0" },
+    "EXEMPLO-LODASH-1": { "id": "EXEMPLO-LODASH-1", "aliases": ["CVE-2019-10744"], "summary": "Prototype pollution no lodash antes da 4.17.12" }
+  }
+}

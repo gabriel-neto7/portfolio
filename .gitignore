@@ -1,0 +1,33 @@
+# Segredos e variáveis de ambiente: nunca vão para o Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# Pastas de hospedagem (Cloudflare, Netlify antigo) e de ferramentas locais
+.wrangler/
+.netlify/
+node_modules/
+.cache/
+
+# Fotos originais em alta: só as otimizadas entram
+originais/
+*.raw
+
+# Lixo de sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.swp
+
+# Cache do Python
+__pycache__/

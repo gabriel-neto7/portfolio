@@ -1,0 +1,11 @@
+// Configuração do Cloudflare Workers: só arquivos estáticos da pasta site/.
+// Não tem código de servidor, banco nem variável de ambiente.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

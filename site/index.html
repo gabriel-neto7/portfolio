@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Vicente Neto | Dev full stack em formação</title>
+  <meta name="description" content="Dev full stack em formação. Entreguei o site de um cliente real e estou construindo o Throttle, uma API de rate limiting em Python.">
+  <link rel="alternate" hreflang="pt-BR" href="/">
+  <link rel="alternate" hreflang="en" href="/en/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/fila.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <nav class="nav" aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#ia">Como trabalho com IA</a>
+      <a href="#antes">Antes do código</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="idioma" href="en/" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="nome">
+      <div class="abertura-texto">
+        <h1 id="nome">Gabriel Vicente Neto</h1>
+        <p class="manchete">Dev full stack em formação. Entreguei o site de um cliente real e estou construindo o Throttle, uma API de rate limiting em Python.</p>
+        <p class="linha-fila">No balcão do Poupatempo eu organizo filas de gente. No Throttle, organizo filas de requisições.</p>
+        <ul class="links">
+          <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
+          <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <figure class="fila" data-fila
+        data-texto-pausar="Pausar" data-texto-continuar="Continuar" data-texto-rodar="Rodar demonstração">
+        <figcaption>
+          <strong>Janela deslizante do Throttle.</strong>
+          Até 5 requisições a cada 6 segundos. O que passa disso espera.
+        </figcaption>
+        <div class="trilho" aria-hidden="true">
+          <div class="janela"><span>últimos 6 s</span></div>
+          <span class="raia raia-liberada">liberadas</span>
+          <span class="raia raia-espera">na espera</span>
+        </div>
+        <p class="placar">
+          <span>Liberadas <b data-liberadas>0</b></span>
+          <span>Na espera (HTTP 429) <b data-bloqueadas>0</b></span>
+        </p>
+        <div class="controles">
+          <button type="button" data-acao="rajada">Mandar 8 de uma vez</button>
+          <button type="button" data-acao="pausar" aria-pressed="false">Pausar</button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="projetos" class="secao" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos</h2>
+
+      <article class="caso">
+        <h3>Site da Sudeste Montagens e Estruturas Metálicas</h3>
+        <p class="estado">Cliente real, Pradópolis-SP. Página de teste no ar; a versão final espera as respostas dos sócios.</p>
+        <img class="print" src="img/sudeste-640.webp" srcset="img/sudeste-640.webp 640w, img/sudeste-1280.webp 1280w" sizes="(min-width: 60rem) 40rem, 100vw" width="640" height="358" alt="Topo do site da Sudeste: foto de um galpão com cobertura metálica ao lado do título Fabricação e montagem de estruturas metálicas, em azul-marinho.">
+        <dl class="ficha">
+          <dt>Problema</dt>
+          <dd>A empresa tinha só um site antigo e nenhum perfil no Google. Quem procurava estrutura metálica na região não achava a Sudeste.</dd>
+          <dt>O que eu fiz</dt>
+          <dd>Alinhei o briefing com os sócios, mantive a identidade visual da apresentação deles e organizei as fotos das obras por tipo de serviço. O pedido de orçamento monta a mensagem e abre o WhatsApp, sem guardar dado de ninguém.</dd>
+          <dt>Resultado</dt>
+          <dd>43 testes automatizados, checagem de vulnerabilidades conhecidas (CVE) antes de cada publicação e Lighthouse no celular com 98 de desempenho, 100 de acessibilidade e 100 de boas práticas.</dd>
+          <dt>Stack</dt>
+          <dd>HTML, CSS e JavaScript sem framework, testes com o test runner do Node.js, Cloudflare Workers.</dd>
+          <dt>Minha mão e a IA</dt>
+          <dd>O código foi escrito com o Claude Code. Eu defini o escopo, as regras de segurança e o que entrava ou não, revisei cada entrega e recusei o que não servia.</dd>
+        </dl>
+        <p class="acoes"><a href="https://sudeste-site.gabrielneto-prod.workers.dev/">Ver a página de teste</a></p>
+      </article>
+
+      <article class="caso">
+        <h3>Throttle</h3>
+        <p class="estado">Em construção. Pausado enquanto termino o CS50P, o curso de Python de Harvard.</p>
+        <dl class="ficha">
+          <dt>Problema</dt>
+          <dd>Uma API aberta pode ser derrubada ou abusada por um único cliente que manda requisições demais.</dd>
+          <dt>O que eu fiz</dt>
+          <dd>Desenhei uma API multi-tenant: cada empresa cadastrada recebe uma chave, e o serviço conta e limita as requisições de cada cliente dela. Antes de começar o projeto, validei a lógica da janela deslizante num script separado. É a mesma lógica da demonstração no topo desta página.</dd>
+          <dt>Stack</dt>
+          <dd>Python, FastAPI, PostgreSQL e Redis, num monolito modular com separação por tenant.</dd>
+          <dt>Minha mão e a IA</dt>
+          <dd>Estou aprendendo Python do zero com este projeto. As decisões de arquitetura são minhas e cada etapa fica documentada.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="ia" class="secao" aria-labelledby="titulo-ia">
+      <h2 id="titulo-ia">Como trabalho com IA</h2>
+      <ul class="regras">
+        <li><strong>Briefing antes de código.</strong> Nada começa sem escopo aprovado por escrito.</li>
+        <li><strong>Segurança desde o primeiro commit.</strong> Senha só com hash, dado sensível cifrado e checagem de CVE antes de publicar.</li>
+        <li><strong>Revisão por um juiz externo.</strong> Peço para outra IA atacar o plano antes de construir.</li>
+        <li><strong>Testes antes de entregar.</strong> Entrega com teste vermelho não sai.</li>
+      </ul>
+    </section>
+
+    <section id="antes" class="secao" aria-labelledby="titulo-antes">
+      <h2 id="titulo-antes">Antes do código</h2>
+      <p class="intro">Antes de programar, trabalhei com atendimento e sistemas. Três situações que mostram como eu resolvo problema.</p>
+
+      <article class="caso caso-curto">
+        <h3>O caixa que não dava baixa no estoque</h3>
+        <p class="estado">Supermercado Favo</p>
+        <p>Por dez dias as vendas do caixa principal não baixavam o estoque, e o suporte não achou a causa. Passei três dias testando a comunicação entre os terminais, presencialmente e por acesso remoto, até provar que eles não falavam com o servidor. Acionei o fornecedor do sistema já com o diagnóstico, e eles reconfiguraram o banco de dados.</p>
+        <p class="licao">Escalar com diagnóstico é diferente de escalar com sintoma.</p>
+      </article>
+
+      <article class="caso caso-curto">
+        <h3>Seis sistemas no mesmo turno</h3>
+        <p class="estado">Poupatempo de Pradópolis</p>
+        <p>Atendo de 25 a 40 pessoas por dia usando seis sistemas no mesmo turno, como e-CNH e e-CRV. O posto costuma ficar em segundo ou terceiro no ranking de produtividade.</p>
+        <p class="licao">A conferência repetida existe porque, mesmo assim, alguma coisa passa. É o mesmo motivo de existir teste automatizado.</p>
+      </article>
+
+      <article class="caso caso-curto">
+        <h3>O caixa rápido que não era rápido</h3>
+        <p class="estado">Supermercado Real Mais</p>
+        <p>Observei por meses as filas das sextas de oferta e vi que o caixa rápido, perto do açougue, recebia compras grandes. Propus trocar os caixas de lugar e colocar o operador mais ágil nele. A mudança funcionou e ficou.</p>
+        <p class="licao">Antes de mudar um fluxo, olhe os dados dele.</p>
+      </article>
+    </section>
+
+    <section id="contato" class="secao contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <p>Procuro minha primeira vaga como dev full stack júnior, de preferência remota. Moro em Pradópolis-SP.</p>
+      <ul class="links">
+        <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
+        <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Site estático, sem cookies e sem rastreamento. Código aberto no <a href="https://github.com/gabriel-neto7/portfolio">GitHub</a>.</p>
+  </footer>
+</body>
+</html>

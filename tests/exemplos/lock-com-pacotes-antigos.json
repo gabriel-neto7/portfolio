@@ -1,0 +1,10 @@
+{
+  "_explicacao": "package-lock.json de exemplo, com versões antigas de propósito (jQuery 3.4.1 e lodash 4.17.15). Só para testes.",
+  "name": "exemplo",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "exemplo", "dependencies": { "jquery": "3.4.1", "lodash": "4.17.15" } },
+    "node_modules/jquery": { "version": "3.4.1" },
+    "node_modules/lodash": { "version": "4.17.15" }
+  }
+}

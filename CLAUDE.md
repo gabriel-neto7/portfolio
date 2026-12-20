@@ -1,0 +1,19 @@
+> **REGRA PERMANENTE DE SEGURANÇA:** antes de escrever, alterar ou revisar qualquer código, leia `SEGURANCA.md` inteiro e cumpra o checklist dele. Nenhuma feature é considerada pronta sem passar pelo portão de segurança (antes, durante e depois) e sem a suíte completa de testes de segurança verde. Isso vale para toda tarefa, mesmo quando ninguém pedir.
+
+# Portfólio do Gabriel Vicente Neto
+
+Site estático pessoal, em português (`/`) e inglês (`/en/`). Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
+
+## Regras do projeto
+- Nada de código novo sem o Gabriel aprovar o briefing antes (briefing no segundo cérebro: `Work/Portfolio/Briefing Portfólio.md`).
+- Não inventar números, clientes, depoimentos ou credenciais. Tudo que está no site tem fonte.
+- Português e inglês sempre juntos: mudou uma página, muda a outra (o teste de paridade confere).
+- Só a pasta `site/` é publicada. Sem servidor, sem banco, sem scripts, fontes ou imagens de terceiros, sem cookies.
+- Commits sem a linha "Co-Authored-By: Claude" (pedido do Gabriel, 20/12/2026).
+- Nada vai ao público, nenhum deploy e nenhum segredo sem ok do Gabriel.
+
+## Comandos
+- Testes (funcionais + segurança): `npm test`
+- Portão de CVEs: `npm run cves`
+- Publicação roda: `npm run build` (testes + CVEs)
+- Ver no computador: `python3 -m http.server -d site 8080`
