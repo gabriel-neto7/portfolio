@@ -45,7 +45,8 @@ test('sem script ou estilo embutido, sem formulário, sem recurso de fora', () =
     assert.doesNotMatch(h, /<style|\sstyle="/, 'estilo embutido');
     assert.doesNotMatch(h, /\son[a-z]+="/, 'evento embutido');
     assert.doesNotMatch(h, /<form|<input|<textarea|<iframe/, 'formulário ou iframe');
-    for (const m of h.matchAll(/<(?:script|link|img)\b[^>]*\s(?:src|href)="([^"]+)"/g)) {
+    // O canonical é só o endereço oficial da página (não carrega nada), por isso fica de fora.
+    for (const m of h.replace(/<link rel="canonical"[^>]*>/g, '').matchAll(/<(?:script|link|img)\b[^>]*\s(?:src|href)="([^"]+)"/g)) {
       assert.doesNotMatch(m[1], /^(https?:)?\/\//, `recurso de fora: ${m[1]}`);
     }
   }

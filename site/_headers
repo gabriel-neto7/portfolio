@@ -9,7 +9,6 @@
 # - Referrer-Policy: ao clicar num link de fora, o endereço daqui não vai junto.
 # - Permissions-Policy: câmera, microfone, localização etc. desligados.
 # - Cross-Origin-*: outras abas e sites não controlam nem embutem a página.
-# - X-Robots-Tag: enquanto for página de teste, fica fora dos buscadores.
 # Os testes (tests/cabecalhos.test.mjs) conferem tudo isso antes de publicar.
 
 /*
@@ -21,4 +20,3 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  X-Robots-Tag: noindex, nofollow, noarchive

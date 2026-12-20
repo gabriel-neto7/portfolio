@@ -200,3 +200,4 @@ Não declare "seguro" sem evidência. Não esconda achado por ser pequeno: impac
 | Data | Achado | Severidade | Correção | Teste que prova |
 |---|---|---|---|---|
 | 2026-12-20 | Primeira versão: nenhum achado aberto. `noindex` ligado enquanto for página de teste. | — | — | 31 testes verdes + portão de CVEs |
+| 2026-12-20 | Site aberto aos buscadores a pedido do Gabriel: `noindex` retirado, robots.txt liberado, sitemap e canonical. Não muda a superfície de ataque (continua estático, sem dado de visitante). | — | — | `tests/cabecalhos.test.mjs` |

@@ -45,7 +45,16 @@ test('demais cabeçalhos de segurança presentes', () => {
   assert.equal(cabecalhos['Cross-Origin-Resource-Policy'], 'same-origin');
 });
 
-test('fase de teste: fora dos buscadores (cabeçalho e robots.txt)', () => {
-  assert.match(cabecalhos['X-Robots-Tag'] || '', /noindex/);
-  assert.match(ler('site/robots.txt'), /Disallow: \//);
+test('site aberto aos buscadores desde 20/12/2026 (pedido do Gabriel), com sitemap', () => {
+  assert.equal(cabecalhos['X-Robots-Tag'], undefined);
+  const robots = ler('site/robots.txt');
+  assert.doesNotMatch(robots, /Disallow: \/\s*$/m);
+  assert.match(robots, /Sitemap: https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/sitemap\.xml/);
+  const mapa = ler('site/sitemap.xml');
+  assert.match(mapa, /<loc>https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/<\/loc>/);
+  assert.match(mapa, /<loc>https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/en\/<\/loc>/);
+  for (const p of ['site/index.html', 'site/en/index.html']) {
+    assert.match(ler(p), /<link rel="canonical" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\//);
+    assert.doesNotMatch(ler(p), /noindex/);
+  }
 });
