@@ -212,9 +212,13 @@ a {
 }
 .topo strong a {
   text-decoration: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 44px;
+}
+.topo strong img {
+  width: 58px;
+  height: 57px;
 }
 .topo nav {
   margin-left: auto;
@@ -859,6 +863,10 @@ em {
   }
   .topo {
     height: 64px;
+  }
+  .topo strong img {
+    width: 52px;
+    height: 51px;
   }
   .topo .bt {
     min-height: 44px;

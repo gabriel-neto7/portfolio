@@ -120,3 +120,14 @@ test('o currículo baixa de verdade: link com download e PDF na pasta publicada'
   }
   assert.equal(readFileSync(join(SITE, 'docs', 'Curriculo-Gabriel-Neto.pdf')).toString('ascii', 0, 5), '%PDF-');
 });
+
+test('a logo fica no menu com o nome como texto alternativo, e também na aba', () => {
+  assert.match(paginas.pt, /<strong><a href="#inicio"><img src="marca\.svg" width="58" height="57" alt="Gabriel Neto, voltar ao início"><\/a><\/strong>/);
+  assert.match(paginas.en, /<strong><a href="#inicio"><img src="\.\.\/marca\.svg" width="58" height="57" alt="Gabriel Neto, back to the top"><\/a><\/strong>/);
+  for (const arquivo of ['site/marca.svg', 'site/favicon.svg']) {
+    const svg = ler(arquivo);
+    assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
+    // Só desenho: SVG pode levar script ou puxar coisa de fora, então isso fica proibido.
+    assert.doesNotMatch(svg, /<script|<style|<text|<image|<foreignObject|\son[a-z]+=|href=|url\((?!#)/i, arquivo);
+  }
+});
