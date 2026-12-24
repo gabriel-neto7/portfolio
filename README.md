@@ -6,7 +6,9 @@ Site pessoal em português e inglês. Estático, sem framework, publicado no Clo
 |---|---|
 | `site/` | O site. **Só esta pasta vai para o ar.** |
 | `site/index.html`, `site/en/index.html` | Página em português e em inglês. |
-| `site/js/fila.js` | Demonstração da janela deslizante do Throttle (limite de requisições). |
+| `site/js/fila.js` | Demonstração da janela deslizante do Throttle, contada como um porteiro: cabem 5, o próximo volta depois. |
+| `site/js/caixa.js` | Cena do caixa que parou de falar com o servidor: 4 passos, pela rolagem ou por clique. |
+| `site/docs/` | Currículo em PDF (sem telefone). |
 | `site/css/style.css` | Cores, tipografia e layout. |
 | `site/_headers` | Cabeçalhos de segurança (o Cloudflare lê e não publica o arquivo). |
 | `tests/` | Testes funcionais e de segurança (`node --test`, sem dependências). |
@@ -19,4 +21,6 @@ Site pessoal em português e inglês. Estático, sem framework, publicado no Clo
 - `npm run build` — o que a publicação roda: testes + CVEs
 - `python3 -m http.server -d site 8080` — ver no computador
 
-Fonte: Schibsted Grotesk (SIL Open Font License, em `site/fonts/`).
+Fonte: Bricolage Grotesque (SIL Open Font License, em `site/fonts/`).
+
+No Windows, clone com `git config core.autocrlf false`: com fim de linha CRLF um teste falha.

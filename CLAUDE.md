@@ -5,7 +5,7 @@
 Site estático pessoal, em português (`/`) e inglês (`/en/`). Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
 
 ## Regras do projeto
-- Nada de código novo sem o Gabriel aprovar o briefing antes (briefing no segundo cérebro: `Work/Portfolio/Briefing Portfólio.md`).
+- Nada de código novo sem o Gabriel aprovar o briefing antes (briefing no segundo cérebro: `Work/Portfolio/Briefing Portfólio.md`; visual vigente em `Work/Portfolio/Visuais 23-12/modelo-2.html`).
 - Não inventar números, clientes, depoimentos ou credenciais. Tudo que está no site tem fonte.
 - Português e inglês sempre juntos: mudou uma página, muda a outra (o teste de paridade confere).
 - Só a pasta `site/` é publicada. Sem servidor, sem banco, sem scripts, fontes ou imagens de terceiros, sem cookies.

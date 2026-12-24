@@ -1,21 +1,20 @@
-// Demonstração da janela deslizante do Throttle.
+// Demonstração da janela deslizante do Throttle, contada como um porteiro.
 //
-// Regra (a mesma do Throttle): no máximo LIMITE requisições liberadas
-// dentro dos últimos JANELA_MS milissegundos. Uma requisição nova olha
-// quantas foram liberadas nessa janela: se ainda cabe, passa (verde);
-// se não cabe, fica na espera e recebe HTTP 429 (âmbar).
+// Regra (a mesma do Throttle): no máximo LIMITE pedidos liberados dentro dos
+// últimos JANELA_MS milissegundos. Um pedido novo olha quantos entraram nessa
+// janela: se ainda cabe, ocupa um espaço; se lotou, volta depois (HTTP 429).
 //
-// O trilho mostra os últimos 12 segundos: a metade direita é a janela.
-// Cada senha nasce na borda direita (agora) e anda para a esquerda.
+// Na tela: cada espaço mostra o número do cliente e um enchimento que desce
+// até o tempo dele acabar. Aí o espaço fica livre para o próximo.
 //
 // Segurança: o script não lê nada que o visitante digita, não usa
 // innerHTML e não faz nenhuma chamada de rede.
 
 export const LIMITE = 5;
 export const JANELA_MS = 6000;
-const VISIVEL_MS = JANELA_MS * 2;
+const MAXIMO_RECUSADOS = 4; // quantos aparecem no quadro "voltam depois"
 
-// Decide se uma requisição no instante "agora" passa, dado o histórico
+// Decide se um pedido no instante "agora" passa, dado o histórico
 // de horários já liberados. Devolve true (passa) ou false (429).
 // Também limpa do histórico o que já saiu da janela.
 export function decidir(liberadas, agora, limite = LIMITE, janelaMs = JANELA_MS) {
@@ -28,58 +27,79 @@ export function decidir(liberadas, agora, limite = LIMITE, janelaMs = JANELA_MS)
 }
 
 function iniciar(painel) {
-  const trilho = painel.querySelector('.trilho');
-  const totalLiberadas = painel.querySelector('[data-liberadas]');
-  const totalBloqueadas = painel.querySelector('[data-bloqueadas]');
+  const espacos = [...painel.querySelectorAll('[data-espaco]')];
+  const quadroRecusados = painel.querySelector('[data-recusados]');
+  const totalEntraram = painel.querySelector('[data-entraram]');
+  const totalVoltaram = painel.querySelector('[data-voltaram]');
   const botaoRajada = painel.querySelector('[data-acao="rajada"]');
   const botaoPausa = painel.querySelector('[data-acao="pausar"]');
   const textos = {
     pausar: painel.dataset.textoPausar,
     continuar: painel.dataset.textoContinuar,
-    rodar: painel.dataset.textoRodar,
   };
   const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const liberadas = [];
-  const senhas = [];
   const pendentes = [];
+  const recusados = [];
+  const ocupados = espacos.map(() => null); // null = livre, ou { numero, t }
   let numero = 0;
-  let contaOk = 0;
-  let contaEspera = 0;
+  let contaEntraram = 0;
+  let contaVoltaram = 0;
   let rodando = !reduzirMovimento;
-  let proxima = 0;
   let relogio = 0; // tempo da demonstração, para em pausa
+  let proxima = 0;
   let ultimoQuadro = 0;
 
-  function chegar(t) {
-    numero += 1;
-    const passou = decidir(liberadas, t);
+  function liberarVencidos(t) {
+    for (let i = 0; i < ocupados.length; i += 1) {
+      if (ocupados[i] && t - ocupados[i].t >= JANELA_MS) ocupados[i] = null;
+    }
+  }
+
+  function ocupar(t, animar) {
+    const i = ocupados.findIndex((o) => o === null);
+    ocupados[i] = { numero, t };
+    if (!animar) return;
+    espacos[i].querySelector('b').animate(
+      [{ transform: 'scale(.86)' }, { transform: 'scale(1.05)' }, { transform: 'none' }],
+      { duration: 260, easing: 'ease-out' },
+    );
+  }
+
+  function recusar() {
     const el = document.createElement('span');
-    el.className = `senha ${passou ? 'ok' : 'espera'}`;
-    el.textContent = String(numero).padStart(3, '0');
-    trilho.appendChild(el);
-    senhas.push({ el, t, passou });
-    if (passou) contaOk += 1; else contaEspera += 1;
-    totalLiberadas.textContent = String(contaOk);
-    totalBloqueadas.textContent = String(contaEspera);
+    el.className = 'senha';
+    el.textContent = String(numero);
+    quadroRecusados.appendChild(el);
+    recusados.push(el);
+    while (recusados.length > MAXIMO_RECUSADOS) recusados.shift().remove();
+  }
+
+  function chegar(t, animar = true) {
+    numero += 1;
+    liberarVencidos(t);
+    if (decidir(liberadas, t)) {
+      contaEntraram += 1;
+      ocupar(t, animar && !reduzirMovimento);
+    } else {
+      contaVoltaram += 1;
+      recusar();
+    }
+    totalEntraram.textContent = String(contaEntraram);
+    totalVoltaram.textContent = String(contaVoltaram);
   }
 
   function desenhar() {
-    const largura = trilho.clientWidth;
-    const altura = trilho.clientHeight;
-    for (let i = senhas.length - 1; i >= 0; i -= 1) {
-      const s = senhas[i];
-      const idade = relogio - s.t;
-      if (idade > VISIVEL_MS) {
-        s.el.remove();
-        senhas.splice(i, 1);
-        continue;
-      }
-      const x = largura * (1 - idade / VISIVEL_MS) - 20;
-      const y = s.passou ? altura * 0.3 : altura * 0.78;
-      s.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      s.el.style.opacity = idade > JANELA_MS ? '0.35' : '1';
-    }
+    liberarVencidos(relogio);
+    espacos.forEach((espaco, i) => {
+      const o = ocupados[i];
+      const resta = o ? 1 - (relogio - o.t) / JANELA_MS : 0;
+      espaco.style.setProperty('--resta', resta.toFixed(3));
+      const texto = o ? String(o.numero) : '';
+      const etiqueta = espaco.querySelector('b');
+      if (etiqueta.textContent !== texto) etiqueta.textContent = texto;
+    });
   }
 
   function quadro(agoraReal) {
@@ -91,27 +111,15 @@ function iniciar(painel) {
       while (pendentes.length && pendentes[0] <= relogio) chegar(pendentes.shift());
       if (relogio >= proxima) {
         chegar(relogio);
-        proxima = relogio + 400 + Math.random() * 900;
+        proxima = relogio + 500 + Math.random() * 1000;
       }
       desenhar();
     }
     requestAnimationFrame(quadro);
   }
 
-  // Estado inicial já com algumas senhas, para a página não abrir vazia.
-  relogio = VISIVEL_MS;
-  [1200, 2600, 3300, 5200, 6900, 7400, 7900, 8600, 9100, 10300, 11200]
-    .forEach((t) => chegar(t));
-  proxima = relogio + 500;
-  desenhar();
-
   function atualizarBotao() {
-    if (reduzirMovimento && !rodando && contaOk + contaEspera <= 11) {
-      botaoPausa.textContent = textos.rodar;
-    } else {
-      botaoPausa.textContent = rodando ? textos.pausar : textos.continuar;
-    }
-    botaoPausa.setAttribute('aria-pressed', String(!rodando));
+    botaoPausa.textContent = rodando ? textos.pausar : textos.continuar;
   }
 
   botaoPausa.addEventListener('click', () => {
@@ -119,7 +127,7 @@ function iniciar(painel) {
     atualizarBotao();
   });
 
-  // A rajada entra numa fila de chegada: uma requisição a cada 250 ms.
+  // A rajada entra numa fila de chegada: um pedido a cada 250 ms.
   botaoRajada.addEventListener('click', () => {
     for (let i = 0; i < 8; i += 1) pendentes.push(relogio + i * 250);
     pendentes.sort((a, b) => a - b);
@@ -127,7 +135,12 @@ function iniciar(painel) {
     atualizarBotao();
   });
 
-  window.addEventListener('resize', desenhar);
+  // Estado inicial já com alguns clientes, para a página não abrir vazia.
+  [1200, 2600, 3300, 5200, 6900, 7400, 7900, 8600, 9100, 10300, 11200]
+    .forEach((t) => chegar(t, false));
+  relogio = JANELA_MS * 2;
+  proxima = relogio + 500;
+  desenhar();
   atualizarBotao();
   requestAnimationFrame(quadro);
 }

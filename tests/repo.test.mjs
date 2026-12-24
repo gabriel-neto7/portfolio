@@ -7,7 +7,7 @@ import { RAIZ, SITE, ler, listarArquivos, infoWebp } from './util.mjs';
 
 const textos = listarArquivos()
   .filter((f) => /\.(html|css|js|mjs|json|jsonc|md|txt|svg)$/.test(f) || basename(f) === '.gitignore' || basename(f) === '_headers')
-  .filter((f) => !f.endsWith('OFL-Schibsted-Grotesk.txt'))
+  .filter((f) => !f.endsWith('OFL-Bricolage-Grotesque.txt'))
   .map((f) => ({ nome: relative(RAIZ, f), texto: readFileSync(f, 'utf8') }));
 
 test('nenhum arquivo de segredo no projeto (.env, chaves, credenciais)', () => {
@@ -57,4 +57,16 @@ test('imagens publicadas são WebP sem metadados (sem GPS, câmera ou data)', ()
     assert.equal(info.temMetadados, false, f);
     assert.ok(info.largura <= 1280, f);
   }
+});
+
+test('a pasta de documentos publica só o currículo, sem autor nem palavras-chave escondidas', () => {
+  const pasta = join(SITE, 'docs');
+  assert.deepEqual(readdirSync(pasta), ['Curriculo-Gabriel-Neto.pdf']);
+  assert.doesNotMatch(readFileSync(join(pasta, 'Curriculo-Gabriel-Neto.pdf'), 'latin1'), /\/(Author|Keywords|Subject)\s*[(<]/);
+});
+
+test('toda fonte publicada tem a licença ao lado e está na lista do portão de CVEs', () => {
+  const arquivos = readdirSync(join(SITE, 'fonts'));
+  assert.deepEqual(arquivos.sort(), ['OFL-Bricolage-Grotesque.txt', 'bricolage-grotesque-latin.woff2']);
+  assert.match(ler('tools/componentes.json'), /Bricolage Grotesque/);
 });

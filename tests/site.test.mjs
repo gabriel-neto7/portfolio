@@ -2,7 +2,7 @@
 // nada de fora carregando, nenhum formulário e as duas línguas em paridade.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ler, SITE } from './util.mjs';
 
@@ -22,12 +22,13 @@ test('cada página declara a língua certa e aponta para a outra versão', () =>
 
 test('português e inglês têm as mesmas seções, na mesma ordem', () => {
   assert.deepEqual(ids(paginas.pt), ids(paginas.en));
-  for (const id of ['conteudo', 'nome', 'projetos', 'ia', 'antes', 'contato']) {
+  for (const id of ['conteudo', 'inicio', 'site', 'suporte', 'python', 'contato']) {
     assert.ok(ids(paginas.pt).includes(id), `seção ${id}`);
   }
   const conta = (h, re) => (h.match(re) || []).length;
-  assert.equal(conta(paginas.pt, /<article/g), conta(paginas.en, /<article/g));
-  assert.equal(conta(paginas.pt, /<dt>/g), conta(paginas.en, /<dt>/g));
+  for (const re of [/<section/g, /<h2/g, /<li/g, /<svg/g, /<a /g, /<button/g]) {
+    assert.equal(conta(paginas.pt, re), conta(paginas.en, re), String(re));
+  }
 });
 
 test('um único h1, frase central no topo e link de pular para o conteúdo', () => {
@@ -35,8 +36,9 @@ test('um único h1, frase central no topo e link de pular para o conteúdo', () 
     assert.equal((h.match(/<h1/g) || []).length, 1);
     assert.match(h, /class="pular" href="#conteudo"/);
   }
-  assert.match(paginas.pt, /Dev full stack em formação\. Estou fazendo o site de um cliente real/);
-  assert.match(paginas.en, /Full stack developer in training\. I'm building a website for a real client/);
+  const titulo = (h) => h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  assert.equal(titulo(paginas.pt), 'Tiro site do papel, dou suporte e sei vender.');
+  assert.equal(titulo(paginas.en), 'I get sites built, I do tech support and I can sell.');
 });
 
 test('sem script ou estilo embutido, sem formulário, sem recurso de fora', () => {
@@ -84,11 +86,37 @@ test('links de fora só por HTTPS e para destinos conhecidos', () => {
   }
 });
 
-test('a demonstração tem botão de pausa e textos nas duas línguas', () => {
+test('a demonstração do Throttle tem pausa, rajada, 5 espaços e textos nas duas línguas', () => {
   for (const h of Object.values(paginas)) {
-    assert.match(h, /data-acao="pausar" aria-pressed="false"/);
-    assert.match(h, /data-acao="rajada"/);
-    assert.match(h, /data-texto-pausar="[^"]+" data-texto-continuar="[^"]+" data-texto-rodar="[^"]+"/);
-    assert.match(h, /<div class="trilho" aria-hidden="true">/);
+    assert.match(h, /<button[^>]*data-acao="pausar"/);
+    assert.match(h, /<button[^>]*data-acao="rajada"/);
+    assert.match(h, /data-texto-pausar="[^"]+" data-texto-continuar="[^"]+"/);
+    assert.equal((h.match(/data-espaco/g) || []).length, 5);
+    assert.match(h, /<div class="pista" aria-hidden="true">/);
   }
+});
+
+test('a cena do caixa tem 4 passos em botão e o texto deles aparece sem JavaScript', () => {
+  for (const h of Object.values(paginas)) {
+    const passos = [...h.matchAll(/<button[^>]*data-ir="(\d)"[^>]*><b>[^<]+<\/b><span>[^<]{10,}<\/span>/g)].map((m) => m[1]);
+    assert.deepEqual(passos, ['1', '2', '3', '4']);
+    assert.match(h, /data-passo="3"/, 'passo inicial');
+    assert.equal((h.match(/aria-current="step"/g) || []).length, 1);
+  }
+});
+
+test('contadores que mudam sozinhos não são anunciados sem parar pelo leitor de tela', () => {
+  for (const h of Object.values(paginas)) assert.doesNotMatch(h, /<output|aria-live|role="status"/);
+});
+
+test('diz que o site da Sudeste foi feito com Claude Code e não promete além disso', () => {
+  assert.match(paginas.pt, /feito com Claude Code e conduzido por mim/);
+  assert.match(paginas.en, /Built with Claude Code and led by me/);
+});
+
+test('o currículo baixa de verdade: link com download e PDF na pasta publicada', () => {
+  for (const h of Object.values(paginas)) {
+    assert.equal((h.match(/href="(?:\.\.\/)?docs\/Curriculo-Gabriel-Neto\.pdf" download/g) || []).length, 2);
+  }
+  assert.equal(readFileSync(join(SITE, 'docs', 'Curriculo-Gabriel-Neto.pdf')).toString('ascii', 0, 5), '%PDF-');
 });

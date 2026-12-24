@@ -3,152 +3,321 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gabriel Vicente Neto | Dev full stack em formação</title>
-  <meta name="description" content="Dev full stack em formação. Estou fazendo o site de um cliente real e construindo o Throttle, uma API de rate limiting em Python.">
+  <title>Gabriel Neto, vaga júnior em tecnologia</title>
+  <meta name="description" content="Gabriel Neto, de Pradópolis, SP. Procura vaga júnior em tecnologia ou em vendas de tecnologia, remoto ou em Ribeirão Preto.">
   <link rel="canonical" href="https://portfolio.gabrielneto-prod.workers.dev/">
   <link rel="alternate" hreflang="pt-BR" href="/">
   <link rel="alternate" hreflang="en" href="/en/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/caixa.js"></script>
   <script type="module" src="js/fila.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
   <header class="topo">
-    <nav class="nav" aria-label="Seções">
-      <a href="#projetos">Projetos</a>
-      <a href="#ia">Como trabalho com IA</a>
-      <a href="#antes">Antes do código</a>
-      <a href="#contato">Contato</a>
+    <strong><a href="#inicio">Gabriel Neto</a></strong>
+    <nav aria-label="Seções">
+      <a href="#site">Site da Sudeste</a>
+      <a href="#suporte">Suporte e vendas</a>
+      <a href="#python">Projeto em Python</a>
+      <a class="idioma" href="en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+      <a class="bt linha" href="#contato">Contato</a>
     </nav>
-    <a class="idioma" href="en/" hreflang="en" lang="en">English</a>
   </header>
-
   <main id="conteudo">
-    <section class="abertura" aria-labelledby="nome">
-      <div class="abertura-texto">
-        <h1 id="nome">Gabriel Vicente Neto</h1>
-        <p class="manchete">Dev full stack em formação. Estou fazendo o site de um cliente real e construindo o Throttle, uma API de rate limiting em Python.</p>
-        <p class="linha-fila">No balcão do Poupatempo eu organizo filas de gente. No Throttle, organizo filas de requisições.</p>
-        <ul class="links">
-          <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
-          <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
+
+    <section class="abre g57" id="inicio">
+      <div class="txt">
+        <p class="ola">Oi, eu sou o Gabriel Neto.</p>
+        <h1><span>Tiro site do papel,</span> <span>dou suporte</span> <span>e sei <em>vender</em>.</span></h1>
+        <p>Hoje atendo o público no Poupatempo.</p>
+        <p class="areas">Procuro vaga júnior em suporte, dados, desenvolvimento ou vendas de tecnologia. Remoto ou em Ribeirão Preto.</p>
+        <div class="botoes">
+          <a class="bt cheio" href="mailto:gabrielneto.prod@gmail.com">Mandar e-mail</a>
+          <a class="bt linha" href="docs/Curriculo-Gabriel-Neto.pdf" download>Baixar currículo</a>
+          <a class="solto" href="https://www.linkedin.com/in/gabrielneto7/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="tela bloco sangra">
+        <a class="jan" href="https://sudeste-site.gabrielneto-prod.workers.dev/" target="_blank" rel="noopener" aria-label="Abrir o site da Sudeste"><img src="img/sudeste-topo.webp" width="1280" height="800" alt="Página inicial do site da Sudeste: estrutura metálica e botão para pedir orçamento no WhatsApp"></a>
+        <div class="pe">
+          <p>Site da Sudeste Montagens, feito com Claude Code e conduzido por mim. Quem pede orçamento cai no WhatsApp com a mensagem pronta.</p>
+          <a class="bt cheio" href="https://sudeste-site.gabrielneto-prod.workers.dev/" target="_blank" rel="noopener">Abrir o site</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="obra bloco g57" id="site">
+      <div>
+        <h2>Primeiro eu <em>ouvi</em> os sócios.</h2>
+        <p>Depois analisei 10 concorrentes, defini o escopo e revisei cada entrega.</p>
+        <p>Antes de ir pro ar, o site passa por 44 testes. Se algum falha, não publica.</p>
+      </div>
+      <picture class="serv">
+        <source media="(max-width:899.98px)" srcset="img/sudeste-servicos-cel.webp" width="780" height="532"><img src="img/sudeste-servicos.webp" width="1280" height="618" alt="Tela de serviços do site: estruturas metálicas e escadas, cada uma com foto e link para pedir orçamento">
+      </picture>
+      <ul class="decisoes">
+        <li><b>Mantive a cara da empresa.</b> A identidade visual veio da apresentação que ela já tinha.</li>
+        <li><b>Separei as obras por serviço.</b> Quem procura escada vê foto de escada.</li>
+        <li><b>O pedido já chega escrito.</b> O formulário monta a mensagem e abre o WhatsApp. O site não guarda dado de ninguém.</li>
+      </ul>
+      <div class="zap">
+        <svg class="cena so-pc" viewBox="0 0 793 270" aria-hidden="true" focusable="false">
+          <rect class="f-t s-l" x="3" y="3" width="317.2" height="264" rx="16" stroke-width="4"/>
+          <text class="f-x" x="22" y="34.15" font-size="19" font-weight="600">Seu nome</text><rect class="f-t s-l" x="22" y="40.8" width="279.2" height="33.1" rx="8" stroke-width="3"/><rect class="f-r" x="36" y="52.35" width="175.84" height="10" rx="5"/><text class="f-x" x="22" y="99.05" font-size="19" font-weight="600">Cidade da obra</text><rect class="f-t s-l" x="22" y="105.7" width="279.2" height="33.1" rx="8" stroke-width="3"/><rect class="f-y" x="36" y="117.25" width="126.6" height="10" rx="5"/><text class="f-x" x="22" y="163.95" font-size="19" font-weight="600">Tipo de serviço</text><rect class="f-t s-l" x="22" y="170.6" width="279.2" height="33.1" rx="8" stroke-width="3"/><rect class="f-l" x="36" y="182.15" width="203.97" height="10" rx="5"/>
+          <rect class="f-r" x="22" y="212.1" width="279.2" height="39.9" rx="11"/><text class="f-sobre" x="161.6" y="238.7" text-anchor="middle" font-size="19" font-weight="700">Abrir WhatsApp</text>
+          <path class="s-r" d="M335.2 135H432.04m-14-13l14 13l-14 13" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="f-r" d="M464.04 27h308.96a16 16 0 0 1 16 16v166a16 16 0 0 1-16 16h-260.96l-30 24v-24h-18a16 16 0 0 1-16-16v-166a16 16 0 0 1 16-16z"/>
+          <text class="f-sobre" x="470.04" y="64.2" font-size="19" font-weight="600">Nome</text><rect class="f-c" x="470.04" y="72.75" width="222.72" height="10" rx="5"/><text class="f-sobre" x="470.04" y="118.2" font-size="19" font-weight="600">Cidade</text><rect class="f-c" x="470.04" y="126.75" width="160.36" height="10" rx="5"/><text class="f-sobre" x="470.04" y="172.2" font-size="19" font-weight="600">Serviço</text><rect class="f-c" x="470.04" y="180.75" width="258.35" height="10" rx="5"/>
+        </svg>
+        <svg class="cena so-cel" viewBox="0 0 560 340" aria-hidden="true" focusable="false">
+          <rect class="f-t s-l" x="3" y="3" width="280" height="334" rx="16" stroke-width="4"/>
+          <text class="f-x" x="22" y="40.95" font-size="27" font-weight="600">Seu nome</text><rect class="f-t s-l" x="22" y="50.4" width="242" height="39.63" rx="8" stroke-width="3"/><rect class="f-r" x="36" y="65.22" width="149.8" height="10" rx="5"/><text class="f-x" x="22" y="121.98" font-size="27" font-weight="600">Cidade da obra</text><rect class="f-t s-l" x="22" y="131.43" width="242" height="39.63" rx="8" stroke-width="3"/><rect class="f-y" x="36" y="146.25" width="107.86" height="10" rx="5"/><text class="f-x" x="22" y="203.02" font-size="27" font-weight="600">Tipo de serviço</text><rect class="f-t s-l" x="22" y="212.47" width="242" height="39.63" rx="8" stroke-width="3"/><rect class="f-l" x="36" y="227.28" width="173.77" height="10" rx="5"/>
+          <rect class="f-r" x="22" y="265.3" width="242" height="56.7" rx="11"/><text class="f-sobre" x="143" y="303.1" text-anchor="middle" font-size="27" font-weight="700">Abrir WhatsApp</text>
+          <path class="s-r" d="M298 170H345.2m-14-13l14 13l-14 13" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="f-r" d="M377.2 34h162.8a16 16 0 0 1 16 16v222a16 16 0 0 1-16 16h-114.8l-30 24v-24h-18a16 16 0 0 1-16-16v-222a16 16 0 0 1 16-16z"/>
+          <text class="f-sobre" x="383.2" y="77.6" font-size="27" font-weight="600">Nome</text><rect class="f-c" x="383.2" y="89.75" width="113.1" height="10" rx="5"/><text class="f-sobre" x="383.2" y="150.27" font-size="27" font-weight="600">Cidade</text><rect class="f-c" x="383.2" y="162.42" width="81.43" height="10" rx="5"/><text class="f-sobre" x="383.2" y="222.93" font-size="27" font-weight="600">Serviço</text><rect class="f-c" x="383.2" y="235.08" width="131.2" height="10" rx="5"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="caixa" id="suporte" data-passo="3">
+      <h2>O caixa parou de <em>falar</em> com o servidor.</h2>
+      <svg class="cena so-pc" viewBox="0 0 1416 372" aria-hidden="true" focusable="false">
+        <path class="f-r"  d="M36 -1.39h189.5a14 14 0 0 1 14 14v34.35a14 14 0 0 1-14 14h-149.5l-14 16l-8-16h-18a14 14 0 0 1-14-14v-34.35a14 14 0 0 1 14-14z"/><text class="f-sobre" x="130.75" y="39.93" text-anchor="middle" font-size="29" font-weight="600">Oi, servidor?</text>
+        <g class="em23"><path class="s-p f-u" stroke-width="2.5" stroke-dasharray="8 6" d="M1187.3 -1.39h209.8a14 14 0 0 1 14 14v34.35a14 14 0 0 1-14 14h-14l-14 16l-8-16h-173.8a14 14 0 0 1-14-14v-34.35a14 14 0 0 1 14-14z"/><text class="f-p" x="1292.2" y="39.93" text-anchor="middle" font-size="29" font-weight="600">sem resposta</text></g>
+        <g class="em4"><path class="f-r"  d="M1227.9 -1.39h169.2a14 14 0 0 1 14 14v34.35a14 14 0 0 1-14 14h-14l-14 16l-8-16h-133.2a14 14 0 0 1-14-14v-34.35a14 14 0 0 1 14-14z"/><text class="f-sobre" x="1312.5" y="39.93" text-anchor="middle" font-size="29" font-weight="600">Oi, caixa!</text></g>
+        <g class="ate3"><circle class="s-p" cx="329.94" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="387.73" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="445.53" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="503.33" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="561.12" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="938.92" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="996.71" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="1054.51" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="1112.31" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/><circle class="s-p" cx="1170.1" cy="228.92" r="15" fill="none" stroke-width="3" stroke-dasharray="7.5 5.7"/></g>
+        <path class="s-r em4 fio" d="M291.04 228.92H1189" stroke-width="6" stroke-linecap="round"/>
+        <g class="em23"><circle class="f-t s-p" cx="750.02" cy="228.92" r="31.68" stroke-width="4"/><path class="s-p" d="M739.46 218.36l21.12 21.12m0-21.12l-21.12 21.12" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="em3"><circle class="s-r" cx="750.02" cy="228.92" r="55" fill="none" stroke-width="8"/><path class="s-r" d="M789.62 268.52l41.8 41.8" stroke-width="14" stroke-linecap="round"/><text class="f-x" x="750.02" y="154.12" text-anchor="middle" font-size="29" font-weight="700">parava aqui</text></g>
+        <g class="carta carta-pc"><g transform="translate(293.04 203.92) scale(1)"><rect class="f-t s-r" x="0" y="0" width="68" height="50" rx="8" stroke-width="4"/><path class="s-r" d="M4 8l30 22l30-22" fill="none" stroke-width="4" stroke-linejoin="round"/></g></g>
+        <g transform="translate(4 84.96) scale(1.22)">
+          <rect class="f-u s-l" x="34" y="0" width="152" height="100" rx="12" stroke-width="3"/>
+          <rect class="f-x" x="52" y="22" width="64" height="9" rx="4.5"/><rect class="f-y" x="52" y="42" width="96" height="8" rx="4"/><rect class="f-y" x="52" y="58" width="78" height="8" rx="4"/><rect class="f-p" x="52" y="76" width="54" height="10" rx="5"/>
+          <path class="s-l" d="M110 100v24" stroke-width="14"/>
+          <path class="f-t s-l" d="M26 124h168a8 8 0 0 1 8 6l14 58H4l14-58a8 8 0 0 1 8-6z" stroke-width="3" stroke-linejoin="round"/>
+          <rect class="f-l" x="40" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="60" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="80" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="100" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="120" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="38" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="58" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="78" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="98" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="118" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="36" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="56" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="76" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="96" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="116" y="167" width="14" height="9" rx="3"/>
+          <rect class="f-y" x="150" y="138" width="32" height="38" rx="5"/>
+          <rect class="f-t s-l" x="2" y="188" width="216" height="34" rx="8" stroke-width="3"/><rect class="f-y" x="90" y="201" width="40" height="7" rx="3.5"/></g>
+        <g class="em4"><g transform="translate(4 84.96) scale(1.22)"><rect class="f-a" x="52" y="75" width="54" height="12" rx="6"/></g></g>
+        <g transform="translate(1233 84.96) scale(1.22)"><rect class="f-t s-l" x="0" y="0" width="140" height="222" rx="14" stroke-width="3"/>
+          <rect class="f-u s-l" x="14" y="16" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="43" r="6"/><rect class="f-y" x="50" y="34" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="48" width="38" height="8" rx="4"/><rect class="f-u s-l" x="14" y="82" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="109" r="6"/><rect class="f-y" x="50" y="100" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="114" width="38" height="8" rx="4"/><rect class="f-u s-l" x="14" y="148" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="175" r="6"/><rect class="f-y" x="50" y="166" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="180" width="38" height="8" rx="4"/></g>
+      </svg>
+      <svg class="cena so-cel" viewBox="0 0 560 350" aria-hidden="true" focusable="false">
+        <path class="f-r"  d="M36 59.79h174.5a14 14 0 0 1 14 14v30.05a14 14 0 0 1-14 14h-134.5l-14 16l-8-16h-18a14 14 0 0 1-14-14v-30.05a14 14 0 0 1 14-14z"/><text class="f-sobre" x="123.25" y="98.27" text-anchor="middle" font-size="27" font-weight="600">Oi, servidor?</text>
+        <g class="em23"><path class="s-p f-u" stroke-width="2.5" stroke-dasharray="8 6" d="M347.9 59.79h193.4a14 14 0 0 1 14 14v30.05a14 14 0 0 1-14 14h-14l-14 16l-8-16h-157.4a14 14 0 0 1-14-14v-30.05a14 14 0 0 1 14-14z"/><text class="f-p" x="444.6" y="98.27" text-anchor="middle" font-size="27" font-weight="600">sem resposta</text></g>
+        <g class="em4"><path class="f-r"  d="M385.7 59.79h155.6a14 14 0 0 1 14 14v30.05a14 14 0 0 1-14 14h-14l-14 16l-8-16h-119.6a14 14 0 0 1-14-14v-30.05a14 14 0 0 1 14-14z"/><text class="f-sobre" x="463.5" y="98.27" text-anchor="middle" font-size="27" font-weight="600">Oi, caixa!</text></g>
+        <g class="ate3"><path class="s-p" d="M212.16 245.68H408" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 15"/></g>
+        <path class="s-r em4 fio" d="M212.16 245.68H384" stroke-width="6" stroke-linecap="round"/>
+        <g class="em23"><circle class="f-t s-p" cx="308.08" cy="245.68" r="21.6" stroke-width="4"/><path class="s-p" d="M300.88 238.48l14.4 14.4m0-14.4l-14.4 14.4" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="em3"><circle class="s-r" cx="308.08" cy="245.68" r="37.5" fill="none" stroke-width="8"/><path class="s-r" d="M335.08 272.68l28.5 28.5" stroke-width="14" stroke-linecap="round"/><text class="f-x" x="308.08" y="194.68" text-anchor="middle" font-size="27" font-weight="700">parava aqui</text></g>
+        <g class="carta carta-cel"><g transform="translate(214.16 226.68) scale(0.76)"><rect class="f-t s-r" x="0" y="0" width="68" height="50" rx="8" stroke-width="4"/><path class="s-r" d="M4 8l30 22l30-22" fill="none" stroke-width="4" stroke-linejoin="round"/></g></g>
+        <g transform="translate(4 141.84) scale(0.88)">
+          <rect class="f-u s-l" x="34" y="0" width="152" height="100" rx="12" stroke-width="3"/>
+          <rect class="f-x" x="52" y="22" width="64" height="9" rx="4.5"/><rect class="f-y" x="52" y="42" width="96" height="8" rx="4"/><rect class="f-y" x="52" y="58" width="78" height="8" rx="4"/><rect class="f-p" x="52" y="76" width="54" height="10" rx="5"/>
+          <path class="s-l" d="M110 100v24" stroke-width="14"/>
+          <path class="f-t s-l" d="M26 124h168a8 8 0 0 1 8 6l14 58H4l14-58a8 8 0 0 1 8-6z" stroke-width="3" stroke-linejoin="round"/>
+          <rect class="f-l" x="40" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="60" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="80" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="100" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="120" y="137" width="14" height="9" rx="3"/><rect class="f-l" x="38" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="58" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="78" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="98" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="118" y="152" width="14" height="9" rx="3"/><rect class="f-l" x="36" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="56" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="76" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="96" y="167" width="14" height="9" rx="3"/><rect class="f-l" x="116" y="167" width="14" height="9" rx="3"/>
+          <rect class="f-y" x="150" y="138" width="32" height="38" rx="5"/>
+          <rect class="f-t s-l" x="2" y="188" width="216" height="34" rx="8" stroke-width="3"/><rect class="f-y" x="90" y="201" width="40" height="7" rx="3.5"/></g>
+        <g class="em4"><g transform="translate(4 141.84) scale(0.88)"><rect class="f-a" x="52" y="75" width="54" height="12" rx="6"/></g></g>
+        <g transform="translate(428 141.84) scale(0.88)"><rect class="f-t s-l" x="0" y="0" width="140" height="222" rx="14" stroke-width="3"/>
+          <rect class="f-u s-l" x="14" y="16" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="43" r="6"/><rect class="f-y" x="50" y="34" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="48" width="38" height="8" rx="4"/><rect class="f-u s-l" x="14" y="82" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="109" r="6"/><rect class="f-y" x="50" y="100" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="114" width="38" height="8" rx="4"/><rect class="f-u s-l" x="14" y="148" width="112" height="54" rx="9" stroke-width="2.5"/><circle class="f-a" cx="32" cy="175" r="6"/><rect class="f-y" x="50" y="166" width="58" height="8" rx="4"/><rect class="f-l" x="50" y="180" width="38" height="8" rx="4"/></g>
+      </svg>
+      <ol class="historia">
+      <li><button type="button" data-ir="1"><b>O caixa chamou</b><span>No Supermercado Favo, ele vendia sem dar baixa no estoque nem emitir nota.</span></button></li>
+      <li><button type="button" data-ir="2"><b>Ninguém respondeu</b><span>Ficou uns 10 dias assim, e o suporte não achava a causa.</span></button></li>
+      <li><button type="button" data-ir="3" aria-current="step"><b>Achei onde parava</b><span>Com teste de conexão (ping) e acesso remoto, vi que ele não falava com o servidor.</span></button></li>
+      <li><button type="button" data-ir="4"><b>Voltou a falar</b><span>Levei o diagnóstico pro fornecedor, que reconfigurou o banco de dados.</span></button></li>
+    </ol>
+    </section>
+    <div class="lado2 lilas g11">
+
+      <section class="meio">
+        <svg class="cena" viewBox="0 0 700 282" aria-hidden="true" focusable="false">
+          <g transform="translate(52 32) scale(1)"><path class="s-r" d="M62 62h14a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H62" fill="none" stroke-width="9"/><rect class="f-r" x="0" y="40" width="66" height="130" rx="13"/><rect class="f-c" x="12" y="4" width="42" height="32" rx="8"/><rect class="f-x" x="6" y="30" width="54" height="13" rx="5"/><rect class="f-c" x="0" y="86" width="66" height="34" opacity=".55"/></g>
+          <rect class="f-y" x="0" y="206" width="172" height="10" rx="5"/><path class="s-y" d="M24 216v16M148 216v16" stroke-width="7" stroke-linecap="round"/><text class="f-x" x="86" y="266" text-anchor="middle" font-size="32">sozinha</text>
+          <path class="s-a" d="M196 128H242m-15-13l15 13l-15 13" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(278 84) scale(1)"><path class="f-l" d="M6 0h64l6 14v100a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V14z"/><path class="f-y" d="M6 0h64l6 14H0z"/><rect class="f-t" x="11" y="38" width="54" height="54" rx="27"/><path class="f-x" d="M38 46c13 4 13 34 0 38c-13-4-13-34 0-38z" transform="rotate(28 38 65)"/><path class="s-t" d="M38 47c-5 12 5 24 0 36" transform="rotate(28 38 65)" fill="none" stroke-width="3"/></g>
+          <g transform="translate(364 84) scale(1)"><path class="f-l" d="M6 0h64l6 14v100a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V14z"/><path class="f-y" d="M6 0h64l6 14H0z"/><rect class="f-t" x="11" y="38" width="54" height="54" rx="27"/><path class="f-x" d="M38 46c13 4 13 34 0 38c-13-4-13-34 0-38z" transform="rotate(28 38 65)"/><path class="s-t" d="M38 47c-5 12 5 24 0 36" transform="rotate(28 38 65)" fill="none" stroke-width="3"/></g>
+          <g transform="translate(458 32) scale(1)"><path class="s-r" d="M62 62h14a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H62" fill="none" stroke-width="9"/><rect class="f-r" x="0" y="40" width="66" height="130" rx="13"/><rect class="f-c" x="12" y="4" width="42" height="32" rx="8"/><rect class="f-x" x="6" y="30" width="54" height="13" rx="5"/><rect class="f-c" x="0" y="86" width="66" height="34" opacity=".55"/></g>
+          <rect class="f-y" x="262" y="206" width="316" height="10" rx="5"/><path class="s-y" d="M286 216v16M554 216v16" stroke-width="7" stroke-linecap="round"/><text class="f-x" x="420" y="266" text-anchor="middle" font-size="32" font-weight="600">do lado do café</text>
+          <path class="s-l" d="M564 100H608" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 12"/><path class="f-t s-l" d="M620 100q38-42 76 0q-38 42-76 0z" stroke-width="4.5" stroke-linejoin="round"/><circle class="f-r" cx="654" cy="100" r="13"/>
+        </svg>
+        <h2>Mostrei pra equipe o que vende <em>junto</em>.</h2>
+        <p>No Favo, a garrafa térmica passou a vender quando foi pro lado do café, na altura do olho.</p>
+      </section>
+
+      <section class="meio">
+        <svg class="cena" viewBox="0 0 700 282" aria-hidden="true" focusable="false">
+          <rect class="f-t s-l" x="2" y="2" width="286" height="236" rx="14" stroke-width="3"/><path class="f-l" d="M16 2h258a14 14 0 0 1 14 14v24H2V16A14 14 0 0 1 16 2z"/><path class="s-l" d="M2 80H288M2 120H288M2 160H288M2 200H288M44 40V238M176 40V238" stroke-width="2.5"/><rect class="f-r" x="45" y="121" width="242" height="38" opacity=".32"/><rect class="f-x" x="58" y="56" width="70" height="8" rx="4"/><rect class="f-y" x="190" y="56" width="34" height="8" rx="4"/><rect class="f-y" x="16" y="56" width="14" height="8" rx="4"/><rect class="f-x" x="58" y="96" width="110" height="8" rx="4"/><rect class="f-y" x="190" y="96" width="48" height="8" rx="4"/><rect class="f-y" x="16" y="96" width="14" height="8" rx="4"/><rect class="f-r" x="58" y="136" width="56" height="8" rx="4"/><rect class="f-r" x="190" y="136" width="62" height="8" rx="4"/><rect class="f-y" x="16" y="136" width="14" height="8" rx="4"/><rect class="f-x" x="58" y="176" width="92" height="8" rx="4"/><rect class="f-y" x="190" y="176" width="34" height="8" rx="4"/><rect class="f-y" x="16" y="176" width="14" height="8" rx="4"/><rect class="f-x" x="58" y="216" width="78" height="8" rx="4"/><rect class="f-y" x="190" y="216" width="48" height="8" rx="4"/><rect class="f-y" x="16" y="216" width="14" height="8" rx="4"/><path class="s-a" d="M308 120H420m-15-13l15 13l-15 13" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect class="f-t s-l" x="444" y="2" width="118" height="112" rx="14" stroke-width="3"/><path class="f-l" d="M483 26l20-9l20 9v24l-20 9l-20-9z"/><path class="s-t" d="M483 26l20 9l20-9M503 35v24" fill="none" stroke-width="3"/><rect class="f-x" x="460" y="74" width="64" height="8" rx="4"/><rect class="f-y" x="460" y="90" width="44" height="8" rx="4"/><circle class="f-a" cx="544" cy="94" r="10"/><path class="s-u" d="M539.8 94.3l3 3.2l5.6 -6.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="f-t s-r" x="578" y="2" width="118" height="112" rx="14" stroke-width="4"/><path class="f-r" d="M617 26l20-9l20 9v24l-20 9l-20-9z"/><path class="s-t" d="M617 26l20 9l20-9M637 35v24" fill="none" stroke-width="3"/><rect class="f-r" x="594" y="74" width="64" height="8" rx="4"/><rect class="f-y" x="594" y="90" width="44" height="8" rx="4"/><circle class="f-a" cx="678" cy="94" r="10"/><path class="s-u" d="M673.8 94.3l3 3.2l5.6 -6.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="f-t s-l" x="444" y="126" width="118" height="112" rx="14" stroke-width="3"/><path class="f-l" d="M483 150l20-9l20 9v24l-20 9l-20-9z"/><path class="s-t" d="M483 150l20 9l20-9M503 159v24" fill="none" stroke-width="3"/><rect class="f-x" x="460" y="198" width="64" height="8" rx="4"/><rect class="f-y" x="460" y="214" width="44" height="8" rx="4"/><circle class="f-a" cx="544" cy="218" r="10"/><path class="s-u" d="M539.8 218.3l3 3.2l5.6 -6.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="f-t s-l" x="578" y="126" width="118" height="112" rx="14" stroke-width="3"/><path class="f-l" d="M617 150l20-9l20 9v24l-20 9l-20-9z"/><path class="s-t" d="M617 150l20 9l20-9M637 159v24" fill="none" stroke-width="3"/><rect class="f-x" x="594" y="198" width="64" height="8" rx="4"/><rect class="f-y" x="594" y="214" width="44" height="8" rx="4"/><circle class="f-a" cx="678" cy="218" r="10"/><path class="s-u" d="M673.8 218.3l3 3.2l5.6 -6.4" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text class="f-x" x="145" y="272" text-anchor="middle" font-size="32">planilha do cliente</text><text class="f-x" x="570" y="272" text-anchor="middle" font-size="32" font-weight="600">cadastro no Bling</text>
+        </svg>
+        <h2>Passei os <em>dados</em> da planilha pro Bling.</h2>
+        <p>Foram centenas de produtos, num freela. O Bling é o sistema de gestão da loja. Quando dava erro, eu lia a documentação em inglês e resolvia.</p>
+      </section>
+    </div>
+
+    <section class="hoje g11">
+      <div>
+        <h2>Hoje faço de 25 a 40 <em>atendimentos</em> por dia.</h2>
+        <svg class="cena so-pc" viewBox="0 0 712 100" aria-hidden="true" focusable="false">
+          <g transform="translate(0 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(36 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(72 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(108 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(144 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(180 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(216 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(252 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(288 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(324 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(360 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(396 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(432 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(468 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(504 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(540 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(576 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(612 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(648 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(684 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(0 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(36 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(72 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(108 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(144 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(180 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(216 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(252 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(288 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(324 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(360 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(396 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(432 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(468 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(504 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(540 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(576 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(612 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(648 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(684 56) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+        </svg>
+        <svg class="cena so-cel" viewBox="0 0 352 212" aria-hidden="true" focusable="false">
+          <g transform="translate(0 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(36 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(72 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(108 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(144 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(180 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(216 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(252 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(288 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(324 0) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(0 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(36 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(72 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(108 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(144 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(180 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(216 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(252 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(288 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(324 56) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(0 112) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(36 112) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(72 112) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(108 112) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(144 112) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          <g transform="translate(180 112) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(216 112) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(252 112) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(288 112) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(324 112) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(0 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(36 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(72 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(108 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(144 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(180 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(216 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(252 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(288 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+          <g transform="translate(324 168) scale(1)"><circle class="f-t s-l" cx="14" cy="9.5" r="7.75" stroke-width="2.5"/><path class="f-t s-l" d="M1.3 41V34a12.7 12.7 0 0 1 25.4 0v7a1.7 1.7 0 0 1-1.7 1.7H3a1.7 1.7 0 0 1-1.7-1.7z" stroke-width="2.5"/></g>
+        </svg>
+        <p>É no Poupatempo, usando 6 sistemas do governo de SP.</p>
+      </div>
+      <div>
+        <h2>E tô <em>estudando</em>.</h2>
+        <ul class="cursos">
+          <li><b>CS50P, Harvard</b><span>Python, cursando</span></li>
+          <li><b>CS50x, Harvard</b><span>computação, cursando</span></li>
+          <li><b>Gestão da TI, UNIP</b><span>começa em fev. de 2027</span></li>
+          <li><b>Inglês B1</b><span>leitura C1</span></li>
         </ul>
       </div>
+    </section>
 
-      <figure class="fila" data-fila
-        data-texto-pausar="Pausar" data-texto-continuar="Continuar" data-texto-rodar="Rodar demonstração">
-        <figcaption>
-          <strong>Janela deslizante do Throttle.</strong>
-          Até 5 requisições a cada 6 segundos. O que passa disso espera.
-        </figcaption>
-        <div class="trilho" aria-hidden="true">
-          <div class="janela"><span>últimos 6 s</span></div>
-          <span class="raia raia-liberada">liberadas</span>
-          <span class="raia raia-espera">na espera</span>
+    <section class="fila lilas g57" id="python" data-fila data-texto-pausar="Pausar" data-texto-continuar="Continuar">
+      <h2>Cabem 5. O próximo volta <em>depois</em>.</h2>
+      <p class="cab2">O Throttle é meu projeto de estudo em Python. Funciona como porteiro: entram 5 e, se lotou, quem chega volta depois. Assim, nenhum cliente sozinho derruba o sistema. A regra já funciona. A próxima etapa é a API, que liga isso a outros sistemas.</p>
+      <div class="pista" aria-hidden="true">
+        <div class="rua">
+          <svg class="cena" viewBox="0 0 130 48" aria-hidden="true" focusable="false">
+            <g transform="translate(2 2) scale(1)"><circle class="f-y" cx="14" cy="9" r="9"/><path class="f-y" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+            <g transform="translate(50 2) scale(1)"><circle class="f-r" cx="14" cy="9" r="9"/><path class="f-r" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+            <g transform="translate(98 2) scale(1)"><circle class="f-y" cx="14" cy="9" r="9"/><path class="f-y" d="M0 42V34a14 14 0 0 1 28 0v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/></g>
+          </svg>clientes chegando</div>
+        <div class="vagas">
+          <div class="vaga" data-espaco>
+            <span><i class="so-pc">espaço </i>1</span><b></b>
+          </div>
+          <div class="vaga" data-espaco>
+            <span><i class="so-pc">espaço </i>2</span><b></b>
+          </div>
+          <div class="vaga" data-espaco>
+            <span><i class="so-pc">espaço </i>3</span><b></b>
+          </div>
+          <div class="vaga" data-espaco>
+            <span><i class="so-pc">espaço </i>4</span><b></b>
+          </div>
+          <div class="vaga" data-espaco>
+            <span><i class="so-pc">espaço </i>5</span><b></b>
+          </div>
         </div>
-        <p class="placar">
-          <span>Liberadas <b data-liberadas>0</b></span>
-          <span>Na espera (HTTP 429) <b data-bloqueadas>0</b></span>
-        </p>
-        <div class="controles">
-          <button type="button" data-acao="rajada">Mandar 8 de uma vez</button>
-          <button type="button" data-acao="pausar" aria-pressed="false">Pausar</button>
+        <div class="fora">
+          <span>voltam depois</span><div data-recusados data-vazio="ninguém">
+          </div>
         </div>
-      </figure>
+      </div>
+      <div class="controles">
+        <span><b class="conta" data-entraram>0</b> entraram</span><span><b class="conta" data-voltaram>0</b> voltaram depois</span><span class="chave"><b aria-hidden="true">nº</b>cliente</span><span class="chave"><i aria-hidden="true"></i>tempo até liberar</span><span class="fim"><button class="bt linha" type="button" data-acao="pausar">Pausar</button>
+          <button class="bt cheio" type="button" data-acao="rajada">Mandar 8 de uma vez</button></span>
+      </div>
     </section>
 
-    <section id="projetos" class="secao" aria-labelledby="titulo-projetos">
-      <h2 id="titulo-projetos">Projetos</h2>
-
-      <article class="caso">
-        <h3>Site da Sudeste Montagens e Estruturas Metálicas</h3>
-        <p class="estado">Cliente real, Pradópolis-SP. Página de teste no ar; a versão final espera as respostas dos sócios.</p>
-        <img class="print" src="img/sudeste-640.webp" srcset="img/sudeste-640.webp 640w, img/sudeste-1280.webp 1280w" sizes="(min-width: 60rem) 40rem, 100vw" width="640" height="358" alt="Topo do site da Sudeste: foto de um galpão com cobertura metálica ao lado do título Fabricação e montagem de estruturas metálicas, em azul-marinho.">
-        <dl class="ficha">
-          <dt>Problema</dt>
-          <dd>A empresa tinha só um site antigo e nenhum perfil no Google. Quem procurava estrutura metálica na região não achava a Sudeste.</dd>
-          <dt>O que eu fiz</dt>
-          <dd>Alinhei o briefing com os sócios, mantive a identidade visual da apresentação deles e organizei as fotos das obras por tipo de serviço. O pedido de orçamento monta a mensagem e abre o WhatsApp, sem guardar dado de ninguém.</dd>
-          <dt>Resultado</dt>
-          <dd>44 testes automatizados e checagem de vulnerabilidades conhecidas (CVE) antes de cada publicação.</dd>
-          <dt>Stack</dt>
-          <dd>HTML, CSS e JavaScript sem framework, testes com o test runner do Node.js, Cloudflare Workers.</dd>
-          <dt>Minha mão e a IA</dt>
-          <dd>O código foi escrito com o Claude Code. Eu defini o escopo, as regras de segurança e o que entrava ou não, revisei cada entrega e recusei o que não servia.</dd>
-        </dl>
-        <p class="acoes"><a href="https://sudeste-site.gabrielneto-prod.workers.dev/">Ver a página de teste</a></p>
-      </article>
-
-      <article class="caso">
-        <h3>Throttle</h3>
-        <p class="estado">Em construção. Pausado enquanto termino o CS50P, o curso de Python de Harvard.</p>
-        <dl class="ficha">
-          <dt>Problema</dt>
-          <dd>Uma API aberta pode ser derrubada ou abusada por um único cliente que manda requisições demais.</dd>
-          <dt>O que eu fiz</dt>
-          <dd>Planejei uma API multi-tenant: cada empresa cadastrada recebe uma chave, e o serviço conta e limita as requisições de cada cliente dela. Antes de começar o projeto, validei a lógica da janela deslizante num script separado. É a mesma lógica da demonstração no topo desta página.</dd>
-          <dt>Stack planejada</dt>
-          <dd>Python, FastAPI, PostgreSQL e Redis, num monolito modular com separação por tenant. Até agora, só a lógica da janela deslizante foi validada.</dd>
-          <dt>Minha mão e a IA</dt>
-          <dd>Estou aprendendo Python do zero com este projeto. As decisões de arquitetura são minhas e cada etapa fica documentada.</dd>
-        </dl>
-      </article>
-    </section>
-
-    <section id="ia" class="secao" aria-labelledby="titulo-ia">
-      <h2 id="titulo-ia">Como trabalho com IA</h2>
-      <ul class="regras">
-        <li><strong>Briefing antes de código.</strong> Nada começa sem escopo aprovado por escrito.</li>
-        <li><strong>Segurança desde o primeiro commit.</strong> Senha só com hash, dado sensível cifrado e checagem de CVE antes de publicar.</li>
-        <li><strong>Revisão por um juiz externo.</strong> Peço para outra IA atacar o plano antes de construir.</li>
-        <li><strong>Testes antes de entregar.</strong> Entrega com teste vermelho não sai.</li>
-      </ul>
-    </section>
-
-    <section id="antes" class="secao" aria-labelledby="titulo-antes">
-      <h2 id="titulo-antes">Antes do código</h2>
-      <p class="intro">Antes de programar, trabalhei com atendimento e sistemas. Três situações que mostram como eu resolvo problema.</p>
-
-      <article class="caso caso-curto">
-        <h3>O caixa que não dava baixa no estoque</h3>
-        <p class="estado">Supermercado Favo</p>
-        <p>Por dez dias as vendas do caixa principal não baixavam o estoque, e o suporte não achou a causa. Passei três dias testando a comunicação entre os terminais, presencialmente e por acesso remoto, até provar que eles não falavam com o servidor. Acionei o fornecedor do sistema já com o diagnóstico, e eles reconfiguraram o banco de dados.</p>
-        <p class="licao">Escalar com diagnóstico é diferente de escalar com sintoma.</p>
-      </article>
-
-      <article class="caso caso-curto">
-        <h3>Seis sistemas no mesmo turno</h3>
-        <p class="estado">Poupatempo de Pradópolis</p>
-        <p>Atendo de 25 a 40 pessoas por dia usando seis sistemas no mesmo turno, como e-CNH e e-CRV. O posto costuma ficar em segundo ou terceiro no ranking de produtividade.</p>
-        <p class="licao">A conferência repetida existe porque, mesmo assim, alguma coisa passa. É o mesmo motivo de existir teste automatizado.</p>
-      </article>
-
-      <article class="caso caso-curto">
-        <h3>O caixa rápido que não era rápido</h3>
-        <p class="estado">Supermercado Real Mais</p>
-        <p>Observei por meses as filas das sextas de oferta: clientes com compras grandes, vindos do açougue e da padaria, iam para o caixa rápido. Depois de alinhar com o conferente e com a fiscal, levamos o caixa rápido para a área do hortifruti, e eu colocava nele o operador mais ágil. A mudança funcionou e ficou.</p>
-        <p class="licao">Antes de mudar um fluxo, olhe os dados dele.</p>
-      </article>
-    </section>
-
-    <section id="contato" class="secao contato" aria-labelledby="titulo-contato">
-      <h2 id="titulo-contato">Contato</h2>
-      <p>Procuro minha primeira vaga como dev full stack júnior. Moro em Pradópolis-SP e topo trabalho remoto, ou presencial e híbrido em Ribeirão Preto.</p>
-      <ul class="links">
-        <li><a href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a></li>
-        <li><a href="https://github.com/gabriel-neto7">GitHub</a></li>
-      </ul>
+    <section class="chama g57" id="contato">
+      <div class="frase">
+        <h2>Me chama pra <em>conversar</em>.</h2>
+        <p>Moro em Pradópolis, SP. Posso trabalhar remoto ou em Ribeirão Preto.</p>
+      </div>
+      <div class="links bloco sangra">
+        <a class="bt cheio" href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9"/>
+        </svg></a>
+        <a class="bt" href="https://www.linkedin.com/in/gabrielneto7/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9"/>
+        </svg></a>
+        <a class="bt" href="https://github.com/gabriel-neto7" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17L17 7M8 7h9v9"/>
+        </svg></a>
+        <a class="bt" href="docs/Curriculo-Gabriel-Neto.pdf" download>Baixar currículo<svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v12m-6-5l6 6l6-6M5 21h14"/>
+        </svg></a>
+      </div>
     </section>
   </main>
-
-  <footer class="rodape">
-    <p>Site estático, sem cookies e sem rastreamento. Código aberto no <a href="https://github.com/gabriel-neto7/portfolio">GitHub</a>.</p>
-  </footer>
 </body>
 </html>
