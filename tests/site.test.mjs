@@ -124,7 +124,11 @@ test('o currículo baixa de verdade: link com download e PDF na pasta publicada'
 test('a logo fica no menu com o nome como texto alternativo, e também na aba', () => {
   assert.match(paginas.pt, /<strong><a href="#inicio"><img src="marca\.svg" width="58" height="57" alt="Gabriel Neto, voltar ao início"><\/a><\/strong>/);
   assert.match(paginas.en, /<strong><a href="#inicio"><img src="\.\.\/marca\.svg" width="58" height="57" alt="Gabriel Neto, back to the top"><\/a><\/strong>/);
-  for (const arquivo of ['site/marca.svg', 'site/favicon.svg']) {
+  // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
+  for (const p of ['index.html', 'en/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
+    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-dragao\.svg"/, p);
+  }
+  for (const arquivo of ['site/marca.svg', 'site/icone-dragao.svg']) {
     const svg = ler(arquivo);
     assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
     // Só desenho: SVG pode levar script ou puxar coisa de fora, então isso fica proibido.
