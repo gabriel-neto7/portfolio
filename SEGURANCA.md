@@ -174,7 +174,7 @@ Não declare "seguro" sem evidência. Não esconda achado por ser pequeno: impac
 ## Mapa (20/12/2026)
 - Stack: HTML, CSS e JavaScript puro, sem framework e sem pacote npm. Testes com `node --test`.
 - Hospedagem: Cloudflare Workers só com arquivos estáticos (`wrangler.jsonc`, pasta `site/`), sem código de servidor.
-- Superfície de ataque: 2 páginas HTML, 2 scripts (`site/js/fila.js` e `site/js/caixa.js`), CSS, fonte, imagens próprias e o currículo em PDF. Nenhuma entrada do visitante, nenhum formulário, nenhuma chamada de rede, nenhum cookie.
+- Superfície de ataque: 6 páginas HTML (início, app Cadence e política de privacidade, em duas línguas), 2 scripts (`site/js/fila.js` e `site/js/caixa.js`), CSS, fonte, imagens próprias e o currículo em PDF. Nenhuma entrada do visitante, nenhum formulário, nenhuma chamada de rede, nenhum cookie.
 
 ## Checklist aplicado
 | Item | Resultado | Evidência |
@@ -203,3 +203,4 @@ Não declare "seguro" sem evidência. Não esconda achado por ser pequeno: impac
 | 2026-12-24 | Visual novo: cena do caixa, currículo em PDF e fonte trocada. Continua estático, sem entrada do visitante. O PDF saiu sem telefone, autor ou palavras-chave. Testado no Chrome com os cabeçalhos do `_headers` ligados (menos `upgrade-insecure-requests`, que exige HTTPS): nenhum bloqueio de CSP. | — | — | `tests/repo.test.mjs`, `tests/caixa.test.mjs`, `tests/site.test.mjs` |
 | 2026-12-20 | Site aberto aos buscadores a pedido do Gabriel: `noindex` retirado, robots.txt liberado, sitemap e canonical. Não muda a superfície de ataque (continua estático, sem dado de visitante). | — | — | `tests/cabecalhos.test.mjs` |
 | 2026-12-24 | Logo em SVG no menu e na aba. SVG pode levar script ou carregar coisa de fora; estes têm só desenho. | — | Teste proíbe script, estilo, evento e link dentro dos dois SVGs | `tests/site.test.mjs` |
+| 2026-12-24 | Páginas do Cadence (app e política de privacidade). Só texto e duas imagens WebP sem metadados, sem script. Links de fora novos: conexões da Conta do Google e política de API do Google. | — | — | `tests/cadence.test.mjs`, `tests/repo.test.mjs` |

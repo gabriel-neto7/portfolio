@@ -10,4 +10,24 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/"/>
   </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/cadence/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/cadence/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/cadence/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/"/>
+  </url>
 </urlset>

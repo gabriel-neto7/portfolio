@@ -6,6 +6,7 @@ Site pessoal em português e inglês. Estático, sem framework, publicado no Clo
 |---|---|
 | `site/` | O site. **Só esta pasta vai para o ar.** |
 | `site/index.html`, `site/en/index.html` | Página em português e em inglês. |
+| `site/cadence/`, `site/en/cadence/` | App Cadence: página do app e política de privacidade, em português e inglês. O login do Google do app aponta para estes endereços: não mudar. |
 | `site/js/fila.js` | Demonstração da janela deslizante do Throttle, contada como um porteiro: cabem 5, o próximo volta depois. |
 | `site/js/caixa.js` | Cena do caixa que parou de falar com o servidor: 4 passos, pela rolagem ou por clique. |
 | `site/docs/` | Currículo em PDF (sem telefone). |
