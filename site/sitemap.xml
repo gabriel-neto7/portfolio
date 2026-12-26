@@ -30,4 +30,7 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/"/>
   </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/sites/</loc>
+  </url>
 </urlset>
