@@ -1,0 +1,9 @@
+#!/bin/sh
+# Roda todos os testes antes de cada commit. Se um reprovar, o commit não acontece.
+# Para ligar num clone novo: git config core.hooksPath .githooks
+echo "Rodando os testes antes do commit..."
+if ! saida=$(npm test 2>&1); then
+  echo "$saida" | grep -E "^✖|AssertionError"
+  echo "Algum teste reprovou: o commit foi cancelado."
+  exit 1
+fi
