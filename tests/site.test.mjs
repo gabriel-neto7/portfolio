@@ -86,15 +86,6 @@ test('links de fora só por HTTPS e para destinos conhecidos', () => {
   }
 });
 
-test('a demonstração do Throttle tem pausa, rajada, 5 espaços e textos nas duas línguas', () => {
-  for (const h of Object.values(carreira)) {
-    assert.match(h, /<button[^>]*data-acao="pausar"/);
-    assert.match(h, /<button[^>]*data-acao="rajada"/);
-    assert.match(h, /data-texto-pausar="[^"]+" data-texto-continuar="[^"]+"/);
-    assert.equal((h.match(/data-espaco/g) || []).length, 5);
-  }
-});
-
 test('a cena do caixa tem 4 passos em botão e o texto deles aparece sem JavaScript', () => {
   for (const h of Object.values(carreira)) {
     const passos = [...h.matchAll(/<button[^>]*data-ir="(\d)"[^>]*>\s*<b>[^<]+<\/b>\s*<span>[^<]{10,}<\/span>/g)].map((m) => m[1]);

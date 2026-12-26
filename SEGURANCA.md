@@ -174,7 +174,7 @@ Não declare "seguro" sem evidência. Não esconda achado por ser pequeno: impac
 ## Mapa (20/12/2026)
 - Stack: HTML, CSS e JavaScript puro, sem framework e sem pacote npm. Testes com `node --test`.
 - Hospedagem: Cloudflare Workers só com arquivos estáticos (`wrangler.jsonc`, pasta `site/`), sem código de servidor.
-- Superfície de ataque: 6 páginas HTML (início, app Cadence e política de privacidade, em duas línguas), 2 scripts (`site/js/fila.js` e `site/js/caixa.js`), CSS, fonte, imagens próprias e o currículo em PDF. Nenhuma entrada do visitante, nenhum formulário, nenhuma chamada de rede, nenhum cookie.
+- Superfície de ataque: 6 páginas HTML (início, app Cadence e política de privacidade, em duas línguas), scripts próprios (`site/js/`), CSS, fonte, imagens próprias e o currículo em PDF. Nenhuma entrada do visitante, nenhum formulário, nenhuma chamada de rede, nenhum cookie.
 
 ## Checklist aplicado
 | Item | Resultado | Evidência |
@@ -182,7 +182,7 @@ Não declare "seguro" sem evidência. Não esconda achado por ser pequeno: impac
 | 1. Segredos e repositório | Seguro | `tests/repo.test.mjs` procura chaves, tokens e arquivos .env; `.gitignore` conferido. Único dado pessoal: o e-mail público de contato do Gabriel. |
 | 2. Autenticação e sessão | Não se aplica | Site sem login. |
 | 3. Controle de acesso | Não se aplica | Tudo é público por definição. |
-| 4. Validação de entrada / XSS | Seguro | Não existe entrada. O script não usa innerHTML, eval nem rede (`tests/fila.test.mjs`). CSP sem `unsafe-inline` (`tests/cabecalhos.test.mjs`). |
+| 4. Validação de entrada / XSS | Seguro | Não existe entrada. O script não usa innerHTML, eval nem rede (`tests/scripts.test.mjs`). CSP sem `unsafe-inline` (`tests/cabecalhos.test.mjs`). |
 | 5. Upload e URL de imagem | Não se aplica | Só imagens próprias, WebP sem metadados (`tests/repo.test.mjs`). |
 | 6. Concorrência | Não se aplica | Sem estado no servidor. |
 | 7. Lógica de negócio | Não se aplica | Sem dinheiro ou saldo. |

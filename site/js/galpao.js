@@ -1,15 +1,15 @@
 // Galpão que gira e aproxima até a solda.
 // Giro: um vídeo de meia volta a 60 quadros por segundo (o galpão é igual do outro lado).
-// Zoom: em 10 ângulos do giro existe um conjunto de 6 fotos, cada uma 1,6x mais perto, empilhadas em volta do mesmo ponto.
+// Zoom: em 8 ângulos do giro existe um conjunto de 6 fotos, cada uma 1,6x mais perto, empilhadas em volta do mesmo ponto.
 // Ao aproximar, o galpão continua girando até o próximo desses ângulos e a câmera já vai chegando.
 const RAZAO = 1.6;
 const NIVEIS = 6;
 const VELOCIDADE = 4; // zoom: no máximo 4 níveis por segundo
 const VOLTA = 10; // segundos de meia volta; o arquivo tem um pouco mais, para emendar sem tranco
-// [quadro do giro, ponto fixo do zoom em % da imagem]; tools/galpao.py imprime estes números
-const ANGULOS = [[0, 4.6663, 36.4431], [55, 9.8274, 41.3751], [122, 90.2553, 41.3216], [177, 95.3684, 36.385], [232, 96.3383, 31.2997],
-  [287, 93.5322, 26.5106], [342, 86.8515, 56.6485], [435, 13.0642, 56.703], [488, 6.5812, 26.398], [545, 3.6506, 31.3568]];
-const NA_BASE = [6, 7]; // nestes dois ângulos o zoom vai para a base do pilar
+// [quadro do giro, ponto fixo do zoom em % da imagem, conjunto de fotos]; tools/galpao.py imprime estes números.
+// Os conjuntos 6 e 7 mostram a base do pilar e ficam de fora: de perto, a solda dali parece mola.
+const ANGULOS = [[0, 4.6663, 36.4431, 0], [55, 9.8274, 41.3751, 1], [122, 90.2553, 41.3216, 2], [177, 95.3684, 36.385, 3],
+  [232, 96.3383, 31.2997, 4], [287, 93.5322, 26.5106, 5], [488, 6.5812, 26.398, 8], [545, 3.6506, 31.3568, 9]];
 
 const EN = document.documentElement.lang === 'en';
 const $ = (s) => document.querySelector(s);
@@ -83,13 +83,10 @@ function usarAngulo(n) {
   perto.forEach((img, i) => {
     img.sizes = parada.sizes;
     img.pronta = false;
-    img.srcset = [800, 1600].map((t) => `/img/galpao-${n}-${i + 1}-${t}.webp ${t}w`).join(', ');
+    img.srcset = [800, 1600].map((t) => `/img/galpao-${ANGULOS[n][3]}-${i + 1}-${t}.webp ${t}w`).join(', ');
     // decode() prepara a foto fora da tela, para ela não travar o movimento quando aparecer.
     img.decode().then(() => { if (angulo === n) img.pronta = true; acordar(); }).catch(() => {});
   });
-  detalhe.textContent = EN
-    ? `${NA_BASE.includes(n) ? 'Anchor bolts, plate and weld.' : 'Weld, bolts and plate.'} Your next client sees your work up close.`
-    : `${NA_BASE.includes(n) ? 'Chumbador, chapa e solda.' : 'Solda, parafuso e chapa.'} Quem vai contratar vê o seu capricho de perto.`;
 }
 
 // ---------- giro ----------

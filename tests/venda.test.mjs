@@ -43,11 +43,11 @@ test('o código não escreve HTML, não executa texto, não lê o endereço e s�
   assert.doesNotMatch(js, /https?:|XMLHttpRequest|WebSocket|sendBeacon/);
 });
 
-test('as 122 fotos e os 2 vídeos que o código pede existem, e o que baixa na entrada é leve', () => {
+test('as 98 fotos e os 2 vídeos que o código pede existem, e o que baixa na entrada é leve', () => {
   const pedidas = ['0-0'];
-  for (let a = 0; a < 10; a++) for (let n = 1; n <= 6; n++) pedidas.push(`${a}-${n}`);
+  for (const a of [0, 1, 2, 3, 4, 5, 8, 9]) for (let n = 1; n <= 6; n++) pedidas.push(`${a}-${n}`);
   for (const p of pedidas) for (const t of [800, 1600]) assert.equal(infoWebp(join(SITE, 'img', `galpao-${p}-${t}.webp`)).largura, t);
-  assert.equal([...js.matchAll(/\[(\d+), [\d.]+, [\d.]+\]/g)].length, 10, '10 ângulos');
+  assert.equal([...js.matchAll(/\[(\d+), [\d.]+, [\d.]+, [0-589]\]/g)].length, 8, '8 ângulos, sem os da base do pilar');
   const peso = (f) => statSync(join(SITE, f)).size;
   assert.ok(peso('img/galpao-0-0-1600.webp') < 120e3);
   assert.ok(peso('video/galpao-1280.mp4') < 3e6);
