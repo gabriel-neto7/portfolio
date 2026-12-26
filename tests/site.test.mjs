@@ -72,7 +72,7 @@ test('imagens com tamanho declarado e texto alternativo (vazio só na logo com n
 });
 
 test('links de fora só por HTTPS e para destinos conhecidos', () => {
-  const permitidos = /^(https:\/\/(github\.com\/gabriel-neto7|www\.linkedin\.com\/in\/gabrielneto7\/|sudeste-site\.gabrielneto-prod\.workers\.dev\/)|mailto:gabrielneto\.prod@gmail\.com(\?subject=Quero%20um%20site)?$)/;
+  const permitidos = /^(https:\/\/(wa\.me\/5516997376869\?text=[\w%.!~-]+$|github\.com\/gabriel-neto7|www\.linkedin\.com\/in\/gabrielneto7\/|sudeste-site\.gabrielneto-prod\.workers\.dev\/)|mailto:gabrielneto\.prod@gmail\.com(\?subject=Quero%20um%20site)?$)/;
   for (const [n, h] of Object.entries(paginas)) {
     for (const m of h.matchAll(/<a\b[^>]*href="([^"#][^"]*)"/g)) if (/^[a-z]+:/i.test(m[1])) assert.match(m[1], permitidos, n);
   }

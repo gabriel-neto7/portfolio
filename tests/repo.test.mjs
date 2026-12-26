@@ -38,6 +38,8 @@ test('nenhum dado pessoal além do contato público (sem CPF, telefone ou outro 
   for (const { nome, texto } of textos) {
     assert.doesNotMatch(texto, /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/, `CPF em ${nome}`);
     assert.doesNotMatch(texto, /\(?\b\d{2}\)?\s?9\d{4}-?\d{4}\b/, `telefone em ${nome}`);
+    // Único telefone público: o WhatsApp do Gabriel, com ok dele em 26/12/2026.
+    for (const m of texto.matchAll(/wa\.me\/(\d+)/g)) assert.equal(m[1], '5516997376869', nome);
     const emails = [...texto.matchAll(/[\w.+-]+@[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b/gi)].map((m) => m[0])
       .filter((e) => e !== 'gabrielneto.prod@gmail.com');
     assert.deepEqual(emails, [], `e-mail inesperado em ${nome}`);

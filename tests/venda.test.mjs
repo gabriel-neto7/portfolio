@@ -32,7 +32,7 @@ test('um h1, link de pular, sem script ou estilo embutido, formulário ou recurs
 
 test('links só para destinos conhecidos e todo botão tem nome', () => {
   const certos = ['#conteudo', '#sudeste', '#como', '/', '/carreira/', 'https://www.linkedin.com/in/gabrielneto7/', 'https://github.com/gabriel-neto7', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
-  for (const m of h.matchAll(/<a\b[^>]*href="([^"]*)"/g)) assert.ok(certos.includes(m[1]), `link inesperado: ${m[1]}`);
+  for (const m of h.matchAll(/<a\b[^>]*href="([^"]*)"/g)) assert.ok(certos.includes(m[1]) || /^https:\/\/wa\.me\/5516997376869\?text=[\w%.!~-]+$/.test(m[1]), `link inesperado: ${m[1]}`);
   for (const b of h.match(/<button[\s\S]*?<\/button>/g)) assert.ok(/aria-label="[^"]+"/.test(b) || b.replace(/<[^>]+>/g, '').trim(), `botão sem nome: ${b}`);
 });
 
