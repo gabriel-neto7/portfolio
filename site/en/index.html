@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://portfolio.gabrielneto-prod.workers.dev/capa.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="icon" href="/icone-dragao.svg" type="image/svg+xml">
+  <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/vitrine.css">
   <link rel="stylesheet" href="/css/venda.css">
@@ -26,20 +26,19 @@
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
   <header>
-    <a class="marca" href="/en/"><img src="/marca.svg" width="58" height="57" alt="Gabriel Neto, home page"></a>
+    <a class="marca" href="/en/"><img src="/marca.svg" width="60" height="60" alt="Gabriel Neto, home page"></a>
     <nav aria-label="Pages">
       <a href="#sudeste">Finished site</a>
-      <a href="#como">How it works</a>
+      <a href="#como">Step by step</a>
       <a href="/en/career/">Career</a>
-      <a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a>
     </nav>
+    <a class="lingua" href="/" hreflang="pt-BR" lang="pt-BR"><span>Português</span><abbr title="Português">PT</abbr></a>
     <a class="contato" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20for%20my%20company.">I want a website</a>
   </header>
   <main id="conteudo">
-    <section class="trilho" aria-label="Steel building">
-      <div class="palco">
+    <section class="palco" aria-label="Steel building">
         <p class="palavra" aria-hidden="true">METAL</p>
-        <div class="cena" tabindex="0" role="application" aria-label="Steel building in 3D. Left and right arrows spin it, plus and minus zoom.">
+        <div class="cena" tabindex="0" role="application" aria-label="Steel building in 3D. Enter turns zoom on, left and right arrows spin it, plus and minus zoom, Esc leaves.">
           <div class="lente">
             <img src="/img/galpao-0-0-800.webp" srcset="/img/galpao-0-0-800.webp 800w, /img/galpao-0-0-1600.webp 1600w" sizes="(max-width: 820px) 108vw, 82vw" fetchpriority="high" width="1600" height="900" alt="Steel-frame building with columns, beams, purlins and cross bracing" draggable="false">
             <video muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
@@ -52,7 +51,7 @@
             <img class="perto" width="1600" height="900" alt="" draggable="false">
           </div>
         </div>
-        <p class="dica"><span class="rato">Scroll to get closer. Drag to spin.</span><span class="dedo">Scroll to get closer. Swipe sideways to spin.</span></p>
+        <p class="dica" data-parada="Click the building to get closer. Drag to spin." data-ativa="Scroll up to zoom in. Esc to leave." data-parada-toque="Tap to get closer. Swipe to spin." data-ativa-toque="Swipe up.">Click the building to get closer. Drag to spin.</p>
         <div class="ficha">
           <h1>Websites for people who work with their hands.</h1>
           <p>Metalwork, steel structures, joinery, glazing.</p>
@@ -60,30 +59,11 @@
         </div>
         <p class="detalhe" aria-live="polite" hidden>Weld, bolts and plate. Your next client sees your work up close.</p>
         <div class="giro">
+          <button type="button" data-sair hidden aria-label="Leave zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <button type="button" data-zoom="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <button type="button" data-zoom="1" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
           <button type="button" data-pausa aria-label="Stop spinning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
         </div>
-      </div>
-    </section>
-
-    <section class="fala">
-      <h2>Up close, your work sells itself.</h2>
-      <p>The website is there to bring clients that close. They see the job, understand what you do and ask for a quote without having to guess.</p>
-    </section>
-
-    <section class="caso" id="sudeste">
-      <div class="texto">
-        <h2>Sudeste Montagens, from Pradópolis, Brazil</h2>
-        <p>Before designing, I listened to the owners and looked at 10 competitors.</p>
-        <p>Jobs are sorted by service. If you need stairs, you see photos of stairs.</p>
-        <a class="abrir" href="https://sudeste-site.gabrielneto-prod.workers.dev/">Open the Sudeste website</a>
-        <p class="nota">Built with Claude Code and led by me.</p>
-      </div>
-      <div class="telas">
-        <img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Sudeste home page, in Portuguese: steel structure and a button to ask for a quote on WhatsApp">
-        <img class="cel" src="/img/sudeste-servicos-cel.webp" width="780" height="532" loading="lazy" alt="Sudeste services on a phone, each with a photo and a link to ask for a quote">
-      </div>
     </section>
 
     <section class="pedido">
@@ -109,13 +89,32 @@
     </section>
 
     <section class="como" id="como">
-      <h2>How it works</h2>
+      <h2>From first chat to live website</h2>
       <ol>
         <li><h3>We talk</h3><p>You tell me what you do, where you work and who usually hires you.</p></li>
         <li><h3>You send the photos</h3><p>Phone photos are fine. I pick the best ones and sort them by service.</p></li>
         <li><h3>I build it and show you</h3><p>You ask for changes. It only goes live with your ok.</p></li>
         <li><h3>The website is yours</h3><p>The domain and the Google profile stay in your name.</p></li>
       </ol>
+    </section>
+
+    <section class="fala">
+      <h2>Up close, your work sells itself.</h2>
+      <p>The website is there to bring clients that close. They see the job, understand what you do and ask for a quote without having to guess.</p>
+    </section>
+
+    <section class="caso" id="sudeste">
+      <div class="texto">
+        <h2>Sudeste Montagens, from Pradópolis, Brazil</h2>
+        <p>Before designing, I listened to the owners and looked at 10 competitors.</p>
+        <p>Jobs are sorted by service. If you need stairs, you see photos of stairs.</p>
+        <a class="abrir" href="https://sudeste-site.gabrielneto-prod.workers.dev/">Open the Sudeste website</a>
+        <p class="nota">Built with Claude Code and led by me.</p>
+      </div>
+      <div class="telas">
+        <img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Sudeste home page, in Portuguese: steel structure and a button to ask for a quote on WhatsApp">
+        <img class="cel" src="/img/sudeste-servicos-cel.webp" width="780" height="532" loading="lazy" alt="Sudeste services on a phone, each with a photo and a link to ask for a quote">
+      </div>
     </section>
 
     <section class="chamada">

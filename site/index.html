@@ -16,7 +16,7 @@
   <meta property="og:image" content="https://portfolio.gabrielneto-prod.workers.dev/capa.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <link rel="icon" href="/icone-dragao.svg" type="image/svg+xml">
+  <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/vitrine.css">
   <link rel="stylesheet" href="/css/venda.css">
@@ -26,20 +26,19 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header>
-    <a class="marca" href="/"><img src="/marca.svg" width="58" height="57" alt="Gabriel Neto, início"></a>
+    <a class="marca" href="/"><img src="/marca.svg" width="60" height="60" alt="Gabriel Neto, início"></a>
     <nav aria-label="Páginas">
       <a href="#sudeste">Site pronto</a>
-      <a href="#como">Como funciona</a>
+      <a href="#como">Passo a passo</a>
       <a href="/carreira/">Carreira</a>
-      <a href="/en/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     </nav>
+    <a class="lingua" href="/en/" hreflang="en" lang="en"><span>English</span><abbr title="English">EN</abbr></a>
     <a class="contato" href="https://wa.me/5516997376869?text=Oi%2C%20Gabriel%21%20Vi%20o%20seu%20portf%C3%B3lio%20e%20quero%20um%20site%20pra%20minha%20empresa.">Quero um site</a>
   </header>
   <main id="conteudo">
-    <section class="trilho" aria-label="Galpão metálico">
-      <div class="palco">
+    <section class="palco" aria-label="Galpão metálico">
         <p class="palavra" aria-hidden="true">METAL</p>
-        <div class="cena" tabindex="0" role="application" aria-label="Galpão metálico em 3D. Setas para os lados giram, mais e menos aproximam.">
+        <div class="cena" tabindex="0" role="application" aria-label="Galpão metálico em 3D. Enter liga o zoom, setas para os lados giram, mais e menos aproximam, Esc sai.">
           <div class="lente">
             <img src="/img/galpao-0-0-800.webp" srcset="/img/galpao-0-0-800.webp 800w, /img/galpao-0-0-1600.webp 1600w" sizes="(max-width: 820px) 108vw, 82vw" fetchpriority="high" width="1600" height="900" alt="Galpão de estrutura metálica com pilares, vigas, terças e contraventamento" draggable="false">
             <video muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
@@ -52,7 +51,7 @@
             <img class="perto" width="1600" height="900" alt="" draggable="false">
           </div>
         </div>
-        <p class="dica"><span class="rato">Role pra chegar perto. Arraste pra girar.</span><span class="dedo">Role pra ver de perto. Arraste pro lado, gira.</span></p>
+        <p class="dica" data-parada="Clique no galpão pra chegar perto. Arraste pra girar." data-ativa="Role pra cima pra aproximar. Esc pra sair." data-parada-toque="Toque pra ver de perto. Pro lado, gira." data-ativa-toque="Arraste pra cima.">Clique no galpão pra chegar perto. Arraste pra girar.</p>
         <div class="ficha">
           <h1>Site pra quem trabalha com as mãos.</h1>
           <p>Serralheria, estrutura metálica, marcenaria, vidraçaria.</p>
@@ -60,30 +59,11 @@
         </div>
         <p class="detalhe" aria-live="polite" hidden>Solda, parafuso e chapa. Quem vai contratar vê o seu capricho de perto.</p>
         <div class="giro">
+          <button type="button" data-sair hidden aria-label="Sair do zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <button type="button" data-zoom="-1" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
           <button type="button" data-zoom="1" aria-label="Chegar perto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
           <button type="button" data-pausa aria-label="Parar o giro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
         </div>
-      </div>
-    </section>
-
-    <section class="fala">
-      <h2>De perto, o seu serviço se vende sozinho.</h2>
-      <p>O site serve pra levar o cliente até perto. Ele vê a obra, entende o que você faz e pede orçamento sem precisar perguntar.</p>
-    </section>
-
-    <section class="caso" id="sudeste">
-      <div class="texto">
-        <h2>Sudeste Montagens, de Pradópolis</h2>
-        <p>Antes de desenhar, ouvi os sócios e analisei 10 concorrentes.</p>
-        <p>As obras ficam separadas por serviço. Quem procura escada vê foto de escada.</p>
-        <a class="abrir" href="https://sudeste-site.gabrielneto-prod.workers.dev/">Abrir o site da Sudeste</a>
-        <p class="nota">Feito com Claude Code e conduzido por mim.</p>
-      </div>
-      <div class="telas">
-        <img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Página inicial do site da Sudeste: estrutura metálica e botão para pedir orçamento no WhatsApp">
-        <img class="cel" src="/img/sudeste-servicos-cel.webp" width="780" height="532" loading="lazy" alt="Serviços da Sudeste no celular, cada um com foto e link para pedir orçamento">
-      </div>
     </section>
 
     <section class="pedido">
@@ -109,13 +89,32 @@
     </section>
 
     <section class="como" id="como">
-      <h2>Como funciona</h2>
+      <h2>Da conversa ao site no ar</h2>
       <ol>
         <li><h3>A gente conversa</h3><p>Você me conta o que faz, onde atende e quem costuma contratar.</p></li>
         <li><h3>Você manda as fotos</h3><p>Pode ser do celular. Eu escolho as melhores e separo por serviço.</p></li>
         <li><h3>Eu monto e te mostro</h3><p>Você pede ajuste. Só vai pro ar com o seu ok.</p></li>
         <li><h3>O site é seu</h3><p>O endereço e o perfil no Google ficam no seu nome.</p></li>
       </ol>
+    </section>
+
+    <section class="fala">
+      <h2>De perto, o seu serviço se vende sozinho.</h2>
+      <p>O site serve pra levar o cliente até perto. Ele vê a obra, entende o que você faz e pede orçamento sem precisar perguntar.</p>
+    </section>
+
+    <section class="caso" id="sudeste">
+      <div class="texto">
+        <h2>Sudeste Montagens, de Pradópolis</h2>
+        <p>Antes de desenhar, ouvi os sócios e analisei 10 concorrentes.</p>
+        <p>As obras ficam separadas por serviço. Quem procura escada vê foto de escada.</p>
+        <a class="abrir" href="https://sudeste-site.gabrielneto-prod.workers.dev/">Abrir o site da Sudeste</a>
+        <p class="nota">Feito com Claude Code e conduzido por mim.</p>
+      </div>
+      <div class="telas">
+        <img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Página inicial do site da Sudeste: estrutura metálica e botão para pedir orçamento no WhatsApp">
+        <img class="cel" src="/img/sudeste-servicos-cel.webp" width="780" height="532" loading="lazy" alt="Serviços da Sudeste no celular, cada um com foto e link para pedir orçamento">
+      </div>
     </section>
 
     <section class="chamada">

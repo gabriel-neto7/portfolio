@@ -40,8 +40,8 @@ header {
   gap: .9rem;
   padding: 1.1rem var(--margem);
 }
-.marca { flex: none; padding: 5px; border-radius: 50%; background: #FFF; }
-.marca img { width: 44px; height: 43px; }
+.marca { flex: none; }
+.marca img { width: 60px; height: 60px; }
 h1 { max-width: 13em; font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
 .contato { flex: none; margin-left: auto; padding: .65rem 1.2rem; border: 2px solid; border-radius: 99px; background: var(--claro); font-weight: 700; text-decoration: none; }
 .contato:hover { background: var(--texto); color: var(--claro); }
@@ -62,7 +62,7 @@ main { grid-area: 1 / 1 / 3 / 2; position: relative; min-height: 32rem; overflow
 /* As imagens têm fundo branco. "multiply" some com o branco e deixa a sombra cair no fundo da página. */
 .cena { position: absolute; inset: 0; z-index: 1; overflow: clip; cursor: grab; touch-action: none; outline-offset: -6px; mix-blend-mode: multiply; }
 .cena:active { cursor: grabbing; }
-.lente { position: absolute; left: 59.5%; top: 54%; width: min(max(81vw, 126svh), 150svh); aspect-ratio: 16 / 9; translate: -50% -50%; }
+.lente { position: absolute; left: 62%; top: 54%; width: min(max(77vw, 122svh), 146svh); aspect-ratio: 16 / 9; translate: -50% -50%; }
 /* A borda some aos poucos, para o chão da imagem emendar no fundo da página. */
 .lente > * {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -78,8 +78,6 @@ main { grid-area: 1 / 1 / 3 / 2; position: relative; min-height: 32rem; overflow
   padding: .55rem 1.1rem; border-radius: 99px; background: var(--texto); color: var(--palavra); font-weight: 650; white-space: nowrap;
   transition: opacity .4s; pointer-events: none;
 }
-.dedo { display: none; }
-@media (hover: none) { .rato { display: none; } .dedo { display: inline; } }
 
 .ficha { position: absolute; z-index: 4; left: var(--margem); bottom: 2.4rem; width: min(24vw, 21rem); transition: opacity .3s, visibility 0s; pointer-events: none; }
 .ficha h2 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }

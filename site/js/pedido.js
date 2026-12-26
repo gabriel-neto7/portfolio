@@ -9,3 +9,8 @@ for (const tipo of ['servico', 'cidade']) {
     });
   }
 }
+
+// A marca do topo troca de versão enquanto passa por cima do bloco escuro.
+const topo = document.querySelector('header');
+new IntersectionObserver(([e]) => topo.classList.toggle('no-escuro', e.isIntersecting), { rootMargin: '-45px 0px -100% 0px' })
+  .observe(document.querySelector('.caso'));

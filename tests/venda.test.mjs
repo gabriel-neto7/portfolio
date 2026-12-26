@@ -39,7 +39,7 @@ test('links só para destinos conhecidos e todo botão tem nome', () => {
 test('o código não escreve HTML, não executa texto, não lê o endereço e só busca o próprio vídeo', () => {
   assert.doesNotMatch(js, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\b|new Function|localStorage|sessionStorage|document\.cookie|location\b|postMessage|import\(/);
   const buscas = [...js.matchAll(/fetch\(([^;]+)\);/g)].map((m) => m[1]);
-  assert.deepEqual(buscas, ["innerWidth < 821 ? '/video/galpao-800.mp4' : '/video/galpao-1280.mp4'"]);
+  assert.deepEqual(buscas, ["innerWidth < 821 ? '/video/galpao-1280.mp4' : '/video/galpao-1600.mp4'"]);
   assert.doesNotMatch(js, /https?:|XMLHttpRequest|WebSocket|sendBeacon/);
 });
 
@@ -50,8 +50,8 @@ test('as 122 fotos e os 2 vídeos que o código pede existem, e o que baixa na e
   assert.equal([...js.matchAll(/\[(\d+), [\d.]+, [\d.]+\]/g)].length, 10, '10 ângulos');
   const peso = (f) => statSync(join(SITE, f)).size;
   assert.ok(peso('img/galpao-0-0-1600.webp') < 120e3);
-  assert.ok(peso('video/galpao-800.mp4') < 1.1e6);
-  assert.ok(peso('video/galpao-1280.mp4') < 2.6e6);
+  assert.ok(peso('video/galpao-1280.mp4') < 3e6);
+  assert.ok(peso('video/galpao-1600.mp4') < 6e6);
   assert.match(h, /<video [^>]*preload="none"/, 'o vídeo não baixa sozinho');
 });
 
@@ -62,11 +62,22 @@ test('respeita movimento reduzido, tem pausa e as contas do zoom não viram núm
   assert.match(js, /if \(!Number\.isFinite\(n\)\) return;/);
 });
 
-test('a rolagem não fica presa no galpão: a página continua e o endereço antigo leva para ela', () => {
-  assert.match(h, /class="trilho"/);
-  for (const c of ['fala', 'caso', 'pedido', 'como', 'chamada']) assert.match(h, new RegExp(`<section class="${c}"`));
-  assert.match(ler('site/css/venda.css'), /\.cena \{ touch-action: pan-y; \}/);
+test('a página rola livre por cima do galpão: o zoom só liga com clique, toque ou teclado, e tem saída', () => {
+  assert.match(js, /if \(!ativa\) return;\s*\/\/ Já está todo afastado/);
+  assert.match(js, /'Escape'/);
+  assert.match(h, /data-sair hidden aria-label="[^"]+"/);
+  assert.match(ler('site/css/venda.css'), /\.cena \{ touch-action: pan-y;/);
   assert.match(ler('site/_redirects'), /^\/sites\/ \/ 302$/m);
+});
+
+test('ordem da página: orçamento e passo a passo vêm logo depois do galpão', () => {
+  for (const p of [h, ler('site/en/index.html')]) {
+    assert.deepEqual([...p.matchAll(/<section class="([a-z]+)"/g)].map((m) => m[1]), ['palco', 'pedido', 'como', 'fala', 'caso', 'chamada']);
+    assert.match(p, /<\/nav>\s*<a class="lingua"/, 'o botão da língua fica fora do menu');
+  }
+});
+
+test('o código da mensagem só troca texto', () => {
   const pedido = ler('site/js/pedido.js');
   assert.match(pedido, /textContent/);
   assert.doesNotMatch(pedido, /innerHTML|eval|fetch|location|localStorage/);

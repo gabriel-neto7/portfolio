@@ -22,6 +22,7 @@ const ficha = $('.ficha');
 const detalhe = $('.detalhe');
 const dica = $('.dica');
 const pausa = $('[data-pausa]');
+const sair = $('[data-sair]');
 let [vivo, reserva] = document.querySelectorAll('.lente video');
 vivo.id = 'giro-a';
 reserva.id = 'giro-b';
@@ -52,7 +53,7 @@ const carregada = (img) => img.pronta === true;
 async function baixarVideo() {
   if (pronto || navigator.connection?.saveData) return;
   // Baixa o arquivo inteiro antes: o Cloudflare não entrega vídeo em partes, e o Safari exige isso para tocar direto.
-  const r = await fetch(innerWidth < 821 ? '/video/galpao-800.mp4' : '/video/galpao-1280.mp4');
+  const r = await fetch(innerWidth < 821 ? '/video/galpao-1280.mp4' : '/video/galpao-1600.mp4');
   if (!r.ok) return;
   const url = URL.createObjectURL(await r.blob());
   const abrir = (v) => new Promise((ok) => {
@@ -218,7 +219,6 @@ function botaoPausa() {
 }
 function aproximar(n) {
   if (!Number.isFinite(n)) return; // pinça com os dois dedos no mesmo ponto
-  dica.classList.add('some');
   // Só encosta no zero quando está voltando: no dedo e no touchpad cada passo é pequeno e precisa somar.
   const voltando = n < alvo;
   alvo = limitar(n, 0, NIVEIS);
@@ -234,43 +234,55 @@ function rodar(s) {
   acordar();
 }
 
-// Página comprida (.trilho): a cena fica parada e a rolagem da página leva da obra até a solda. Sozinha na tela: a roda aproxima.
-const trilho = $('.trilho');
-const curso = () => trilho.offsetHeight - innerHeight;
-function irPara(n) {
-  if (!trilho) { aproximar(n); return; }
-  const p = limitar(n, 0, NIVEIS) / NIVEIS;
-  scrollTo({ top: trilho.offsetTop + (p ? 0.04 + p * 0.8 : 0) * curso(), behavior: calmo ? 'auto' : 'smooth' });
+// A página rola livre por cima do galpão. A roda e o dedo só aproximam depois que a pessoa clica nele.
+let ativa = false;
+const toque = matchMedia('(hover: none)').matches ? 'Toque' : '';
+const avisar = () => { dica.textContent = dica.dataset[(ativa ? 'ativa' : 'parada') + toque]; };
+avisar();
+function ativar(sim) {
+  if (sim === ativa) return;
+  ativa = sim;
+  cena.classList.toggle('ativa', sim);
+  sair.hidden = !sim;
+  avisar();
+  dica.classList.remove('some');
 }
-if (trilho) {
-  const rolar = () => {
-    const n = limitar((-trilho.getBoundingClientRect().top / curso() - 0.04) / 0.8, 0, 1) * NIVEIS;
-    if (n !== alvo) { alvo = n; if (n) dica.classList.add('some'); acordar(); }
-  };
-  addEventListener('scroll', rolar, { passive: true });
-  rolar();
-} else {
-  cena.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    aproximar(alvo - limitar(e.deltaY, -120, 120) / 140);
-  }, { passive: false });
-}
-cena.addEventListener('dblclick', () => irPara(alvo > NIVEIS / 2 ? 0 : NIVEIS));
+function sairDoZoom() { aproximar(0); ativar(false); }
+sair.addEventListener('click', sairDoZoom);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ativa) sairDoZoom(); });
+document.addEventListener('pointerdown', (e) => { if (ativa && !e.target.closest('.palco')) sairDoZoom(); });
+// Saiu da tela pela barra lateral ou pelo menu: volta ao normal.
+new IntersectionObserver(([e]) => { if (ativa && !e.isIntersecting) sairDoZoom(); }, { threshold: 0.35 }).observe(cena);
+
+cena.addEventListener('wheel', (e) => {
+  if (!ativa) return;
+  // Já está todo afastado e a pessoa segue rolando para baixo: solta a página.
+  if (e.deltaY > 0 && alvo === 0) { ativar(false); return; }
+  e.preventDefault();
+  aproximar(alvo - limitar(e.deltaY, -120, 120) / 140);
+}, { passive: false });
+cena.addEventListener('dblclick', () => { ativar(true); aproximar(alvo > NIVEIS / 2 ? 0 : NIVEIS); });
 cena.addEventListener('keydown', (e) => {
-  const acao = { '+': () => irPara(alvo + 1), '=': () => irPara(alvo + 1), '-': () => irPara(alvo - 1),
-    ArrowUp: () => irPara(alvo + 1), ArrowDown: () => irPara(alvo - 1), ArrowLeft: () => rodar(-0.4), ArrowRight: () => rodar(0.4) }[e.key];
+  const acao = { Enter: () => clicar(), '+': () => aproximar(alvo + 1), '=': () => aproximar(alvo + 1), '-': () => aproximar(alvo - 1),
+    ArrowUp: () => aproximar(alvo + 1), ArrowDown: () => aproximar(alvo - 1), ArrowLeft: () => rodar(-0.4), ArrowRight: () => rodar(0.4) }[e.key];
   if (acao) { e.preventDefault(); acao(); }
 });
-document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => irPara(Math.round(alvo) + 2 * Number(b.dataset.zoom))));
+document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => {
+  aproximar(Math.round(alvo) + 2 * Number(b.dataset.zoom));
+  ativar(alvo > 0);
+}));
 pausa.addEventListener('click', () => {
   querGirar = !querGirar;
   voltaAGirar = 0;
-  if (querGirar && alvo) irPara(0);
+  if (querGirar && alvo) sairDoZoom();
   botaoPausa();
   acordar();
 });
 
-// Um dedo ou o mouse: para o lado gira, para cima ou para baixo aproxima. Dois dedos: pinça.
+// O clique liga o zoom e já chega um pouco, para a pessoa ver que funcionou.
+function clicar() { ativar(true); aproximar(Math.max(alvo, 1.6)); }
+
+// Um dedo ou o mouse: para o lado gira; com o zoom ligado, para cima ou para baixo aproxima. Dois dedos: pinça.
 const dedos = new Map();
 let eixo = '';
 let pinca = 0;
@@ -288,7 +300,8 @@ cena.addEventListener('pointermove', (e) => {
   if (!d) return;
   const dx = e.clientX - d.x;
   const dy = e.clientY - d.y;
-  if (dedos.size === 2 && !trilho) {
+  if (dedos.size === 2) {
+    ativar(true);
     Object.assign(d, { x: e.clientX, y: e.clientY });
     const nova = distancia();
     aproximar(alvo + Math.log(nova / pinca) / Math.log(RAZAO));
@@ -304,12 +317,13 @@ cena.addEventListener('pointermove', (e) => {
     const s = (dx / cena.clientWidth) * VOLTA * 0.9;
     embalo = embalo * 0.6 + s * 0.4;
     rodar(s);
-  } else if (!trilho) aproximar(alvo - (dy / cena.clientHeight) * 9);
+  } else if (ativa) aproximar(alvo - (dy / cena.clientHeight) * 9);
 });
 for (const t of ['pointerup', 'pointercancel']) {
   cena.addEventListener(t, (e) => {
     dedos.delete(e.pointerId);
     if (eixo === 'lado') rodar(embalo * 5); // solta com um resto de embalo
+    else if (!eixo && t === 'pointerup' && !ativa) clicar();
     eixo = '';
   });
 }
