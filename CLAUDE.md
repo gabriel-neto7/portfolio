@@ -4,7 +4,7 @@
 
 # Portfólio do Gabriel Vicente Neto
 
-Site estático pessoal: `/` vende sites para empresas, `/carreira/` é para recrutadores e `/en/` é a carreira em inglês. Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
+Site estático pessoal: `/` vende sites para empresas, `/carreira/` é para recrutadores e `/en/` e `/en/career/` são as mesmas páginas em inglês. Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
 
 ## Regras do projeto
 - Nada de código novo sem o Gabriel aprovar o briefing antes (briefing no segundo cérebro: `Work/Portfolio/Briefing Portfólio.md`; visual vigente em `Work/Portfolio/Visuais 23-12/modelo-2.html`).

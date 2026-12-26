@@ -7,19 +7,27 @@ import { ler, SITE } from './util.mjs';
 
 const venda = ler('site/index.html');
 const pt = ler('site/carreira/index.html');
-const en = ler('site/en/index.html');
+const vendaEn = ler('site/en/index.html');
+const en = ler('site/en/career/index.html');
 const carreira = { pt, en };
-const paginas = { 'index.html': venda, 'carreira/index.html': pt, 'en/index.html': en };
+const paginas = { 'index.html': venda, 'carreira/index.html': pt, 'en/index.html': vendaEn, 'en/career/index.html': en };
 
 test('cada página declara a língua certa; carreira e inglês apontam uma para a outra', () => {
   for (const h of [venda, pt]) assert.match(h, /<html lang="pt-BR">/);
-  assert.match(en, /<html lang="en">/);
-  for (const h of [pt, en]) {
-    assert.match(h, /hreflang="pt-BR" href="\/carreira\/"/);
+  for (const h of [vendaEn, en]) assert.match(h, /<html lang="en">/);
+  for (const h of [venda, vendaEn]) {
+    assert.match(h, /hreflang="pt-BR" href="\/"/);
     assert.match(h, /hreflang="en" href="\/en\/"/);
   }
-  assert.match(pt, /<a [^>]*href="\/en\/"/);
-  assert.match(en, /class="idioma" href="\/carreira\/"/);
+  for (const h of [pt, en]) {
+    assert.match(h, /hreflang="pt-BR" href="\/carreira\/"/);
+    assert.match(h, /hreflang="en" href="\/en\/career\/"/);
+  }
+  assert.match(pt, /<a [^>]*href="\/en\/career\/"/);
+  assert.match(en, /<a [^>]*href="\/carreira\/"/);
+  // Mesma estrutura nas duas línguas: mudou uma, muda a outra.
+  const conta = (h, re) => (h.match(re) || []).length;
+  for (const [a, b] of [[venda, vendaEn], [pt, en]]) for (const re of [/<section/g, /<h2/g, /<h3/g, /<li/g, /<p[ >]/g, /<a /g, /<button/g, /<img/g]) assert.equal(conta(a, re), conta(b, re), String(re));
 });
 
 test('as duas portas se encontram: venda leva à carreira e carreira leva à venda', () => {
@@ -65,14 +73,14 @@ test('imagens com tamanho declarado e texto alternativo (vazio só na logo com n
   for (const [n, h] of Object.entries(paginas)) {
     for (const img of h.match(/<img\b[^>]*>/g) || []) {
       assert.match(img, /width="\d+" height="\d+"/, n);
-      if (/class="perto"/.test(img) || (n.startsWith('carreira') && /marca\.svg/.test(img))) assert.match(img, /\salt=""/);
+      if (/class="perto"/.test(img) || (/career|carreira/.test(n) && /marca\.svg/.test(img))) assert.match(img, /\salt=""/);
       else assert.match(img, /\salt="[^"]{20,}"/, `${n}: ${img}`);
     }
   }
 });
 
 test('links de fora só por HTTPS e para destinos conhecidos', () => {
-  const permitidos = /^(https:\/\/(wa\.me\/5516997376869\?text=[\w%.!~-]+$|github\.com\/gabriel-neto7|www\.linkedin\.com\/in\/gabrielneto7\/|sudeste-site\.gabrielneto-prod\.workers\.dev\/)|mailto:gabrielneto\.prod@gmail\.com(\?subject=Quero%20um%20site)?$)/;
+  const permitidos = /^(https:\/\/(wa\.me\/5516997376869\?text=[\w%.!~-]+$|github\.com\/gabriel-neto7|www\.linkedin\.com\/in\/gabrielneto7\/|sudeste-site\.gabrielneto-prod\.workers\.dev\/)|mailto:gabrielneto\.prod@gmail\.com(\?subject=[\w%]+)?$)/;
   for (const [n, h] of Object.entries(paginas)) {
     for (const m of h.matchAll(/<a\b[^>]*href="([^"#][^"]*)"/g)) if (/^[a-z]+:/i.test(m[1])) assert.match(m[1], permitidos, n);
   }
@@ -102,7 +110,7 @@ test('contadores que mudam sozinhos não são anunciados sem parar pelo leitor d
 test('diz que o site da Sudeste foi feito com Claude Code, em todas as páginas que o mostram', () => {
   assert.match(venda, /Feito com Claude Code e conduzido por mim/);
   assert.match(pt, /feito com Claude Code e conduzido por mim/);
-  assert.match(en, /Built with Claude Code and led by me/);
+  for (const h of [vendaEn, en]) assert.match(h, /Built with Claude Code and led by me/);
 });
 
 test('o currículo baixa de verdade: link com download e PDF na pasta publicada', () => {

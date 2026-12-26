@@ -58,7 +58,7 @@ test('site aberto aos buscadores desde 20/12/2026 (pedido do Gabriel), com sitem
   assert.match(mapa, /<loc>https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/<\/loc>/);
   assert.match(mapa, /<loc>https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/en\/<\/loc>/);
   assert.match(mapa, /<loc>https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/carreira\/<\/loc>/);
-  for (const p of ['site/index.html', 'site/carreira/index.html', 'site/en/index.html']) {
+  for (const p of ['site/index.html', 'site/carreira/index.html', 'site/en/index.html', 'site/en/career/index.html']) {
     assert.match(ler(p), /<link rel="canonical" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\//);
     assert.doesNotMatch(ler(p), /noindex/);
   }

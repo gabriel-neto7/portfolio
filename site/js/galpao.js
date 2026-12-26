@@ -11,6 +11,7 @@ const ANGULOS = [[0, 4.6663, 36.4431], [55, 9.8274, 41.3751], [122, 90.2553, 41.
   [287, 93.5322, 26.5106], [342, 86.8515, 56.6485], [435, 13.0642, 56.703], [488, 6.5812, 26.398], [545, 3.6506, 31.3568]];
 const NA_BASE = [6, 7]; // nestes dois ângulos o zoom vai para a base do pilar
 
+const EN = document.documentElement.lang === 'en';
 const $ = (s) => document.querySelector(s);
 const cena = $('.cena');
 const lente = $('.lente');
@@ -85,7 +86,9 @@ function usarAngulo(n) {
     // decode() prepara a foto fora da tela, para ela não travar o movimento quando aparecer.
     img.decode().then(() => { if (angulo === n) img.pronta = true; acordar(); }).catch(() => {});
   });
-  detalhe.textContent = `${NA_BASE.includes(n) ? 'Chumbador, chapa e solda.' : 'Solda, parafuso e chapa.'} Quem vai contratar vê o seu capricho de perto.`;
+  detalhe.textContent = EN
+    ? `${NA_BASE.includes(n) ? 'Anchor bolts, plate and weld.' : 'Weld, bolts and plate.'} Your next client sees your work up close.`
+    : `${NA_BASE.includes(n) ? 'Chumbador, chapa e solda.' : 'Solda, parafuso e chapa.'} Quem vai contratar vê o seu capricho de perto.`;
 }
 
 // ---------- giro ----------
@@ -210,7 +213,7 @@ function medir() {
 
 // ---------- o que a pessoa faz ----------
 function botaoPausa() {
-  pausa.setAttribute('aria-label', querGirar ? 'Parar o giro' : 'Girar');
+  pausa.setAttribute('aria-label', querGirar ? (EN ? 'Stop spinning' : 'Parar o giro') : (EN ? 'Spin' : 'Girar'));
   pausa.querySelector('path').setAttribute('d', querGirar ? 'M9 6v12M15 6v12' : 'M9 6l9 6l-9 6Z');
 }
 function aproximar(n) {
