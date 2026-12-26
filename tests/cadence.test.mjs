@@ -48,7 +48,7 @@ test('um h1, link de pular, sem script, estilo embutido, formulário ou recurso 
 });
 
 test('links internos existem e os de fora só vão para destinos conhecidos', () => {
-  const deFora = /^(https:\/\/ailair\.akitaonrails\.com\/|https:\/\/myaccount\.google\.com\/connections|https:\/\/developers\.google\.com\/terms\/api-services-user-data-policy|mailto:gabrielneto\.prod@gmail\.com)$/;
+  const deFora = /^(https:\/\/github\.com\/gabriel-neto7\/cadence|https:\/\/ailair\.akitaonrails\.com\/|https:\/\/myaccount\.google\.com\/connections|https:\/\/developers\.google\.com\/terms\/api-services-user-data-policy|mailto:gabrielneto\.prod@gmail\.com)$/;
   for (const { caminho, h } of todas) {
     for (const m of h.matchAll(/<a\b[^>]*href="([^"#][^"]*)"/g)) {
       if (m[1].startsWith('/')) assert.ok(existsSync(join(SITE, m[1], 'index.html')), `${caminho}: ${m[1]}`);
