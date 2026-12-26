@@ -1,0 +1,63 @@
+// Testes da página /sites/ (galpão que gira e aproxima até a solda).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { ler, SITE, infoWebp } from './util.mjs';
+
+const BASE = 'https://portfolio.gabrielneto-prod.workers.dev';
+const h = ler('site/sites/index.html');
+const js = ler('site/js/galpao.js');
+
+test('aberta ao Google, com endereço oficial, sitemap e capa para quando o link for compartilhado', () => {
+  assert.doesNotMatch(h, /noindex/);
+  assert.ok(h.includes(`<link rel="canonical" href="${BASE}/sites/">`));
+  assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}/sites/</loc>`));
+  assert.ok(h.includes(`<meta property="og:image" content="${BASE}/sites/capa.jpg">`));
+  const capa = readFileSync(join(SITE, 'sites', 'capa.jpg'));
+  assert.equal(capa.readUInt16BE(0), 0xffd8, 'é JPEG');
+  assert.ok(!capa.includes('Exif') && !capa.includes('ns.adobe.com'), 'sem metadados');
+});
+
+test('um h1, link de pular, sem script ou estilo embutido, formulário ou recurso de fora', () => {
+  assert.match(h, /<html lang="pt-BR">/);
+  assert.equal((h.match(/<h1/g) || []).length, 1);
+  assert.match(h, /class="pular" href="#conteudo"/);
+  assert.doesNotMatch(h, /<script(?![^>]*\bsrc=)|<style|\sstyle="|\son[a-z]+="|<form|<input|<textarea|<iframe/);
+  for (const m of h.matchAll(/<(?:script|img|link rel="(?:icon|preload|stylesheet)")[^>]*\s(?:src|href)="([^"]+)"/g)) {
+    assert.match(m[1], /^\/(?!\/)/, `recurso de fora: ${m[1]}`);
+    assert.ok(existsSync(join(SITE, m[1])), `não existe: ${m[1]}`);
+  }
+});
+
+test('links só para destinos conhecidos e todo botão tem nome', () => {
+  const certos = ['#conteudo', '/', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
+  for (const m of h.matchAll(/<a\b[^>]*href="([^"]*)"/g)) assert.ok(certos.includes(m[1]), `link inesperado: ${m[1]}`);
+  for (const b of h.match(/<button[^>]*>/g)) assert.match(b, /aria-label="[^"]+"/);
+});
+
+test('o código não escreve HTML, não executa texto, não lê o endereço e só busca o próprio vídeo', () => {
+  assert.doesNotMatch(js, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\b|new Function|localStorage|sessionStorage|document\.cookie|location\b|postMessage|import\(/);
+  const buscas = [...js.matchAll(/fetch\(([^;]+)\);/g)].map((m) => m[1]);
+  assert.deepEqual(buscas, ["innerWidth < 821 ? '/video/galpao-800.mp4' : '/video/galpao-1280.mp4'"]);
+  assert.doesNotMatch(js, /https?:|XMLHttpRequest|WebSocket|sendBeacon/);
+});
+
+test('as 122 fotos e os 2 vídeos que o código pede existem, e o que baixa na entrada é leve', () => {
+  const pedidas = ['0-0'];
+  for (let a = 0; a < 10; a++) for (let n = 1; n <= 6; n++) pedidas.push(`${a}-${n}`);
+  for (const p of pedidas) for (const t of [800, 1600]) assert.equal(infoWebp(join(SITE, 'img', `galpao-${p}-${t}.webp`)).largura, t);
+  assert.equal([...js.matchAll(/\[(\d+), [\d.]+, [\d.]+\]/g)].length, 10, '10 ângulos');
+  const peso = (f) => statSync(join(SITE, f)).size;
+  assert.ok(peso('img/galpao-0-0-1600.webp') < 120e3);
+  assert.ok(peso('video/galpao-800.mp4') < 1.1e6);
+  assert.ok(peso('video/galpao-1280.mp4') < 2.6e6);
+  assert.match(h, /<video [^>]*preload="none"/, 'o vídeo não baixa sozinho');
+});
+
+test('respeita movimento reduzido, tem pausa e as contas do zoom não viram número inválido', () => {
+  assert.match(js, /prefers-reduced-motion: reduce/);
+  assert.match(h, /data-pausa/);
+  assert.match(js, /limitar\(1 - falta \/ Math\.max\(caminho, 0\.01\), 0, 1\) \*\* 1\.5/, 'o galpão sumia sem este limite');
+  assert.match(js, /if \(!Number\.isFinite\(n\)\) return;/);
+});
