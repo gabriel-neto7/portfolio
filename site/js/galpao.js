@@ -231,21 +231,38 @@ function rodar(s) {
   acordar();
 }
 
-cena.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  aproximar(alvo - limitar(e.deltaY, -120, 120) / 140);
-}, { passive: false });
-cena.addEventListener('dblclick', () => aproximar(alvo > NIVEIS / 2 ? 0 : NIVEIS));
+// Página comprida (.trilho): a cena fica parada e a rolagem da página leva da obra até a solda. Sozinha na tela: a roda aproxima.
+const trilho = $('.trilho');
+const curso = () => trilho.offsetHeight - innerHeight;
+function irPara(n) {
+  if (!trilho) { aproximar(n); return; }
+  const p = limitar(n, 0, NIVEIS) / NIVEIS;
+  scrollTo({ top: trilho.offsetTop + (p ? 0.04 + p * 0.8 : 0) * curso(), behavior: calmo ? 'auto' : 'smooth' });
+}
+if (trilho) {
+  const rolar = () => {
+    const n = limitar((-trilho.getBoundingClientRect().top / curso() - 0.04) / 0.8, 0, 1) * NIVEIS;
+    if (n !== alvo) { alvo = n; if (n) dica.classList.add('some'); acordar(); }
+  };
+  addEventListener('scroll', rolar, { passive: true });
+  rolar();
+} else {
+  cena.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    aproximar(alvo - limitar(e.deltaY, -120, 120) / 140);
+  }, { passive: false });
+}
+cena.addEventListener('dblclick', () => irPara(alvo > NIVEIS / 2 ? 0 : NIVEIS));
 cena.addEventListener('keydown', (e) => {
-  const acao = { '+': () => aproximar(alvo + 1), '=': () => aproximar(alvo + 1), '-': () => aproximar(alvo - 1),
-    ArrowUp: () => aproximar(alvo + 1), ArrowDown: () => aproximar(alvo - 1), ArrowLeft: () => rodar(-0.4), ArrowRight: () => rodar(0.4) }[e.key];
+  const acao = { '+': () => irPara(alvo + 1), '=': () => irPara(alvo + 1), '-': () => irPara(alvo - 1),
+    ArrowUp: () => irPara(alvo + 1), ArrowDown: () => irPara(alvo - 1), ArrowLeft: () => rodar(-0.4), ArrowRight: () => rodar(0.4) }[e.key];
   if (acao) { e.preventDefault(); acao(); }
 });
-document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => aproximar(Math.round(alvo) + 2 * Number(b.dataset.zoom))));
+document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => irPara(Math.round(alvo) + 2 * Number(b.dataset.zoom))));
 pausa.addEventListener('click', () => {
   querGirar = !querGirar;
   voltaAGirar = 0;
-  if (querGirar) alvo = 0;
+  if (querGirar && alvo) irPara(0);
   botaoPausa();
   acordar();
 });
@@ -268,7 +285,7 @@ cena.addEventListener('pointermove', (e) => {
   if (!d) return;
   const dx = e.clientX - d.x;
   const dy = e.clientY - d.y;
-  if (dedos.size === 2) {
+  if (dedos.size === 2 && !trilho) {
     Object.assign(d, { x: e.clientX, y: e.clientY });
     const nova = distancia();
     aproximar(alvo + Math.log(nova / pinca) / Math.log(RAZAO));
@@ -284,7 +301,7 @@ cena.addEventListener('pointermove', (e) => {
     const s = (dx / cena.clientWidth) * VOLTA * 0.9;
     embalo = embalo * 0.6 + s * 0.4;
     rodar(s);
-  } else aproximar(alvo - (dy / cena.clientHeight) * 9);
+  } else if (!trilho) aproximar(alvo - (dy / cena.clientHeight) * 9);
 });
 for (const t of ['pointerup', 'pointercancel']) {
   cena.addEventListener(t, (e) => {
