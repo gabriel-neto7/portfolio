@@ -11,7 +11,7 @@ Site estático pessoal: `/` vende sites para empresas, `/carreira/` é para recr
 - Não inventar números, clientes, depoimentos ou credenciais. Tudo que está no site tem fonte.
 - Português e inglês sempre juntos: mudou uma página, muda a outra (o teste de paridade confere).
 - Só a pasta `site/` é publicada. Sem servidor, sem banco, sem scripts, fontes ou imagens de terceiros, sem cookies.
-- Commits sem a linha "Co-Authored-By: Claude" (pedido do Gabriel, 20/12/2026).
+- Commits com a linha "Co-Authored-By" do Claude (pedido do Gabriel, 26/12/2026; antes, desde 20/12, era sem).
 - Nada vai ao público, nenhum deploy e nenhum segredo sem ok do Gabriel.
 
 ## Comandos
