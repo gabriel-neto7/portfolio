@@ -1,0 +1,27 @@
+/* Teste de realismo e de cor sóbria. Descartável: sai quando a direção for aprovada. */
+body[data-cena] {
+  --cor: #C4C2BC;
+  --tom: #A9A7A0;
+  --palavra: #E4E2DC;
+  --texto: #1D2023;
+  --acento: #B8410F;
+  background: radial-gradient(75vw 70svh at 50% 46%, #DAD8D2, #B9B7B0 75%, #A8A69F);
+}
+nav button[aria-current] { background: var(--acento); color: #FFF; }
+.abrir { background: var(--acento); color: #FFF; }
+.palavras span { top: 21%; }
+.p-metal { font-size: min(27vw, 52svh); }
+main { --prato: min(82svh, 58vw); }
+.pratos li { bottom: -5%; }
+.pratos img {
+  filter: none;
+  /* some com a borda da imagem, para a sombra se misturar com o fundo */
+  mask-image: linear-gradient(90deg, transparent, #000 13% 88%, transparent), linear-gradient(#000 84%, transparent 99%);
+  mask-composite: intersect;
+}
+@media (max-width: 820px) {
+  main { --prato: min(112vw, 100svh - 25rem); }
+  .p-metal { font-size: 31vw; }
+  .palavras span { top: auto; bottom: calc(var(--base) + var(--prato) * .75); }
+  .pratos li { bottom: calc(var(--base) - .4rem); }
+}
