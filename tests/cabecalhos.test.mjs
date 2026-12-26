@@ -31,8 +31,12 @@ test('CSP restrita: só o próprio site, sem inline, sem eval, sem curinga', () 
   const d = Object.fromEntries(csp.split(';').map((x) => x.trim().split(/\s+/)).map(([k, ...v]) => [k, v.join(' ')]));
   assert.equal(d['default-src'], "'none'");
   for (const k of ['script-src', 'style-src', 'img-src', 'font-src']) assert.equal(d[k], "'self'", k);
-  for (const k of ['connect-src', 'object-src', 'base-uri', 'form-action', 'frame-ancestors']) assert.equal(d[k], "'none'", k);
-  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*|data:|http:/);
+  // O vídeo da página /sites/ é baixado inteiro do próprio site e tocado a partir da memória (blob).
+  assert.equal(d['connect-src'], "'self'");
+  assert.equal(d['media-src'], 'blob:');
+  for (const k of ['object-src', 'base-uri', 'form-action', 'frame-ancestors']) assert.equal(d[k], "'none'", k);
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*|data:|http:|https:/);
+  assert.equal((csp.match(/blob:/g) || []).length, 1, 'blob só para vídeo, nunca para script');
 });
 
 test('demais cabeçalhos de segurança presentes', () => {

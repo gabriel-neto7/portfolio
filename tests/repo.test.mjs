@@ -55,7 +55,8 @@ test('imagens publicadas são WebP sem metadados (sem GPS, câmera ou data)', ()
     assert.match(f, /\.webp$/);
     const info = infoWebp(join(pasta, f));
     assert.equal(info.temMetadados, false, f);
-    assert.ok(info.largura <= 1280, f);
+    // As fotos do galpão são ampliadas pela página, então vão até 1600 px.
+    assert.ok(info.largura <= (f.startsWith('galpao-') ? 1600 : 1280), f);
   }
 });
 
@@ -67,6 +68,6 @@ test('a pasta de documentos publica só o currículo, sem autor nem palavras-cha
 
 test('toda fonte publicada tem a licença ao lado e está na lista do portão de CVEs', () => {
   const arquivos = readdirSync(join(SITE, 'fonts'));
-  assert.deepEqual(arquivos.sort(), ['OFL-Bricolage-Grotesque.txt', 'bricolage-grotesque-latin.woff2']);
+  assert.deepEqual(arquivos.sort(), ['OFL-Bricolage-Grotesque.txt', 'bricolage-grotesque-latin.woff2', 'bricolage-vitrine.woff2']);
   assert.match(ler('tools/componentes.json'), /Bricolage Grotesque/);
 });
