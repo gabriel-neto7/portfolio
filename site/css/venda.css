@@ -11,10 +11,6 @@ nav a:hover { background: #3A3F44; }
 .lingua:hover { background: var(--texto); color: var(--claro); }
 .lingua abbr { display: none; }
 
-/* No trecho escuro da página, a marca troca para a versão de fundo escuro. */
-.no-escuro .marca { background: url(../marca-escuro.svg) center / 60px no-repeat; }
-.no-escuro .marca img { opacity: 0; }
-
 main { overflow: visible; min-height: 0; user-select: auto; }
 /* Um pouco menor que a tela, para a próxima seção aparecer e mostrar que tem mais embaixo. */
 .palco { position: relative; height: 93svh; min-height: 30rem; overflow: clip; user-select: none; background: radial-gradient(75vw 70svh at 50% 46%, #DAD8D2, #BEBCB5 78%, #B0AEA7); }

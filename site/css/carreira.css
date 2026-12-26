@@ -52,7 +52,7 @@ p { text-wrap: pretty; }
 
 .topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem var(--margem); }
 .marca { display: flex; align-items: center; gap: .8rem; font-size: 1.1rem; font-weight: 700; line-height: 1.1; text-decoration: none; }
-.marca img { width: 60px; height: 60px; }
+.marca img { width: 64px; height: 64px; }
 .topo nav { display: flex; align-items: center; gap: 1.5rem; }
 .topo .solto { font-weight: 600; }
 .topo .solto:not(:hover) { text-decoration-color: transparent; }
@@ -220,7 +220,7 @@ h1 span { display: block; }
   .topo .solto { font-size: .95rem; line-height: 1.15; text-align: right; }
   .topo .bt { min-height: 44px; padding: .5rem 1rem; font-size: .95rem; }
   .marca { gap: .5rem; font-size: 1rem; }
-  .marca img { width: 52px; height: 52px; }
+  .marca img { width: 54px; height: 54px; }
   .abre .bt, .controles .bt { width: 100%; }
   .chama .bt { width: 100%; padding-inline: .8rem; }
   .estudos li { flex-direction: column; gap: .2rem; }

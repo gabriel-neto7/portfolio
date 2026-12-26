@@ -119,12 +119,12 @@ test('o currículo baixa de verdade: link com download e PDF na pasta publicada'
 });
 
 test('a logo está no topo de cada página e na aba, e os SVGs são só desenho', () => {
-  for (const [n, h] of Object.entries(paginas)) assert.match(h, /<img src="(?:\.\.|)\/marca\.svg" width="60" height="60"/, n);
+  for (const [n, h] of Object.entries(paginas)) assert.match(h, /<img src="(?:\.\.|)\/marca\.svg" width="64" height="64"/, n);
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
   for (const p of ['index.html', 'carreira/index.html', 'en/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
     assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-dragoes\.svg"/, p);
   }
-  for (const arquivo of ['site/marca.svg', 'site/marca-escuro.svg', 'site/marca-clara.svg', 'site/icone-dragoes.svg']) {
+  for (const arquivo of ['site/marca.svg', 'site/icone-dragoes.svg']) {
     const svg = ler(arquivo);
     assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
     assert.doesNotMatch(svg, /<script|<style|<text|<image|<foreignObject|\son[a-z]+=|href=|url\((?!#)/i, arquivo);
