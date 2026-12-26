@@ -150,7 +150,8 @@ function desenhar(agora) {
         alinhado = true;
       } else {
         tocar(limitar(0.5 + falta * 2.4, 0.5, 2.6));
-        teto = 0.9 * (1 - falta / Math.max(caminho, 0.01)) ** 1.5;
+        // O vídeo pode voltar um tiquinho ao dar play: sem o limite, a conta vira NaN e o galpão some.
+        teto = 0.9 * limitar(1 - falta / Math.max(caminho, 0.01), 0, 1) ** 1.5;
       }
     } else {
       entrada = Math.min(1, entrada + dt * 5);
@@ -213,6 +214,7 @@ function botaoPausa() {
   pausa.querySelector('path').setAttribute('d', querGirar ? 'M9 6v12M15 6v12' : 'M9 6l9 6l-9 6Z');
 }
 function aproximar(n) {
+  if (!Number.isFinite(n)) return; // pinça com os dois dedos no mesmo ponto
   dica.classList.add('some');
   // Só encosta no zero quando está voltando: no dedo e no touchpad cada passo é pequeno e precisa somar.
   const voltando = n < alvo;
