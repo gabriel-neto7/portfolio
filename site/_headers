@@ -3,7 +3,7 @@
 # O que cada um faz:
 # - Content-Security-Policy: só carrega coisas do próprio site; nada de
 #   scripts, fontes ou imagens de fora, e nenhum envio de dados.
-#   Exceção: a página /sites/ baixa o próprio vídeo (connect-src 'self') e o toca da memória (media-src blob:).
+#   Exceção: a página inicial baixa o próprio vídeo (connect-src 'self') e o toca da memória (media-src blob:).
 # - Strict-Transport-Security: sempre HTTPS (1 ano).
 # - X-Frame-Options: ninguém põe o site dentro de outro (clickjacking).
 # - X-Content-Type-Options: o navegador não adivinha o tipo de arquivo.

@@ -2,12 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://portfolio.gabrielneto-prod.workers.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/carreira/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/carreira/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/"/>
   </url>
   <url>
     <loc>https://portfolio.gabrielneto-prod.workers.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/carreira/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/"/>
   </url>
   <url>
@@ -29,8 +32,5 @@
     <loc>https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/privacidade/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/privacy/"/>
-  </url>
-  <url>
-    <loc>https://portfolio.gabrielneto-prod.workers.dev/sites/</loc>
   </url>
 </urlset>

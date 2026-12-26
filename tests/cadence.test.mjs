@@ -68,7 +68,7 @@ test('o Google exige: página do app com link para a política, e política com 
   assert.match(en, /How to delete your data/);
 });
 
-test('a página inicial mostra o Cadence e diz como foi feito, sem prometer além', () => {
-  assert.match(ler('site/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="cadence\/privacidade\/"/);
+test('a página de carreira mostra o Cadence e diz como foi feito, sem prometer além', () => {
+  assert.match(ler('site/carreira/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="\/cadence\/privacidade\/"/);
   assert.match(ler('site/en/index.html'), /id="cadence"[\s\S]*built with Claude Code and led by me[\s\S]*href="cadence\/privacy\/"/);
 });

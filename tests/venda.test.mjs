@@ -1,4 +1,4 @@
-// Testes da página /sites/ (galpão que gira e aproxima até a solda).
+// Testes da página inicial, que vende: galpão que gira e aproxima até a solda, caso da Sudeste e pedido de orçamento.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -6,15 +6,15 @@ import { join } from 'node:path';
 import { ler, SITE, infoWebp } from './util.mjs';
 
 const BASE = 'https://portfolio.gabrielneto-prod.workers.dev';
-const h = ler('site/sites/index.html');
+const h = ler('site/index.html');
 const js = ler('site/js/galpao.js');
 
 test('aberta ao Google, com endereço oficial, sitemap e capa para quando o link for compartilhado', () => {
   assert.doesNotMatch(h, /noindex/);
-  assert.ok(h.includes(`<link rel="canonical" href="${BASE}/sites/">`));
-  assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}/sites/</loc>`));
-  assert.ok(h.includes(`<meta property="og:image" content="${BASE}/sites/capa.jpg">`));
-  const capa = readFileSync(join(SITE, 'sites', 'capa.jpg'));
+  assert.ok(h.includes(`<link rel="canonical" href="${BASE}/">`));
+  assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}/</loc>`));
+  assert.ok(h.includes(`<meta property="og:image" content="${BASE}/capa.jpg">`));
+  const capa = readFileSync(join(SITE, 'capa.jpg'));
   assert.equal(capa.readUInt16BE(0), 0xffd8, 'é JPEG');
   assert.ok(!capa.includes('Exif') && !capa.includes('ns.adobe.com'), 'sem metadados');
 });
@@ -31,9 +31,9 @@ test('um h1, link de pular, sem script ou estilo embutido, formulário ou recurs
 });
 
 test('links só para destinos conhecidos e todo botão tem nome', () => {
-  const certos = ['#conteudo', '/', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
+  const certos = ['#conteudo', '#sudeste', '#como', '/', '/carreira/', 'https://www.linkedin.com/in/gabrielneto7/', 'https://github.com/gabriel-neto7', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
   for (const m of h.matchAll(/<a\b[^>]*href="([^"]*)"/g)) assert.ok(certos.includes(m[1]), `link inesperado: ${m[1]}`);
-  for (const b of h.match(/<button[^>]*>/g)) assert.match(b, /aria-label="[^"]+"/);
+  for (const b of h.match(/<button[\s\S]*?<\/button>/g)) assert.ok(/aria-label="[^"]+"/.test(b) || b.replace(/<[^>]+>/g, '').trim(), `botão sem nome: ${b}`);
 });
 
 test('o código não escreve HTML, não executa texto, não lê o endereço e só busca o próprio vídeo', () => {
@@ -60,4 +60,14 @@ test('respeita movimento reduzido, tem pausa e as contas do zoom não viram núm
   assert.match(h, /data-pausa/);
   assert.match(js, /limitar\(1 - falta \/ Math\.max\(caminho, 0\.01\), 0, 1\) \*\* 1\.5/, 'o galpão sumia sem este limite');
   assert.match(js, /if \(!Number\.isFinite\(n\)\) return;/);
+});
+
+test('a rolagem não fica presa no galpão: a página continua e o endereço antigo leva para ela', () => {
+  assert.match(h, /class="trilho"/);
+  for (const c of ['fala', 'caso', 'pedido', 'como', 'chamada']) assert.match(h, new RegExp(`<section class="${c}"`));
+  assert.match(ler('site/css/venda.css'), /\.cena \{ touch-action: pan-y; \}/);
+  assert.match(ler('site/_redirects'), /^\/sites\/ \/ 302$/m);
+  const pedido = ler('site/js/pedido.js');
+  assert.match(pedido, /textContent/);
+  assert.doesNotMatch(pedido, /innerHTML|eval|fetch|location|localStorage/);
 });
