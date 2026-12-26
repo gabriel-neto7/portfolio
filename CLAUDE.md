@@ -1,5 +1,7 @@
 > **REGRA PERMANENTE DE SEGURANÇA:** antes de escrever, alterar ou revisar qualquer código, leia `SEGURANCA.md` inteiro e cumpra o checklist dele. Nenhuma feature é considerada pronta sem passar pelo portão de segurança (antes, durante e depois) e sem a suíte completa de testes de segurança verde. Isso vale para toda tarefa, mesmo quando ninguém pedir.
 
+> **EXCEÇÃO DESTE PROJETO (Gabriel, 25/12/2026):** na reformulação com a vitrine de sites, a suíte de segurança e o pentest rodam uma vez, com tudo construído e aprovado, **antes** de qualquer push para a `main` (que publica sozinho). Durante a construção, não rodar a cada mudança.
+
 # Portfólio do Gabriel Vicente Neto
 
 Site estático pessoal, em português (`/`) e inglês (`/en/`). Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
