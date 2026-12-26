@@ -32,6 +32,7 @@ section p { max-width: 34em; text-wrap: pretty; }
 .fala { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem 5vw; align-items: end; }
 .fala h2 { font-size: clamp(2.6rem, 7.6vw, 7.4rem); }
 .fala p { font-size: 1.25rem; }
+.fala img { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 5 / 2; margin-top: 1rem; border-radius: 18px; object-fit: cover; }
 
 .caso { display: grid; grid-template-columns: 4fr 7fr; gap: 3rem 5vw; align-items: center; overflow: clip; background: var(--texto); color: #E9E7E1; }
 .caso h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); }

@@ -144,7 +144,6 @@ h1 span { display: block; }
 /* Poupatempo: o número é o desenho. */
 .hoje { padding: 0 var(--margem) var(--vao); }
 .hoje h2 { font-size: clamp(1.7rem, 3.6vw, 3.5rem); }
-.hoje h2 span { display: block; margin: .02em 0 min(.1em, 1rem) -.04em; font-size: clamp(5.4rem, 28vw, 34rem); line-height: .8; letter-spacing: -.06em; white-space: nowrap; }
 .hoje p { margin-top: 1rem; font-size: 1.2rem; }
 
 /* Throttle */
@@ -233,5 +232,3 @@ h1 span { display: block; }
   *, *::before, *::after { transition: none !important; }
 }
 
-/* "25 to 40" é mais largo que "25 a 40". */
-:lang(en) .hoje h2 span { zoom: .9; }
