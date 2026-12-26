@@ -10,6 +10,7 @@
   <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/vitrine.css">
   <link rel="stylesheet" href="/sites/teste/teste.css">
+  <script type="module" src="/js/galpao.js"></script>
 </head>
 <body data-cena="aco">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -34,9 +35,19 @@
       <span class="p-vidro">VIDRO</span>
       <span class="p-madeira">MADEIRA</span>
     </div>
-    <ul class="pratos">
-      <li data-pos="0"><img src="/img/teste-metal-480.webp" srcset="/img/teste-metal-480.webp 480w, /img/teste-metal-800.webp 800w, /img/teste-metal-1200.webp 1200w" sizes="(max-width: 820px) min(104vw, 54svh), min(76svh, 54vw)" fetchpriority="high" width="1200" height="1200" alt="Pilar e viga de aço ligados com chapa, parafusos e solda, sobre base de concreto" draggable="false"></li>
-    </ul>
+    <div class="cena" tabindex="0" role="application" aria-label="Galpão metálico em 3D. Setas para os lados giram, mais e menos aproximam.">
+      <div class="lente">
+        <img src="/img/galpao-0-800.webp" srcset="/img/galpao-0-800.webp 800w, /img/galpao-0-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" fetchpriority="high" width="1600" height="900" alt="Galpão de estrutura metálica com pilares, vigas, terças e contraventamento" draggable="false">
+        <video muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
+        <img class="perto" data-srcset="/img/galpao-1-800.webp 800w, /img/galpao-1-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+        <img class="perto" data-srcset="/img/galpao-2-800.webp 800w, /img/galpao-2-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+        <img class="perto" data-srcset="/img/galpao-3-800.webp 800w, /img/galpao-3-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+        <img class="perto" data-srcset="/img/galpao-4-800.webp 800w, /img/galpao-4-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+        <img class="perto" data-srcset="/img/galpao-5-800.webp 800w, /img/galpao-5-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+        <img class="perto" data-srcset="/img/galpao-6-800.webp 800w, /img/galpao-6-1600.webp 1600w" sizes="(max-width: 820px) 190vw, 100vw" width="1600" height="900" alt="" draggable="false">
+      </div>
+    </div>
+    <p class="dica"><span class="rato">Role pra chegar perto. Arraste pra girar.</span><span class="dedo">Arraste pra cima pra ver de perto. Pro lado, gira.</span></p>
     <div class="fichas" aria-live="polite">
       <article class="ativa">
         <h2>Estrutura metálica</h2>
@@ -64,10 +75,11 @@
         <p class="estado">Modelo demonstrativo, em construção</p>
       </article>
     </div>
+    <p class="detalhe" aria-live="polite" hidden>Solda, parafuso e chapa. Quem vai contratar vê o seu capricho de perto.</p>
     <div class="giro">
-      <button type="button" data-girar="-1" aria-label="Ramo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7l7 7"/></svg></button>
-      <span>Arraste pra girar</span>
-      <button type="button" data-girar="1" aria-label="Próximo ramo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7l-7 7"/></svg></button>
+      <button type="button" data-zoom="-1" aria-label="Afastar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="1" aria-label="Chegar perto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" data-pausa aria-label="Parar o giro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
     </div>
   </main>
 </body>

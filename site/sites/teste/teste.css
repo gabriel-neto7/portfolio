@@ -1,27 +1,66 @@
-/* Teste de realismo e de cor sóbria. Descartável: sai quando a direção for aprovada. */
+/* Cena do metal: galpão que gira e aproxima até a solda. */
 body[data-cena] {
   --cor: #C4C2BC;
   --tom: #A9A7A0;
-  --palavra: #E4E2DC;
+  --palavra: #DDDBD4;
   --texto: #1D2023;
   --acento: #B8410F;
-  background: radial-gradient(75vw 70svh at 50% 46%, #DAD8D2, #B9B7B0 75%, #A8A69F);
+  background: radial-gradient(75vw 70svh at 50% 46%, #DAD8D2, #BEBCB5 78%, #B0AEA7);
 }
-nav button[aria-current] { background: var(--acento); color: #FFF; }
-.abrir { background: var(--acento); color: #FFF; }
-.palavras span { top: 21%; }
-.p-metal { font-size: min(27vw, 52svh); }
-main { --prato: min(82svh, 58vw); }
-.pratos li { bottom: -5%; }
-.pratos img {
-  filter: none;
-  /* some com a borda da imagem, para a sombra se misturar com o fundo */
-  mask-image: linear-gradient(90deg, transparent, #000 13% 88%, transparent), linear-gradient(#000 84%, transparent 99%);
+.contato { background: #D6D4CE; }
+nav button[aria-current], .abrir { background: var(--acento); color: #FFF; }
+header { grid-area: 1 / 1; }
+main { grid-area: 1 / 1 / 3 / 2; cursor: default; touch-action: auto; }
+.palavras { transition: none; }
+.palavras span { top: 23%; }
+.p-metal { font-size: min(25vw, 44svh); }
+
+.cena { position: absolute; inset: 0; z-index: 1; overflow: clip; cursor: grab; touch-action: none; outline-offset: -6px; }
+.cena:active { cursor: grabbing; }
+/* As imagens têm fundo branco. "multiply" some com o branco e deixa a sombra cair no fundo da página. */
+.lente {
+  position: absolute;
+  left: 59.5%;
+  top: 54%;
+  width: max(81vw, 126svh);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+.cena { mix-blend-mode: multiply; }
+/* A borda some aos poucos, para o chão da imagem emendar no fundo da página. */
+.lente > * {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform-origin: 4.6663% 36.4431%;
+  will-change: transform, opacity;
+  mask-image: linear-gradient(90deg, transparent, #000 7% 92%, transparent), linear-gradient(transparent, #000 16% 95%, transparent);
   mask-composite: intersect;
 }
+.lente video { opacity: 0; }
+.lente .perto { opacity: 0; }
+
+.dica {
+  position: absolute; z-index: 4; left: 50%; bottom: 2.9rem; translate: -50%;
+  padding: .55rem 1.1rem; border-radius: 99px; background: var(--texto); color: var(--palavra); font-weight: 650; white-space: nowrap;
+  transition: opacity .4s; pointer-events: none;
+}
+.dica .dedo { display: none; }
+@media (hover: none) { .dica .rato { display: none; } .dica .dedo { display: inline; } }
+.fichas { transition: opacity .3s, visibility 0s; pointer-events: none; }
+.fichas a { pointer-events: auto; }
+.some { opacity: 0 !important; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.detalhe {
+  position: absolute; z-index: 4; left: clamp(1.1rem, 3vw, 2.75rem); bottom: 2.4rem; max-width: 21rem;
+  padding: 1rem 1.2rem; border-radius: 14px; background: var(--texto); color: #F1EFEA; font-size: 1.15rem; font-weight: 650; line-height: 1.3;
+}
+.detalhe[hidden] { display: none; }
+.giro { gap: .6rem; }
+
 @media (max-width: 820px) {
-  main { --prato: min(112vw, 100svh - 25rem); }
+  .lente { width: 108vw; left: 50%; top: 43%; }
+  .palavras span { top: 22%; bottom: auto; }
   .p-metal { font-size: 31vw; }
-  .palavras span { top: auto; bottom: calc(var(--base) + var(--prato) * .75); }
-  .pratos li { bottom: calc(var(--base) - .4rem); }
+  .dica { left: 1.1rem; bottom: 1.2rem; translate: none; width: calc(100vw - 13.5rem); padding: 0; background: none; color: var(--texto); white-space: normal; font-size: .92rem; line-height: 1.3; }
+  .fichas { bottom: 6.2rem; }
+  .detalhe { right: 1.1rem; bottom: 5.4rem; max-width: none; }
+  .giro { left: auto; right: 1.1rem; justify-content: flex-end; }
 }
