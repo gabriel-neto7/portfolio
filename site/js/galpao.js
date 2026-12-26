@@ -1,138 +1,231 @@
 // Galpão que gira e aproxima até a solda.
-// Giro: um vídeo de meia volta (o galpão é igual do outro lado). Zoom: 7 fotos, cada uma 1,6x mais perto,
-// empilhadas em volta do mesmo ponto; o navegador só aumenta a pilha, então o movimento fica liso.
+// Giro: um vídeo de meia volta a 60 quadros por segundo (o galpão é igual do outro lado).
+// Zoom: em 10 ângulos do giro existe um conjunto de 6 fotos, cada uma 1,6x mais perto, empilhadas em volta do mesmo ponto.
+// Ao aproximar, o galpão continua girando até o próximo desses ângulos e a câmera já vai chegando.
 const RAZAO = 1.6;
 const NIVEIS = 6;
-const QUADROS = 240;
-const FPS = 24;
-const VOLTA = QUADROS / FPS; // segundos de meia volta
+const VELOCIDADE = 4; // zoom: no máximo 4 níveis por segundo
+const VOLTA = 10; // segundos de meia volta; o arquivo tem um pouco mais, para emendar sem tranco
+// [quadro do giro, ponto fixo do zoom em % da imagem]; tools/galpao.py imprime estes números
+const ANGULOS = [[0, 4.6663, 36.4431], [55, 9.8274, 41.3751], [122, 90.2553, 41.3216], [177, 95.3684, 36.385], [232, 96.3383, 31.2997],
+  [287, 93.5322, 26.5106], [342, 86.8515, 56.6485], [435, 13.0642, 56.703], [488, 6.5812, 26.398], [545, 3.6506, 31.3568]];
+const NA_BASE = [6, 7]; // nestes dois ângulos o zoom vai para a base do pilar
 
-const cena = document.querySelector('.cena');
-const lente = cena.querySelector('.lente');
-const video = cena.querySelector('video');
-const perto = [...cena.querySelectorAll('.perto')];
-const longe = cena.querySelector('.lente img');
-const palavra = document.querySelector('.palavras');
-const ficha = document.querySelector('.fichas');
-const detalhe = document.querySelector('.detalhe');
-const dica = document.querySelector('.dica');
-const pausa = document.querySelector('[data-pausa]');
+const $ = (s) => document.querySelector(s);
+const cena = $('.cena');
+const lente = $('.lente');
+const parada = $('.lente img');
+const perto = [...document.querySelectorAll('.perto')];
+const palavra = $('.palavras');
+const ficha = $('.fichas');
+const detalhe = $('.detalhe');
+const dica = $('.dica');
+const pausa = $('[data-pausa]');
+let [vivo, reserva] = document.querySelectorAll('.lente video');
+vivo.id = 'giro-a';
+reserva.id = 'giro-b';
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let zoom = 0; // o que está na tela, de 0 (obra inteira) a 6 (solda)
-let alvo = 0; // para onde a pessoa pediu
+let zoom = 0; // o que está na tela: 0 é a obra inteira, 6 é a solda
+let alvo = 0; // o que a pessoa pediu
+let ritmoZoom = 0; // níveis por segundo
 let tempo = 0; // posição no giro, em segundos
-let girando = !calmo;
-let pronto = false; // o vídeo já pode aparecer
+let destino = 0; // para onde o arraste levou o giro
+let angulo = -1; // conjunto de fotos em uso
+let caminho = 0; // quanto faltava girar quando o zoom começou
+let alinhado = false;
+let entrada = 0; // 0 a 1: aparecimento da primeira foto depois de alinhar
+let querGirar = !calmo;
+let voltaAGirar = 0; // hora de retomar o giro depois de um arraste
+let pronto = false;
 let laco = 0;
+let pintado = '';
+let antes = 0;
+let centro = [0, 0];
 
 const limitar = (n, a, b) => Math.min(b, Math.max(a, n));
 const volta = (t) => ((t % VOLTA) + VOLTA) % VOLTA;
+const carregada = (img) => img.pronta === true;
 
 // ---------- só baixa o que vai aparecer ----------
-function baixarFotos(ate) {
-  perto.slice(0, ate).forEach((img) => {
-    if (!img.dataset.srcset) return;
-    img.srcset = img.dataset.srcset;
-    delete img.dataset.srcset;
-  });
-}
 async function baixarVideo() {
-  if (video.src || navigator.connection?.saveData) return;
+  if (pronto || navigator.connection?.saveData) return;
   // Baixa o arquivo inteiro antes: o Cloudflare não entrega vídeo em partes, e o Safari exige isso para tocar direto.
   const r = await fetch(innerWidth < 821 ? '/video/galpao-800.mp4' : '/video/galpao-1280.mp4');
   if (!r.ok) return;
-  video.src = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'video/mp4' }));
-  video.loop = true;
-  video.addEventListener('canplaythrough', () => {
-    pronto = true;
-    if (girando) video.play().catch(parar);
-    acordar();
-  }, { once: true });
-  video.load();
+  const url = URL.createObjectURL(await r.blob());
+  const abrir = (v) => new Promise((ok) => {
+    v.addEventListener('canplaythrough', ok, { once: true });
+    v.src = url;
+    v.load();
+  });
+  await abrir(vivo);
+  pronto = true;
+  acordar();
+  setTimeout(() => abrir(reserva), 4000); // só é preciso no fim da primeira meia volta
 }
-// O vídeo espera a página terminar de carregar e a cena estar na tela.
+// O vídeo espera a página carregar, a foto parada aparecer e a cena estar na tela. Assim não disputa a internet com a foto.
 new IntersectionObserver(([e], obs) => {
   if (!e.isIntersecting) return;
   obs.disconnect();
-  const ir = () => setTimeout(() => baixarVideo().catch(() => {}), 300);
+  const ir = () => parada.decode().catch(() => {}).then(() => setTimeout(() => baixarVideo().catch(() => {}), 900));
   if (document.readyState === 'complete') ir(); else addEventListener('load', ir, { once: true });
 }).observe(cena);
 
-// ---------- desenho ----------
-function desenhar() {
-  laco = 0;
-  if (girando && !video.paused) tempo = video.currentTime;
-
-  // Para aproximar, o galpão antes volta para o ângulo das fotos, pelo lado mais curto.
-  const falta = tempo > VOLTA / 2 ? VOLTA - tempo : -tempo;
-  const alinhado = Math.abs(falta) < 0.03;
-  if (alvo > 0 && !alinhado) {
-    tempo = volta(tempo + Math.sign(falta) * Math.min(Math.abs(falta), Math.max(0.05, Math.abs(falta) * 0.14)));
-  } else {
-    if (alvo > 0) tempo = 0;
-    const d = alvo - zoom;
-    zoom = Math.abs(d) < 0.002 ? alvo : zoom + d * (calmo ? 1 : 0.13);
-  }
-  if (video.paused && pronto && !video.seeking && Math.abs(video.currentTime - tempo) > 0.02) video.currentTime = tempo;
-
-  const f = zoom / NIVEIS;
-  lente.style.transform = `translate(${(f * centroX).toFixed(2)}px, ${(f * centroY).toFixed(2)}px)`;
-  // Cada foto tem a própria escala, perto de 1 quando está em uso: por isso não borra.
-  [longe, ...perto].forEach((img, i) => {
-    img.style.transform = `scale(${(RAZAO ** (zoom - i)).toFixed(4)})`;
-    img.style.visibility = zoom - i > 3.2 ? 'hidden' : 'visible';
+function usarAngulo(n) {
+  angulo = n;
+  alinhado = false;
+  entrada = 0;
+  lente.style.setProperty('--px', `${ANGULOS[n][1]}%`);
+  lente.style.setProperty('--py', `${ANGULOS[n][2]}%`);
+  perto.forEach((img, i) => {
+    img.sizes = parada.sizes;
+    img.pronta = false;
+    img.srcset = [800, 1600].map((t) => `/img/galpao-${n}-${i + 1}-${t}.webp ${t}w`).join(', ');
+    // decode() prepara a foto fora da tela, para ela não travar o movimento quando aparecer.
+    img.decode().then(() => { if (angulo === n) img.pronta = true; acordar(); }).catch(() => {});
   });
-  // Ou o vídeo ou a foto: os dois juntos deixam um fantasma nas bordas.
-  const emVideo = pronto && zoom < 0.02 && !(alvo > 0 && alinhado);
-  video.style.opacity = emVideo ? 1 : 0;
-  longe.style.opacity = emVideo ? 0 : 1;
-  perto.forEach((img, i) => { img.style.opacity = img.complete && img.naturalWidth ? limitar((zoom - i) * 2.5, 0, 1) : 0; });
-  palavra.style.opacity = limitar(1 - zoom * 0.9, 0, 1);
-  ficha.classList.toggle('some', zoom > 0.8);
-  detalhe.hidden = zoom < NIVEIS - 1.2;
+  detalhe.textContent = `${NA_BASE.includes(n) ? 'Chumbador, chapa e solda.' : 'Solda, parafuso e chapa.'} Quem vai contratar vê o seu capricho de perto.`;
+}
 
-  if (alvo !== zoom || (alvo > 0 && !alinhado) || (girando && zoom === 0) || (pronto && video.paused && Math.abs(video.currentTime - tempo) > 0.02)) acordar();
+// ---------- giro ----------
+function tocar(ritmo) {
+  if (vivo.paused) { vivo.currentTime = volta(tempo); vivo.play().catch(() => { querGirar = false; }); }
+  vivo.playbackRate = Math.round(ritmo * 20) / 20;
+  // Fim da meia volta: o segundo vídeo começa por baixo, acerta o passo e só então aparece.
+  if (vivo.currentTime >= VOLTA) {
+    if (reserva.paused && reserva.src) reserva.play().catch(() => {});
+    const atraso = vivo.currentTime - VOLTA - reserva.currentTime;
+    reserva.playbackRate = vivo.playbackRate * (1 + limitar(atraso * 6, -0.4, 0.7));
+    if ((reserva.currentTime > 0 && Math.abs(atraso) < 0.01) || vivo.currentTime > vivo.duration - 0.08) {
+      vivo.pause();
+      vivo.currentTime = 0;
+      [vivo, reserva] = [reserva, vivo];
+      vivo.playbackRate = ritmo;
+    }
+  }
+  tempo = volta(vivo.currentTime);
+  destino = tempo;
+}
+function parar() {
+  if (!vivo.paused) { tempo = volta(vivo.currentTime); destino = tempo; vivo.pause(); }
+  if (!reserva.paused) { reserva.pause(); reserva.currentTime = 0; }
+}
+
+// ---------- um quadro ----------
+// Mola sem balanço: acelera, tem velocidade máxima e freia. É o que tira os trancos do zoom.
+function amortecer(quer, dt) {
+  const suave = 0.3;
+  const w = 2 / suave;
+  const d = limitar(zoom - quer, -VELOCIDADE * suave, VELOCIDADE * suave);
+  const temp = (ritmoZoom + w * d) * dt;
+  const e = 1 / (1 + w * dt + 0.48 * (w * dt) ** 2 + 0.235 * (w * dt) ** 3);
+  ritmoZoom = (ritmoZoom - w * temp) * e;
+  zoom = zoom - d + (d + temp) * e;
+  if (Math.abs(quer - zoom) < 0.002 && Math.abs(ritmoZoom) < 0.05) { zoom = quer; ritmoZoom = 0; }
+}
+function desenhar(agora) {
+  laco = 0;
+  const dt = Math.min(0.034, (agora - antes) / 1000 || 0.016);
+  antes = agora;
+  const chega = (forca) => 1 - Math.exp(-dt * forca);
+  let teto = NIVEIS;
+
+  if (alvo > 0 && angulo < 0) {
+    // Escolhe o próximo ângulo com fotos, sempre no sentido do giro.
+    const falta = ANGULOS.map(([q]) => { const f = volta(q / 60 - tempo); return f > VOLTA - 0.03 ? 0 : f; });
+    usarAngulo(pronto ? falta.indexOf(Math.min(...falta)) : 0);
+    caminho = pronto ? Math.min(...falta) : 0;
+  }
+  if (angulo >= 0) {
+    const certo = ANGULOS[angulo][0] / 60;
+    let falta = volta(certo - tempo);
+    if (falta > VOLTA / 2) falta = 0;
+    if (!alinhado) {
+      if (falta < 0.012 || !pronto || calmo) {
+        parar();
+        tempo = certo;
+        destino = certo;
+        if (pronto) vivo.currentTime = certo;
+        alinhado = true;
+      } else {
+        tocar(limitar(0.5 + falta * 2.4, 0.5, 2.6));
+        teto = 0.9 * (1 - falta / Math.max(caminho, 0.01)) ** 1.5;
+      }
+    } else {
+      entrada = Math.min(1, entrada + dt * 5);
+      // Não passa de uma foto que ainda não chegou.
+      const falha = perto.findIndex((img) => !carregada(img));
+      if (falha >= 0) teto = falha + 0.9;
+    }
+  } else if (pronto) {
+    if (voltaAGirar && agora > voltaAGirar) voltaAGirar = 0;
+    if (querGirar && !voltaAGirar) tocar(1);
+    else {
+      parar();
+      tempo += (destino - tempo) * chega(12);
+      const t = volta(tempo);
+      if (!vivo.seeking && Math.abs(vivo.currentTime - t) > 0.012) vivo.currentTime = t;
+    }
+  }
+
+  const quer = Math.min(alvo, teto);
+  if (calmo) zoom = quer; else amortecer(quer, dt);
+  if (alvo === 0 && zoom === 0 && angulo >= 0) { angulo = -1; alinhado = false; }
+
+  // Só girando, nada mais muda na tela: não gasta processador redesenhando.
+  const cara = [zoom, angulo, alinhado, entrada, pronto, centro, vivo.id].join();
+  if (cara !== pintado) { pintado = cara; pintar(); }
+
+  const mexendo = zoom !== alvo || ritmoZoom !== 0 || (angulo >= 0 && (!alinhado || entrada < 1)) || (pronto && angulo < 0 && (querGirar || Math.abs(destino - tempo) > 0.002 || Math.abs(vivo.currentTime - volta(tempo)) > 0.012));
+  if (mexendo) acordar();
+}
+function pintar() {
+  const f = zoom / NIVEIS;
+  lente.style.transform = `translate(${(f * centro[0]).toFixed(2)}px, ${(f * centro[1]).toFixed(2)}px)`;
+  // Cada foto tem a própria escala, perto de 1 quando está em uso: por isso não borra.
+  const escala = (n) => `scale(${(RAZAO ** (zoom - n)).toFixed(4)})`;
+  for (const e of [parada, vivo, reserva]) e.style.transform = escala(0);
+  parada.style.opacity = pronto ? 0 : 1;
+  vivo.style.opacity = pronto && zoom < 3.2 ? 1 : 0;
+  reserva.style.opacity = 0;
+  perto.forEach((img, i) => {
+    img.style.transform = escala(i + 1);
+    const o = alinhado && carregada(img) ? limitar((zoom - i) * 2.5, 0, 1) * (i ? 1 : entrada) : 0;
+    img.style.opacity = o;
+    img.style.visibility = o === 0 || zoom - i > 4.2 ? 'hidden' : 'visible';
+  });
+  palavra.style.opacity = limitar(1 - zoom * 0.9, 0, 1);
+  ficha.classList.toggle('some', zoom > 0.25);
+  detalhe.hidden = zoom < NIVEIS - 1.2;
 }
 function acordar() { if (!laco) laco = requestAnimationFrame(desenhar); }
 
 // Na vista geral o galpão fica de lado, para dar lugar ao texto; no fim do zoom o nó vai para o meio da tela.
-let centroX = 0;
-let centroY = 0;
 function medir() {
-  centroX = cena.clientWidth / 2 - lente.offsetLeft;
-  centroY = cena.clientHeight * 0.5 - lente.offsetTop;
+  centro = [cena.clientWidth / 2 - lente.offsetLeft, cena.clientHeight * 0.5 - lente.offsetTop];
   acordar();
 }
 
 // ---------- o que a pessoa faz ----------
-function parar() {
-  girando = false;
-  if (!video.paused) { tempo = video.currentTime; video.pause(); }
-  pausa.setAttribute('aria-label', 'Girar');
-  pausa.querySelector('path').setAttribute('d', 'M9 6l9 6l-9 6Z');
-}
-function girar() {
-  girando = true;
-  alvo = 0;
-  video.currentTime = tempo;
-  video.play().catch(() => {});
-  pausa.setAttribute('aria-label', 'Parar o giro');
-  pausa.querySelector('path').setAttribute('d', 'M9 6v12M15 6v12');
-  acordar();
+function botaoPausa() {
+  pausa.setAttribute('aria-label', querGirar ? 'Parar o giro' : 'Girar');
+  pausa.querySelector('path').setAttribute('d', querGirar ? 'M9 6v12M15 6v12' : 'M9 6l9 6l-9 6Z');
 }
 function aproximar(n) {
-  parar();
   dica.classList.add('some');
+  // Só encosta no zero quando está voltando: no dedo e no touchpad cada passo é pequeno e precisa somar.
+  const voltando = n < alvo;
   alvo = limitar(n, 0, NIVEIS);
-  baixarFotos(alvo > 0 ? NIVEIS : 0);
+  if (voltando && alvo < 0.15) alvo = 0;
   acordar();
 }
 function rodar(s) {
-  if (alvo > 0 || zoom > 0.02) return;
-  parar();
+  if (angulo >= 0 || !pronto) return;
+  if (!voltaAGirar) { parar(); destino = tempo; }
+  voltaAGirar = performance.now() + 2500;
   dica.classList.add('some');
-  tempo = volta(tempo + s);
+  destino += s;
   acordar();
 }
 
@@ -147,17 +240,25 @@ cena.addEventListener('keydown', (e) => {
   if (acao) { e.preventDefault(); acao(); }
 });
 document.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => aproximar(Math.round(alvo) + 2 * Number(b.dataset.zoom))));
-pausa.addEventListener('click', () => (girando ? parar() : girar()));
+pausa.addEventListener('click', () => {
+  querGirar = !querGirar;
+  voltaAGirar = 0;
+  if (querGirar) alvo = 0;
+  botaoPausa();
+  acordar();
+});
 
 // Um dedo ou o mouse: para o lado gira, para cima ou para baixo aproxima. Dois dedos: pinça.
 const dedos = new Map();
 let eixo = '';
 let pinca = 0;
+let embalo = 0;
 const distancia = () => { const [a, b] = [...dedos.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
 cena.addEventListener('pointerdown', (e) => {
   cena.setPointerCapture(e.pointerId);
   dedos.set(e.pointerId, { x: e.clientX, y: e.clientY });
   eixo = '';
+  embalo = 0;
   if (dedos.size === 2) pinca = distancia();
 });
 cena.addEventListener('pointermove', (e) => {
@@ -177,11 +278,20 @@ cena.addEventListener('pointermove', (e) => {
     eixo = Math.abs(dx) > Math.abs(dy) ? 'lado' : 'cima';
   }
   Object.assign(d, { x: e.clientX, y: e.clientY });
-  if (eixo === 'lado') rodar((dx / cena.clientWidth) * VOLTA * 0.9);
-  else aproximar(alvo - (dy / cena.clientHeight) * 9);
+  if (eixo === 'lado') {
+    const s = (dx / cena.clientWidth) * VOLTA * 0.9;
+    embalo = embalo * 0.6 + s * 0.4;
+    rodar(s);
+  } else aproximar(alvo - (dy / cena.clientHeight) * 9);
 });
-for (const t of ['pointerup', 'pointercancel']) cena.addEventListener(t, (e) => { dedos.delete(e.pointerId); eixo = ''; });
+for (const t of ['pointerup', 'pointercancel']) {
+  cena.addEventListener(t, (e) => {
+    dedos.delete(e.pointerId);
+    if (eixo === 'lado') rodar(embalo * 5); // solta com um resto de embalo
+    eixo = '';
+  });
+}
 
-if (calmo) parar();
+botaoPausa();
 addEventListener('resize', medir);
 medir();

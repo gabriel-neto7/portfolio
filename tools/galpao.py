@@ -1,11 +1,11 @@
-# Galpão metálico da vitrine, em tamanho real (metros): um giro de meia volta em vídeo e 7 fotos de zoom até a solda.
-# Uso: blender -b --factory-startup -P tools/galpao.py -- <pasta> <largura> <amostras> giro <inicio> <fim>
-#      blender -b --factory-startup -P tools/galpao.py -- <pasta> <largura> <amostras> zoom <nível> [<nível>...]
+# Galpão metálico da vitrine, em tamanho real (metros): meia volta em vídeo e fotos de zoom até a solda, em 10 ângulos.
+# Uso: blender -b --factory-startup -P tools/galpao.py -- <pasta> <largura> <amostras> giro <quadro> [<quadro>...] | giro de <início> <fim>
+#      blender -b --factory-startup -P tools/galpao.py -- <pasta> <largura> <amostras> zoom <ângulo 0-9 ou todos> <nível> [<nível>...]
 # O galpão é igual depois de meia volta, então 180 graus bastam para um giro sem emenda.
 import bpy, math, random, sys, os
 from mathutils import Vector
 A = sys.argv[sys.argv.index('--') + 1:]
-SAIDA, TAM, AM, MODO, NUM = A[0], int(A[1]), int(A[2]), A[3], [int(x) for x in A[4:]]
+SAIDA, TAM, AM, MODO, RESTO = A[0], int(A[1]), int(A[2]), A[3], A[4:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 C = bpy.context.scene
 random.seed(7)
@@ -23,7 +23,6 @@ class No:
         s.local = s.n.new("ShaderNodeTexCoord").outputs["Object"]
     def ruido(s, esc, det=8, rug=.6, dist=0, estica=None):
         r = s.n.new("ShaderNodeTexNoise")
-        if MODO == "giro": det = min(det, 3)  # de longe o detalhe fino não aparece, e custa caro
         r.inputs["Scale"].default_value, r.inputs["Detail"].default_value = esc, det
         r.inputs["Roughness"].default_value, r.inputs["Distortion"].default_value = rug, dist
         v = s.pos
@@ -52,13 +51,11 @@ class No:
         return x.outputs[0]
     def quina(s, raio=.0022):
         """Máscara das quinas: compara a normal com a normal arredondada."""
-        if MODO == "giro": return s.conta("ADD", 0, 0)
         b = s.n.new("ShaderNodeBevel"); b.samples = 6; b.inputs["Radius"].default_value = raio
         g = s.n.new("ShaderNodeNewGeometry"); d = s.n.new("ShaderNodeVectorMath"); d.operation = "DOT_PRODUCT"
         s.l.new(b.outputs[0], d.inputs[0]); s.l.new(g.outputs["Normal"], d.inputs[1])
         return s.conta("SUBTRACT", 1, d.outputs["Value"])
     def relevo(s, alt, forca, dist):
-        if MODO == "giro": return
         b = s.n.new("ShaderNodeBump"); b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = forca, dist
         s.l.new(alt, b.inputs["Height"])
         ult = getattr(s, "ultimo", None)
@@ -198,9 +195,7 @@ def galvanizado():
     f = s.rampa(v.outputs["Color"], (.2, 0.), (.8, 1.)); m = s.ruido(9, 8, .6)
     cor = s.mix(f, (.40, .412, .42), (.465, .475, .48)); cor = s.mix(s.rampa(m, (.45, 0.), (.7, .5)), cor, (.30, .305, .31))
     return s.liga(cor=cor, aspero=s.conta("ADD", s.conta("MULTIPLY", f, .14), .3), metal=1.)
-def giz():
-    s = No("giz"); s.liga(cor=(.80, .79, .74), aspero=.95, metal=0.); s.l.new(s.rampa(s.ruido(650, 5, .8), (.40, 0.), (.52, 1.)), s.p.inputs["Alpha"]); return s.m
-GALV, GIZ = galvanizado(), giz()
+GALV = galvanizado()
 
 def grupo(nome, montar):
     """Monta as peças numa coleção escondida, para repetir sem gastar memória."""
@@ -217,21 +212,27 @@ def inclinar(o):
     for v in o.data.vertices: v.co.z += v.co.x*INC
 def meio_portico():
     x0 = -VAO
-    caixa((x0, 0, BASE/2), (.52, .50, BASE), CONC, .006)
+    b = caixa((x0, 0, BASE/2), (.52, .50, BASE), CONC, .004); b.modifiers.remove(b.modifiers["n"])
+    rm = b.modifiers.new("sub", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = .0030; rm.use_smooth_shade = True
+    for esc, forca in ((.03, .0008), (.007, .0014)):  # concreto moldado: quina e face levemente irregulares
+        tx = bpy.data.textures.new("t", "CLOUDS"); tx.noise_scale, tx.noise_depth = esc, 4
+        dp = b.modifiers.new("d", "DISPLACE"); dp.texture, dp.strength, dp.mid_level = tx, forca, .5
     caixa((x0, 0, BASE + .010), (.30, .27, .020), CONC, .003)
     caixa((x0, 0, BASE + .0305), (.28, .25, .021), ACO, .0014); zb = BASE + .041
-    topo = ZV + HV/2 + .05
+    topo = ZV + HV/2 + .115
     perfil(.20, .20, .009, .014, .016, topo - zb, ACO, "z", (x0, 0, zb)); p = C.collection.objects[-1]; p.rotation_euler = (0, 0, math.pi/2)
     caixa((x0, 0, topo + .005), (.22, .22, .010), ACO, .0010)
     for x in (-.115, .115):
         for y in (-.095, .095): porca((x0 + x, y, zb), (0, 0, 1), .022, .026)
     for sx in (-1, 1): cordao((x0 + sx*.10, -.098, zb), (x0 + sx*.10, .098, zb), (sx, 0, 0), (0, 0, 1), .009)
     # nó: chapa de topo, viga, parafusos e solda
-    caixa((x0 + .1105, 0, ZV), (.020, .17, .33), ACO, .0012)
+    caixa((x0 + .1105, 0, ZV), (.020, .17, .43), ACO, .0012)
     perfil(HV, BV, .007, .011, .012, VAO - .1205 - .0125, QUENTE, "x", (x0 + .119, 0, ZV)); inclinar(C.collection.objects[-1])
     X = x0 + .1205
-    for z in (-.137, -.072, .072, .137):
-        for y in (-.058, .058): porca((X, y*(1.1 if abs(z) > .1 else .86), ZV + z), (1, 0, 0), .020, .012)
+    for z in (-.172, -.068, .068, .172):
+        for y in (-.052, .052):
+            porca((X, y, ZV + z), (1, 0, 0), .020, .012)
+            cil((x0 + .086 - .0065, y, ZV + z), .0173, .013, ZN, (-1, 0, 0), 6, .0012)  # cabeça, dentro do pilar
     for sz in (-1, 1): cordao((X, -BV/2, ZV + sz*HV/2), (X, BV/2, ZV + sz*HV/2), (1, 0, 0), (0, 0, sz), .008)
     for sy in (-1, 1): cordao((X, sy*.0035, ZV - HV/2 + .025), (X, sy*.0035, ZV + HV/2 - .025), (1, 0, 0), (0, sy, 0), .0065)
     for sz in (-1, 1):
@@ -239,10 +240,7 @@ def meio_portico():
         for sy in (-1, 1): caixa((x0, sy*.052, ze), (.170, .092, .010), ACO, .0009)
         for sy in (-1, 1): cordao((x0 - .08, sy*.0045, ze + .005), (x0 + .08, sy*.0045, ze + .005), (0, sy, 0), (0, 0, 1), .006)
         cordao((x0 + .0855, -.095, ze + .005), (x0 + .0855, -.008, ze + .005), (-1, 0, 0), (0, 0, 1), .006)
-    respingos((X + .022, -.0040, ZV), 46, .05, "x")
-    # marcação de obra a giz na alma da viga
-    fonte = bpy.data.fonts.load("C:/Windows/Fonts/Inkfree.ttf"); cv = bpy.data.curves.new("marca", "FONT"); cv.body, cv.size, cv.font, cv.extrude, cv.offset = "V-03", .085, fonte, .00008, .0011
-    t = bpy.data.objects.new("marca", cv); C.collection.objects.link(t); t.location = (x0 + .30, -.0038, ZV + .012); t.rotation_euler = (math.pi/2, -.10, 0); t.data.materials.append(GIZ)
+    for sy in (-1, 1): respingos((X + .022, sy*.0040, ZV), 40, .05, "x")
     # cumeeira
     zc = ZV + (VAO - .119)*INC
     caixa((-.0065, 0, zc), (.012, .15, .36), ACO, .0010)
@@ -251,21 +249,31 @@ def meio_portico():
 def meia_cobertura():
     """Terças, travessas da parede e contraventamento de um lado."""
     def terca(x, z, deitada=False):
-        h, b, t = .127, .05, .003; comp = 2*PASSO + .5; y0 = -comp/2
+        h, b, t = .127, .05, .003; comp = 2*PASSO + .20; y0 = -comp/2
         for c, d in (((0, 0), (t, h)), ((b/2, h/2 - t/2), (b, t)), ((b/2, -h/2 + t/2), (b, t)), ((b - t/2, h/2 - .0085), (t, .017)), ((b - t/2, -h/2 + .0085), (t, .017))):
             if deitada: caixa((x - c[1]*0 - c[0], 0, z + c[1]), (d[0], comp, d[1]), GALV, .0006)
             else: caixa((x + c[0], 0, z + c[1]), (d[0], comp, d[1]), GALV, .0006)
-    for d in (.74, 1.62, 2.50, 3.38, 4.26):
+    for d in (1.08, 2.14, 3.20, 4.26):
         z = ZV + HV/2 + (d - .119)*INC + .0655; terca(-VAO + d, z)
         for y in (-PASSO, 0, PASSO):
             caixa((-VAO + d - .0055, y, z - .004), (.006, .075, .115), ACO, .0008)
             for k in (-.028, .028): porca((-VAO + d - .0085, y + .02, z + k), (-1, 0, 0), .012, .008)
-    for z in (1.15, 2.15, 3.12):
+    for z in (1.20, 2.32, 3.44):  # a de cima é a terça de beiral, no plano do telhado
         terca(-VAO - .1035, z, True)
-    y0, y1 = -PASSO, 0
-    for a, b in (((-VAO + .02, y0 + .02, .55), (-VAO + .02, y1 - .02, 3.02)), ((-VAO - .02, y0 + .02, 3.02), (-VAO - .02, y1 - .02, .55)),
-                 ((-VAO + .25, y0 + .06, ZV - .02), (-.15, y1 - .06, ZV + 4.2*INC - .02)), ((-.15, y0 + .06, ZV + 4.2*INC - .05), (-VAO + .25, y1 - .06, ZV - .05))):
-        a, b = Vector(a), Vector(b); cil((a + b)/2, .008, (b - a).length, ACO, b - a, 20, 0)
+    for y0, y1 in ((-PASSO, 0), (0, PASSO)):
+        xis(lambda y, alto: Vector((-VAO, y, 3.00 if alto else .62)), y0, y1, Vector((1, 0, 0)))
+        xis(lambda y, alto: Vector((-VAO + (4.08 if alto else .62), y, ZV + ((4.08 if alto else .62) - .119)*INC)), y0, y1, Vector((-INC, 0, 1)).normalized())
+def xis(no, y0, y1, n):
+    """Dois tirantes cruzados num vão. Cada ponta é soldada numa chapa presa na alma do perfil."""
+    for lado, (a, b) in ((1, (False, True)), (-1, (True, False))):
+        pa, pb = no(y0, a), no(y1, b); pa.y += .075; pb.y -= .075
+        for q, sy in ((pa, 1), (pb, -1)):
+            o = caixa(q - Vector((0, sy*.015, 0)), (.008, .112, .11), ACO, .0008); o.rotation_mode = "QUATERNION"
+            o.rotation_quaternion = Vector((1, 0, 0)).rotation_difference(n)
+        d = (pb - pa).normalized(); f = n*lado*.0125; cil((pa + pb)/2 + f, .0085, (pb - pa).length + .05, ACO, d, 24, 0)
+        t = n.cross(d).normalized()
+        for q, s1 in ((pa, 1), (pb, -1)):
+            for k in (-1, 1): cordao(q + n*lado*.004 + t*k*.0075 - d*s1*.022, q + n*lado*.004 + t*k*.0075 + d*s1*.030, n*lado, t*k, .0045)
 P1, P2 = grupo("portico", meio_portico), grupo("cobertura", meia_cobertura)
 for g in (0, math.pi):
     for y in (-PASSO, 0, PASSO): repetir(P1, (0, y, 0), g)
@@ -276,23 +284,24 @@ bpy.ops.mesh.primitive_plane_add(size=160, location=(0, 0, 0)); bpy.context.obje
 eixo = bpy.data.objects.new("eixo", None); C.collection.objects.link(eixo)
 w = bpy.data.worlds.new("w"); C.world = w; w.use_nodes = True; n, l = w.node_tree.nodes, w.node_tree.links
 pasta = os.path.join(bpy.utils.resource_path("LOCAL"), "datafiles", "studiolights", "world")
+AMB = float(os.environ.get("AMB", ".55"))
 env = n.new("ShaderNodeTexEnvironment"); env.image = bpy.data.images.load(os.path.join(pasta, "studio.exr"))
 mp, tc = n.new("ShaderNodeMapping"), n.new("ShaderNodeTexCoord")
-l.new(tc.outputs["Generated"], mp.inputs["Vector"]); l.new(mp.outputs["Vector"], env.inputs["Vector"]); hs = n.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = .25; l.new(env.outputs[0], hs.inputs["Color"]); l.new(hs.outputs[0], n["Background"].inputs[0]); n["Background"].inputs[1].default_value = .8
+l.new(tc.outputs["Generated"], mp.inputs["Vector"]); l.new(mp.outputs["Vector"], env.inputs["Vector"]); hs = n.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = .25; l.new(env.outputs[0], hs.inputs["Color"]); l.new(hs.outputs[0], n["Background"].inputs[0]); n["Background"].inputs[1].default_value = AMB
 def softbox(pos, tx, ty, W, cor, alvo=(0, 0, 2)):
     bpy.ops.object.light_add(type="AREA", location=pos); o = bpy.context.object
     o.data.shape, o.data.size, o.data.size_y, o.data.energy, o.data.color = "RECTANGLE", tx, ty, W, cor
     o.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat("-Z", "Y").to_euler(); o.parent = eixo
-softbox((-15, -19, 13), 11, 19, 4300, (1, .955, .90))
-softbox((19, -11, 7), 6, 17, 2900, (.90, .95, 1))
+softbox((-15, -19, 13), 11, 19, 3600, (1, .955, .90))
+softbox((19, -11, 7), 6, 17, 1500, (.90, .95, 1))
 softbox((5, 16, 15), 14, 4, 3600, (.92, .96, 1))
-R, NIVEIS, LARG0, DIST = 1.6, 7, 14.6, 45.
+R, NIVEIS, LARG0, DIST, TOTAL = 1.6, 7, 14.6, 45., 600
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); C.collection.objects.link(cam); C.camera = cam; cam.parent = eixo
 alvo = Vector((0, 0, 1.75)); pos = alvo + Vector((1.045, -2.10, .585)).normalized()*DIST
 cam.location = pos; cam.rotation_euler = (alvo - pos).to_track_quat("-Z", "Y").to_euler(); cam.data.clip_end = 400
 L0 = cam.data.sensor_width*DIST/LARG0; cam.data.lens = L0
 C.render.resolution_x, C.render.resolution_y = TAM, TAM*9//16
-C.render.engine = "CYCLES"; C.cycles.samples, C.cycles.use_denoising, C.cycles.max_bounces = AM, True, (3 if MODO == "giro" else 6)
+C.render.engine = "CYCLES"; C.cycles.samples, C.cycles.use_denoising, C.cycles.max_bounces = AM, True, 6
 C.render.film_transparent = True; C.render.use_persistent_data = True
 P = bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type = "OPTIX"; P.get_devices()
 for d in P.devices: d.use = d.type == "OPTIX"
@@ -301,20 +310,27 @@ C.view_settings.view_transform = "AgX"; C.view_settings.look = "AgX - Medium Hig
 C.render.image_settings.file_format = "PNG"; C.render.image_settings.color_mode = "RGBA"
 from bpy_extras.object_utils import world_to_camera_view
 bpy.context.view_layer.update()
-foco = Vector((-VAO + .20, -PASSO - .06, ZV + .01)); j = world_to_camera_view(C, cam, foco)
-# ponto fixo do zoom: escalar em volta dele leva o centro da imagem até o nó
-ZF = R**(NIVEIS - 1); c = Vector(((j.x*ZF - .5)/(ZF - 1), (j.y*ZF - .5)/(ZF - 1)))
-print("PONTO", round(c.x*100, 4), round((1 - c.y)*100, 4))
+# quadros do giro em que existe zoom: ângulos em que o nó da viga fica de frente para a câmera
+ANGULOS = (0, 55, 122, 177, 232, 287, 342, 435, 488, 545)
+ZF = R**(NIVEIS - 1)
+def girar(i):
+    a = -math.pi*i/TOTAL; eixo.rotation_euler = (0, 0, a); mp.inputs["Rotation"].default_value = (0, 0, 2.2 - a); bpy.context.view_layer.update()
+def foto(nome): C.render.filepath = os.path.join(SAIDA, nome + ".png"); bpy.ops.render.render(write_still=True)
 if MODO == "zoom":
-    mp.inputs["Rotation"].default_value = (0, 0, 2.2)
-    for k in NUM:
-        z = R**k; cam.data.lens = L0*z; cam.data.shift_x, cam.data.shift_y = (c.x - .5)*(z - 1), (c.y - .5)*(z - 1)*9/16
-        ab = .55*(k/(NIVEIS - 1))**1.6
-        cam.data.dof.use_dof = k > 0
-        if k: cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = (foco - pos).dot((alvo - pos).normalized()), L0*z/1000/ab
-        C.render.filepath = os.path.join(SAIDA, f"zoom{k}.png"); bpy.ops.render.render(write_still=True)
+    for g in (range(len(ANGULOS)) if RESTO[0] == "todos" else [int(RESTO[0])]):
+        girar(ANGULOS[g]); cam.data.lens = L0; cam.data.shift_x = cam.data.shift_y = 0
+        pos, frente = cam.matrix_world.translation.copy(), -(cam.matrix_world.to_3x3().col[2])
+        sx, sy = (1 if pos.x > 0 else -1), (1 if pos.y > 0 else -1)  # o nó de frente para esta câmera
+        foco = Vector((sx*(-VAO + .20), sy*(PASSO + .06), ZV + .01))
+        if g in (6, 7): foco = Vector((sx*(-VAO + .08), sy*(PASSO + .02), BASE + .13))  # de lado, a terça tampa o nó: vai para a base
+        j = world_to_camera_view(C, cam, foco)
+        # ponto fixo do zoom: escalar em volta dele leva o centro da imagem até o nó
+        c = Vector(((j.x*ZF - .5)/(ZF - 1), (j.y*ZF - .5)/(ZF - 1)))
+        print("PONTO", g, ANGULOS[g], round(c.x*100, 4), round((1 - c.y)*100, 4))
+        for k in map(int, RESTO[1:]):
+            z = R**k; cam.data.lens = L0*z; cam.data.shift_x, cam.data.shift_y = (c.x - .5)*(z - 1), (c.y - .5)*(z - 1)*9/16
+            cam.data.dof.use_dof = k > 0
+            if k: cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = (foco - pos).dot(frente), L0*z/1000/(.55*(k/(NIVEIS - 1))**1.6)
+            foto(f"zoom{g}-{k}")
 else:
-    TOTAL = 240
-    for i in range(NUM[0], NUM[1] + 1):
-        a = -math.pi*i/TOTAL; eixo.rotation_euler = (0, 0, a); mp.inputs["Rotation"].default_value = (0, 0, 2.2 - a)
-        C.render.filepath = os.path.join(SAIDA, f"giro{i:03}.png"); bpy.ops.render.render(write_still=True)
+    for i in (range(int(RESTO[1]), int(RESTO[2]) + 1) if RESTO[0] == "de" else map(int, RESTO)): girar(i); foto(f"giro{i:03}")
