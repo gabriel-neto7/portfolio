@@ -16,12 +16,12 @@ test('cada página declara a língua certa; carreira e inglês apontam uma para 
   for (const h of [venda, pt]) assert.match(h, /<html lang="pt-BR">/);
   for (const h of [vendaEn, en]) assert.match(h, /<html lang="en">/);
   for (const h of [venda, vendaEn]) {
-    assert.match(h, /hreflang="pt-BR" href="\/"/);
-    assert.match(h, /hreflang="en" href="\/en\/"/);
+    assert.match(h, /hreflang="pt-BR" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/"/);
+    assert.match(h, /hreflang="en" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/en\/"/);
   }
   for (const h of [pt, en]) {
-    assert.match(h, /hreflang="pt-BR" href="\/carreira\/"/);
-    assert.match(h, /hreflang="en" href="\/en\/career\/"/);
+    assert.match(h, /hreflang="pt-BR" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/carreira\/"/);
+    assert.match(h, /hreflang="en" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/en\/career\/"/);
   }
   assert.match(pt, /<a [^>]*href="\/en\/career\/"/);
   assert.match(en, /<a [^>]*href="\/carreira\/"/);
@@ -50,7 +50,7 @@ test('sem script ou estilo embutido, sem formulário, sem recurso de fora', () =
     assert.doesNotMatch(h, /<script(?![^>]*\bsrc=)/, n);
     assert.doesNotMatch(h, /<style|\sstyle="|\son[a-z]+="/, n);
     assert.doesNotMatch(h, /<form|<input|<textarea|<iframe/, n);
-    for (const m of h.replace(/<link rel="canonical"[^>]*>/g, '').matchAll(/<(?:script|link|img)\b[^>]*\s(?:src|href)="([^"]+)"/g)) {
+    for (const m of h.replace(/<link rel="(?:canonical|alternate)"[^>]*>/g, '').matchAll(/<(?:script|link|img)\b[^>]*\s(?:src|href)="([^"]+)"/g)) {
       assert.doesNotMatch(m[1], /^(https?:)?\/\//, `recurso de fora: ${m[1]}`);
     }
   }

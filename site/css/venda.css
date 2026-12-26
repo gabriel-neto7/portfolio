@@ -15,6 +15,8 @@ main { overflow: visible; min-height: 0; user-select: auto; }
 .ficha { width: min(30vw, 27rem); }
 .ficha h1 { max-width: none; font-size: clamp(2.1rem, 3.5vw, 3.5rem); font-weight: 800; line-height: .98; letter-spacing: -.03em; }
 
+:lang(en) .ficha h1 { font-size: clamp(2.1rem, 2.9vw, 3rem); }
+
 section:not(.trilho) { padding: clamp(4.5rem, 11vw, 9.5rem) var(--margem); }
 section h2 { font-size: clamp(2.1rem, 5vw, 4.6rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 section p { max-width: 34em; text-wrap: pretty; }

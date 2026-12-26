@@ -21,7 +21,7 @@ test('cada página tem língua, endereço oficial e link para a outra versão', 
     for (const caminho of [pt, en]) {
       const h = abrir(caminho);
       assert.ok(h.includes(`<link rel="canonical" href="${BASE}${caminho}">`), caminho);
-      assert.ok(h.includes(`hreflang="pt-BR" href="${pt}"`) && h.includes(`hreflang="en" href="${en}"`), caminho);
+      assert.ok(h.includes(`hreflang="pt-BR" href="${BASE}${pt}"`) && h.includes(`hreflang="en" href="${BASE}${en}"`), caminho);
       assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}${caminho}</loc>`), `sitemap: ${caminho}`);
     }
   }

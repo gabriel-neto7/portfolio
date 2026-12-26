@@ -232,3 +232,6 @@ h1 span { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* "25 to 40" é mais largo que "25 a 40". */
+:lang(en) .hoje h2 span { zoom: .9; }
