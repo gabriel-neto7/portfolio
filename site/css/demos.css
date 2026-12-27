@@ -4,8 +4,8 @@
 html { scroll-behavior: smooth; }
 
 /* Abertura: um pouco menor que a tela, para a próxima parte aparecer embaixo. */
-.palco { position: relative; height: calc(94svh - 76px); min-height: 36rem; overflow: clip; user-select: none; background: var(--cor) radial-gradient(ellipse 50% 62% at 78% 74%, var(--luz) 14%, var(--cor)); }
-.ficha { position: absolute; z-index: 4; left: var(--lado); top: clamp(1.6rem, 6svh, 3.6rem); right: var(--lado); color: #FFF; transition: opacity .3s, visibility 0s; pointer-events: none; }
+.palco { position: relative; height: 94svh; min-height: 40rem; overflow: clip; user-select: none; background: var(--cor) radial-gradient(ellipse 50% 62% at 78% 74%, var(--luz) 14%, var(--cor)); }
+.ficha { position: absolute; z-index: 4; left: var(--lado); top: calc(var(--topo) + clamp(.6rem, 3svh, 1.8rem)); right: var(--lado); color: #FFF; transition: opacity .3s, visibility 0s; pointer-events: none; }
 .ficha h1 { max-width: 7.6em; font-size: var(--t-nome); line-height: .92; letter-spacing: -.045em; }
 .ficha p { max-width: 21em; margin-top: 1.4rem; }
 .ficha .bt { margin-top: 1.5rem; pointer-events: auto; }
@@ -41,7 +41,7 @@ html { scroll-behavior: smooth; }
 .chamada :focus-visible, .ficha :focus-visible { outline-color: #FFF; }
 
 @media (max-width: 820px) {
-  .palco { height: calc(100svh - 64px); min-height: 38rem; background: var(--cor) radial-gradient(ellipse 95% 38% at 50% 71%, var(--luz) 12%, var(--cor)); }
+  .palco { height: 100svh; min-height: 42rem; background: var(--cor) radial-gradient(ellipse 95% 38% at 50% 71%, var(--luz) 12%, var(--cor)); }
   .ficha p { margin-top: 1rem; }
   .ficha .bt { margin-top: 1rem; }
   .dica { left: var(--lado); bottom: 1.35rem; max-width: calc(100% - 2 * var(--lado) - 11.4rem); translate: none; padding: .5rem .9rem; border-radius: var(--r-medio); line-height: 1.25; white-space: normal; }
@@ -53,11 +53,10 @@ html { scroll-behavior: smooth; }
 @media (max-width: 480px) {
   .como ol { grid-template-columns: 1fr; }
 }
-@media (max-width: 370px) { .barra .principal { display: none; } } /* tela bem estreita: o mesmo botão está logo abaixo da frase */
 /* Celular deitado */
 @media (max-height: 30rem) {
-  .palco { height: calc(100svh - 76px); min-height: 18rem; }
-  .ficha { top: 1rem; }
+  .palco { height: 100svh; min-height: 22rem; }
+  .ficha { top: calc(var(--topo) - .4rem); }
   .ficha h1 { font-size: var(--t-secao); }
   .ficha p, .dica { display: none; }
   .ficha .bt { margin-top: .8rem; }

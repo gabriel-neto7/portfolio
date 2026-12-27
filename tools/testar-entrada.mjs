@@ -2,7 +2,7 @@
 // Uso: node tools/testar-entrada.mjs <endereço da página de entrada>
 import { spawn } from 'node:child_process';
 const url = process.argv[2], PORTA = 9713;
-setTimeout(() => { console.log('TEMPO'); process.exit(1); }, 110000);
+setTimeout(() => { console.log('TEMPO'); process.exit(1); }, 150000);
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORTA}`, `--user-data-dir=${process.env.TEMP}/teste-entrada`, 'about:blank'], { stdio: 'ignore' });
 process.on('exit', () => chrome.kill());
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -103,7 +103,17 @@ await pagina(1440, 900, false);
 ok('menos movimento: abre na hora', await js(`(async()=>{document.querySelector('[aria-controls=cena-cafe]').click();await new Promise(r=>setTimeout(r,60));const d=document.querySelector('#cena-cafe');return [getComputedStyle(d).transform,getComputedStyle(d.querySelector('img')).animationName]})()`), ['none', 'none']);
 await esc(); ok('menos movimento: Esc fecha', await aberto(), null);
 for (const w of [320, 360]) { await pagina(w, 700, true); ok(`tela de ${w} não estoura para o lado`, await js('document.documentElement.scrollWidth'), w); }
-for (const w of [320, 360, 390, 768, 810, 900, 1024]) { await pagina(w, 700, w < 700); ok(`barra em ${w}: o nome não encosta no menu`, await js(`(()=>{const m=document.createRange();m.selectNodeContents(document.querySelector('.barra .marca'));return document.querySelector('.barra nav').getBoundingClientRect().left-m.getBoundingClientRect().right>=8&&document.querySelector('.barra').scrollWidth<=innerWidth})()`), true); }
+// Topo em cápsula: cabe em qualquer largura, nas três famílias de página, e acompanha a rolagem.
+const entrada = new URL(url).pathname;
+for (const p of ['', 'cadence/', 'demos/metal/']) for (const w of [320, 360, 390, 768, 1024, 1440]) {
+  await cmd('Emulation.setDeviceMetricsOverride', { width: w, height: 760, deviceScaleFactor: 1, mobile: w < 700 });
+  await cmd('Page.navigate', { url: new URL(entrada + p, url).href }); await espera(450);
+  ok(`cápsula em ${entrada}${p} com ${w} px`, await js(`(()=>{const b=document.querySelector('.barra').getBoundingClientRect(),l=[...document.querySelectorAll('.barra a')].map(a=>a.getBoundingClientRect()).filter(r=>r.width);return {dentro:b.left>=6&&b.right<=innerWidth-6,meio:Math.abs(b.left+b.right-document.documentElement.clientWidth)<3,links:l.length>=3&&l.every((r,i)=>r.height>=40&&r.left>=b.left&&r.right<=b.right&&(!i||r.left>=l[i-1].right-.5)),umaLinha:b.height<=64}})()`), { dentro: true, meio: true, links: true, umaLinha: true });
+}
+for (const w of [390, 1440]) {
+  await pagina(w, 844, w < 700); ok(`cápsula em ${w}: no alto da página, nada marcado`, await js(`document.querySelectorAll('.barra [aria-current]').length`), 0);
+  for (const s of ['projetos', 'demos', 'experiencia', 'contato']) { await js(`document.querySelector('#${s}').scrollIntoView({behavior:'instant'})`); await espera(700); ok(`cápsula em ${w}: marca ${s} e segue no alto`, await js(`[document.querySelector('.barra [aria-current]')?.getAttribute('href'),Math.round(document.querySelector('.barra').getBoundingClientRect().top)<=20]`), ['#' + s, true]); }
+}
 ok('nenhum erro nem bloqueio da CSP', erros, []);
 console.log(ruim ? `${ruim} reprovaram` : 'todos passaram');
 process.exit(ruim ? 1 : 0);

@@ -74,3 +74,17 @@ addEventListener('pointermove', (e) => {
 });
 for (const nome of ['pointerdown', 'wheel', 'scroll', 'keydown', 'blur']) addEventListener(nome, () => clearTimeout(relogio), { passive: true });
 document.documentElement.addEventListener('pointerleave', () => clearTimeout(relogio));
+
+// Topo: a mancha clara desliza até a parte da página que está à vista.
+const topo = [...document.querySelectorAll('.barra a[href^="#"]')].map((a) => [a, document.querySelector(a.hash)]);
+const luz = document.querySelector('.barra .luz');
+function marcarTopo() {
+  const fim = scrollY + innerHeight > document.documentElement.scrollHeight - 60;
+  const aqui = fim ? topo.at(-1)[0] : topo.findLast(([, parte]) => parte.getBoundingClientRect().top < innerHeight * 0.45)?.[0];
+  for (const [a] of topo) if (a === aqui) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  luz.style.opacity = aqui && !aqui.classList.contains('principal') ? 1 : 0; // o Contato já tem cor própria
+  if (aqui) { luz.style.width = `${aqui.offsetWidth}px`; luz.style.transform = `translateX(${aqui.offsetLeft}px)`; }
+}
+addEventListener('scroll', marcarTopo, { passive: true });
+addEventListener('resize', marcarTopo);
+document.fonts.ready.then(marcarTopo);

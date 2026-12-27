@@ -4,7 +4,7 @@
 .bloco > h2 { max-width: 16em; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
 
 /* Abertura */
-.abre { display: grid; grid-template-columns: 7fr 6fr; align-items: end; max-width: 1528px; min-height: min(100svh - 76px, 860px); margin: 0 auto; padding: 0 var(--margem); overflow: clip; }
+.abre { display: grid; grid-template-columns: 7fr 6fr; align-items: end; max-width: 1528px; min-height: min(100svh, 936px); margin: 0 auto; padding: var(--topo) var(--margem) 0; overflow: clip; }
 .quem { position: relative; z-index: 1; padding: 2.5rem 0 clamp(2.5rem, 5vw, 4.5rem); }
 .abre h1 { width: min-content; margin-left: -.04em; font-size: var(--t-nome); line-height: .88; letter-spacing: -.05em; }
 .frase { margin-top: 1.7rem; font-size: var(--t-cartao); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
@@ -89,7 +89,7 @@
 }
 @media (max-width: 760px) {
   .abre { --t-nome: 26vw; grid-template-columns: 1fr; min-height: 0; }
-  .quem { padding: 2rem 0 1.5rem; }
+  .quem { padding: 1rem 0 1.5rem; }
   .abre .botoes .bt { width: 100%; }
   .retrato { justify-self: center; width: min(100%, 420px); }
   .projetos, .cenas { grid-template-columns: 1fr; }
