@@ -16,7 +16,7 @@
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
   <header class="barra">
-    <a class="marca" href="/en/"><img src="/marca.svg" width="52" height="52" alt="">Gabriel Neto</a>
+    <a class="marca" href="/en/" aria-label="Gabriel Neto, back to start"><img src="/marca.svg" width="52" height="52" alt=""><svg class="casa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>Gabriel Neto</a>
     <nav aria-label="Pages">
       <a class="some" href="/en/#projetos">Projects</a>
       <a class="some" href="/en/#demos">Demos</a>
@@ -32,11 +32,11 @@
         <p class="selo">Cadence</p>
         <h1>The habit app I use every day.</h1>
         <p>I used an app that cost R$&nbsp;5.49 a month. Checking boxes got tiring, and nowhere did it say what counted as done. I stopped using it and made my own: Cadence, for Android.</p>
-        <p>It was built with Claude Code and led by me. It is for personal use and is not on the Play Store yet. Today it is on version 2.0.7, with more than 50 automated tests, and the <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">code is open</a>. The screens show sample habits.</p>
+        <p>It was built with Claude Code and led by me. It is for personal use and is not on the Play Store yet. Today it is on version 2.1.1, with more than 60 automated tests, and the <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">code is open</a>. The screens show sample habits.</p>
       </div>
       <div class="celulares">
-        <img src="/img/cadence-painel-2.webp" width="600" height="1300" alt="Cadence dashboard, in Portuguese: habits with a diamond button and their history">
-        <img src="/img/cadence-numeros.webp" width="600" height="1300" alt="Year in numbers in Cadence, in Portuguese: total, streak and monthly chart">
+        <img src="/img/cadence-grade.webp" width="600" height="1300" alt="Cadence home screen, in Portuguese: each habit is a colored card, with what is left to do on top">
+        <img src="/img/cadence-mes.webp" width="600" height="1300" alt="Month view in Cadence, in Portuguese: calendar with the days done, total and streak">
       </div>
     </section>
 
@@ -46,10 +46,11 @@
         <ul>
           <li><b>Start small.</b> Three habits at most, and you had to write down what counts as done.</li>
           <li><b>Change my mind after using it.</b> The first version felt basic. I asked for the features of the app I used to pay for, with a different look.</li>
-          <li><b>Never lose data.</b> The backup goes to the user’s own Google Drive, once a day, and the last 30 are kept.</li>
+          <li><b>Never lose data.</b> The backup goes to the user’s own Google Drive: one copy per day, updated minutes after each change. The last 30 are kept.</li>
           <li><b>Lock the internal name.</b> If it changes, Android treats it as another app. A test fails if anyone touches it.</li>
           <li><b>Use my voice.</b> I talk to Claude, Cadence applies the request and lets me know. Only mine does this.</li>
-          <li><b>Start from a style I admire.</b> The look is inspired by <a href="https://ailair.akitaonrails.com/" target="_blank" rel="noopener">Fabio Akita’s website</a>.</li>
+          <li><b>Start over on the home screen.</b> With four habits, one button was hidden below the fold. Now each habit is a card, and what is left to do comes first.</li>
+          <li><b>Start from a style I admire.</b> The look began inspired by <a href="https://ailair.akitaonrails.com/" target="_blank" rel="noopener">Fabio Akita’s website</a>, and then came the cards.</li>
         </ul>
       </div>
       <div>
@@ -78,5 +79,9 @@
       </div>
     </section>
   </main>
+  <footer class="rodape">
+    <p>Gabriel Neto, Pradópolis, SP</p>
+    <nav aria-label="Footer"><a href="/en/">Home</a><a href="/en/#projetos">Projects</a><a href="/en/#contato">Contact</a><a href="mailto:gabrielneto.prod@gmail.com">Email</a><a href="/cadence/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+  </footer>
 </body>
 </html>

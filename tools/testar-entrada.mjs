@@ -102,6 +102,8 @@ await cmd('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-mo
 await pagina(1440, 900, false);
 ok('menos movimento: abre na hora', await js(`(async()=>{document.querySelector('[aria-controls=cena-cafe]').click();await new Promise(r=>setTimeout(r,60));const d=document.querySelector('#cena-cafe');return [getComputedStyle(d).transform,getComputedStyle(d.querySelector('img')).animationName]})()`), ['none', 'none']);
 await esc(); ok('menos movimento: Esc fecha', await aberto(), null);
+for (const w of [320, 360]) { await pagina(w, 700, true); ok(`tela de ${w} não estoura para o lado`, await js('document.documentElement.scrollWidth'), w); }
+for (const w of [320, 360, 390, 768, 810, 900, 1024]) { await pagina(w, 700, w < 700); ok(`barra em ${w}: o nome não encosta no menu`, await js(`(()=>{const m=document.createRange();m.selectNodeContents(document.querySelector('.barra .marca'));return document.querySelector('.barra nav').getBoundingClientRect().left-m.getBoundingClientRect().right>=8&&document.querySelector('.barra').scrollWidth<=innerWidth})()`), true); }
 ok('nenhum erro nem bloqueio da CSP', erros, []);
 console.log(ruim ? `${ruim} reprovaram` : 'todos passaram');
 process.exit(ruim ? 1 : 0);

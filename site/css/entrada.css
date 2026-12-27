@@ -1,5 +1,4 @@
 /* Página de entrada: abertura, projetos, experiência, estudos e contato. As cores e os tamanhos vêm do base.css. */
-.barra nav { display: flex; align-items: center; gap: clamp(1rem, 2.1vw, 1.9rem); }
 .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .bloco { max-width: 1528px; margin: 0 auto; padding: var(--vao) var(--margem) 0; scroll-margin-top: -1rem; }
 .bloco > h2 { max-width: 16em; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
@@ -16,7 +15,7 @@
 .retrato img { position: relative; width: 100%; }
 
 /* Cartões fechados: só texto. O botão do título cobre o cartão inteiro. */
-.cartao, .balao { --papel: var(--claro); --tinta: var(--texto); background: var(--papel); color: var(--tinta); border-radius: 28px; }
+.cartao, .balao { --papel: var(--claro); --tinta: var(--texto); background: var(--papel); color: var(--tinta); border-radius: var(--r-grande); }
 .azul { --papel: #17408B; --tinta: #FFF; }
 .roxo { --papel: #56298C; --tinta: #FFF; }
 .cartao { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(1.4rem, 2.2vw, 2rem); transition: translate .25s; }
@@ -63,12 +62,12 @@
 .decisoes { display: grid; gap: .8rem; margin-bottom: 2rem; }
 .balao .botoes { margin-top: 1.5rem; }
 :is(.azul, .roxo) .bt:hover { background: #FFF; border-color: #FFF; color: var(--papel); }
-.telas { display: flex; justify-content: center; gap: 1.2rem; margin: 0 clamp(1.3rem, 3vw, 2.2rem); overflow: hidden; border-radius: 18px; }
+.telas { display: flex; justify-content: center; gap: 1.2rem; margin: 0 clamp(1.3rem, 3vw, 2.2rem); overflow: hidden; border-radius: var(--r-medio); }
 /* Corta o rodapé da foto, onde um título aparecia pela metade. */
 .azul .telas img { aspect-ratio: 1280 / 665; object-fit: cover; object-position: top; }
 /* As telas do app são muito altas: mostra o começo delas. */
 .roxo .telas { height: 400px; padding: 1.8rem 1rem 0; background: #3E1B69; }
-.roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: 20px 20px 0 0; }
+.roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: var(--r-medio) var(--r-medio) 0 0; }
 
 /* Estudos */
 .estudos ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
@@ -76,15 +75,18 @@
 .estudos b, .estudos span { display: block; }
 
 /* Contato */
-.fim { margin-top: var(--vao); padding: var(--vao) max(var(--margem), (100vw - 1528px) / 2 + var(--margem)) 2.2rem; background: var(--escuro); color: var(--sobre-escuro); }
-.fim h2 { font-size: var(--t-nome); letter-spacing: -.05em; line-height: .9; }
+.fim { margin-top: var(--vao); padding: var(--vao) var(--lado) 2.2rem; background: var(--escuro); color: var(--sobre-escuro); }
+.fim h2 { font-size: min(var(--t-nome), 18vw); letter-spacing: -.05em; line-height: .9; }
 .fim > p { margin: 1.8rem 0 1.4rem; }
 .fim .bt:not(.principal):hover { background: var(--sobre-escuro); border-color: var(--sobre-escuro); color: var(--escuro); }
 .fim :focus-visible { outline-color: var(--sobre-escuro); }
 .fim ul { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; margin-top: clamp(3rem, 6vw, 5rem); font-size: var(--t-apoio); }
 .fim li a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
 
-@media (max-width: 1000px) { .cenas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1000px) {
+  .abre { min-height: 0; }
+  .cenas { grid-template-columns: 1fr 1fr; }
+}
 @media (max-width: 760px) {
   .abre { --t-nome: 26vw; grid-template-columns: 1fr; min-height: 0; }
   .quem { padding: 2rem 0 1.5rem; }
@@ -94,8 +96,12 @@
   .projetos .cartao { min-height: 340px; }
   .cenas .cartao { min-height: 190px; }
   .estudos ul { grid-template-columns: 1fr 1fr; }
-  .roxo .telas { height: 300px; }
+  /* uma tela por vez, em tamanho que dá para ler */
+  .roxo .telas { height: 420px; }
+  .roxo .telas img { width: min(82%, 270px); }
+  .roxo .telas img + img { display: none; }
 }
+@media (max-width: 350px) { .fim .bt { padding-inline: 1rem; font-size: var(--t-apoio); } }
 /* Sem JavaScript os balões viram texto comum, logo abaixo de cada cartão. */
 @media (scripting: none) {
   .balao { display: block; position: static; width: auto; max-height: none; margin-top: .75rem; box-shadow: none; }

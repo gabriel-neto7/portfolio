@@ -20,8 +20,8 @@ function mover(cartao, balao, abrindo) {
   const jeito = { duration: calmo.matches ? 0 : abrindo ? 420 : 320, fill: abrindo ? 'backwards' : 'both', easing: 'cubic-bezier(.2, .85, .25, 1)' };
   balao.getAnimations({ subtree: true }).filter((a) => !a.animationName).forEach((a) => a.cancel()); // deixa só o movimento de câmera, que é do CSS
   const caixa = balao.animate({ transform: ordem(noLugarDo(cartao, balao), 'none') }, jeito);
-  // O texto só aparece com o balão quase do tamanho certo, para ninguém ver letra esticada.
-  balao.firstElementChild.animate({ opacity: abrindo ? [0, 0, 1] : [1, 0, 0] }, { ...jeito, easing: 'linear' });
+  // O conteúdo entra junto com o balão: esperar o tamanho certo deixava um retângulo vazio na tela.
+  balao.firstElementChild.animate({ opacity: abrindo ? [0, .8, 1] : [1, 0, 0] }, { ...jeito, easing: 'linear' });
   balao.animate({ opacity: ordem(0, 1) }, { ...jeito, pseudoElement: '::backdrop' });
   return caixa.finished;
 }

@@ -2,33 +2,30 @@
    Cada ofício escolhe duas cores no <body>: --cor (escura, atrás da frase branca, contraste 4,5 ou mais) e --luz (clara, atrás da peça). */
 :root { --t-nome: clamp(2.9rem, 7.7vw, 7.8rem); /* frase, não nome: a letra é menor para caber em três linhas */ }
 html { scroll-behavior: smooth; }
-.barra { white-space: nowrap; }
-.barra nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.9rem); }
-.barra .casa { width: 22px; height: 22px; margin-right: -.45rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Abertura: um pouco menor que a tela, para a próxima parte aparecer embaixo. */
 .palco { position: relative; height: calc(94svh - 76px); min-height: 36rem; overflow: clip; user-select: none; background: var(--cor) radial-gradient(ellipse 50% 62% at 78% 74%, var(--luz) 14%, var(--cor)); }
-.ficha { position: absolute; z-index: 4; left: var(--margem); top: clamp(1.6rem, 6svh, 3.6rem); right: var(--margem); color: #FFF; transition: opacity .3s, visibility 0s; pointer-events: none; }
+.ficha { position: absolute; z-index: 4; left: var(--lado); top: clamp(1.6rem, 6svh, 3.6rem); right: var(--lado); color: #FFF; transition: opacity .3s, visibility 0s; pointer-events: none; }
 .ficha h1 { max-width: 7.6em; font-size: var(--t-nome); line-height: .92; letter-spacing: -.045em; }
 .ficha p { max-width: 21em; margin-top: 1.4rem; }
 .ficha .bt { margin-top: 1.5rem; pointer-events: auto; }
 .palco .some { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .dica { position: absolute; z-index: 4; left: 50%; bottom: 2rem; translate: -50%; padding: .6rem 1.15rem; border-radius: 99px; background: var(--escuro); color: var(--sobre-escuro); font-size: var(--t-apoio); font-weight: 650; white-space: nowrap; transition: opacity .4s; pointer-events: none; }
-.giro { position: absolute; z-index: 4; right: var(--margem); bottom: 1.8rem; display: flex; gap: .6rem; }
+.giro { position: absolute; z-index: 4; right: var(--lado); bottom: 1.8rem; display: flex; gap: .6rem; }
 .giro button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--escuro); }
 .giro button[hidden] { display: none; }
 .giro svg { width: 22px; fill: none; stroke: var(--sobre-escuro); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Partes de baixo */
-.parte { padding: var(--vao) var(--margem); }
+.parte { padding: var(--vao) var(--lado); }
 .parte p { max-width: 34em; margin-top: 1.1rem; }
 .pedido { display: grid; grid-template-columns: 6fr 5fr; gap: 3rem 6vw; align-items: center; }
 .opcoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
 .opcoes button { min-height: 44px; padding: .5rem 1.15rem; border: 2px solid var(--texto); border-radius: 99px; background: none; font-weight: 650; }
 .opcoes button[aria-pressed="true"] { background: var(--texto); color: var(--claro); }
-.conversa { padding: clamp(1.3rem, 3vw, 2.6rem); border-radius: 22px; background: var(--claro); }
+.conversa { padding: clamp(1.3rem, 3vw, 2.6rem); border-radius: var(--r-grande); background: var(--claro); }
 .conversa .quem { margin: 0 0 1rem; font-size: var(--t-apoio); font-weight: 650; color: var(--apoio); }
-.conversa .balao { margin: 0; padding: 1.2rem 1.4rem; border-radius: 4px 18px 18px; background: #FFF; font-size: var(--t-cartao); line-height: 1.3; }
+.conversa .balao { margin: 0; padding: 1.2rem 1.4rem; border-radius: 4px var(--r-medio) var(--r-medio); background: #FFF; font-size: var(--t-cartao); line-height: 1.3; }
 
 .como { padding-top: 0; }
 .como ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 3vw; margin-top: 3rem; counter-reset: passo; }
@@ -36,28 +33,24 @@ html { scroll-behavior: smooth; }
 .como li::before { content: counter(passo); display: block; margin-bottom: 1rem; font-size: var(--t-secao); font-weight: 800; line-height: 1; color: var(--cor); }
 .como p { margin-top: .6rem; }
 
+/* Aviso de que a peça é demonstração */
+.palco .aviso { position: absolute; z-index: 4; left: var(--lado); bottom: 1.8rem; max-width: 22em; color: #FFF; font-size: var(--t-apoio); }
+
 .chamada { background: var(--cor); color: #FFF; }
 .chamada .bt { margin-top: 1.8rem; }
 .chamada :focus-visible, .ficha :focus-visible { outline-color: #FFF; }
-.rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: 1.6rem var(--margem); background: var(--escuro); color: var(--sobre-escuro); }
-.rodape nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
-.rodape a { display: inline-flex; align-items: center; min-height: 44px; }
-.rodape :focus-visible { outline-color: var(--sobre-escuro); }
 
 @media (max-width: 820px) {
   .palco { height: calc(100svh - 64px); min-height: 38rem; background: var(--cor) radial-gradient(ellipse 95% 38% at 50% 71%, var(--luz) 12%, var(--cor)); }
   .ficha p { margin-top: 1rem; }
   .ficha .bt { margin-top: 1rem; }
-  .dica { left: var(--margem); bottom: 1.35rem; max-width: calc(100% - 2 * var(--margem) - 11.4rem); translate: none; padding: .5rem .9rem; border-radius: 16px; line-height: 1.25; white-space: normal; }
-  .cena.ativa ~ .dica { max-width: calc(100% - 2 * var(--margem) - 14.6rem); } /* ligado, entra o quarto botão */
+  .dica { left: var(--lado); bottom: 1.35rem; max-width: calc(100% - 2 * var(--lado) - 11.4rem); translate: none; padding: .5rem .9rem; border-radius: var(--r-medio); line-height: 1.25; white-space: normal; }
+  .cena.ativa ~ .dica { max-width: calc(100% - 2 * var(--lado) - 14.6rem); } /* ligado, entra o quarto botão */
   .giro { bottom: 1.2rem; gap: .4rem; }
   .pedido { grid-template-columns: 1fr; }
   .como ol { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) {
-  .barra .marca img { display: none; } /* a casinha e o nome ficam; os dois desenhos não cabem */
-  .barra .marca { gap: .8rem; font-size: var(--t-texto); }
-  .barra .bt { padding-inline: 1rem; font-size: var(--t-apoio); }
   .como ol { grid-template-columns: 1fr; }
 }
 @media (max-width: 370px) { .barra .principal { display: none; } } /* tela bem estreita: o mesmo botão está logo abaixo da frase */

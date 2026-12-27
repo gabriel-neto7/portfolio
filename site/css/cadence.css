@@ -1,10 +1,7 @@
 /* Páginas do Cadence: a do app e a política de privacidade. A base (letra, cores, barra, botões) vem de base.css. */
 
-/* base.css alinha a barra, mas não os links dentro do menu */
-.barra nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.9rem); }
-
 /* Abertura escura, continuação da barra */
-.abertura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--margem); align-items: center; padding: clamp(2.5rem, 4vw, 4rem) var(--margem) clamp(3rem, 5vw, 5rem); background: var(--escuro); color: var(--sobre-escuro); }
+.abertura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--margem); align-items: center; padding: clamp(2.5rem, 4vw, 4rem) var(--lado) clamp(3rem, 5vw, 5rem); background: var(--escuro); color: var(--sobre-escuro); }
 .abertura h1 { max-width: 11ch; font-size: var(--t-secao); }
 .abertura p { max-width: 34rem; margin-top: 1.1rem; }
 .abertura .selo { width: fit-content; margin: 0 0 1.5rem; padding: .4rem 1.1rem; border-radius: 99px; background: var(--acento); color: #FFF; font-weight: 700; }
@@ -17,23 +14,23 @@
 .celulares img + img { margin-top: 3.5rem; }
 
 /* Listas em duas colunas */
-.colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--margem); }
+.colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--lado); }
 .colunas h2 { margin-bottom: 1.25rem; font-size: var(--t-cartao); }
 .colunas ul + h2 { margin-top: 3.5rem; }
 .colunas li { padding: .9rem 0; border-top: 2px solid #A9A69D; }
 .colunas b { display: block; font-weight: 750; }
 
-.drive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--margem); background: var(--claro); }
+.drive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--lado); background: var(--claro); }
 .drive h2 { max-width: 14ch; }
 .drive p { max-width: 40rem; margin-bottom: 1rem; }
 .drive .bt { margin-top: .5rem; }
 
 /* Política de privacidade */
-.politica { max-width: 47rem; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--margem) 5rem; }
+.politica { max-width: 47rem; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--lado) 5rem; }
 .politica h1 { margin-bottom: 1rem; font-size: var(--t-secao); }
 .politica h2 { margin: 2.75rem 0 .7rem; font-size: var(--t-cartao); }
 .politica p + p { margin-top: .8rem; }
-.politica .resumo { margin-top: 1.5rem; padding: 1.4rem 1.6rem; border-radius: 18px; background: var(--claro); }
+.politica .resumo { margin-top: 1.5rem; padding: 1.4rem 1.6rem; border-radius: var(--r-medio); background: var(--claro); }
 .politica code { font-size: 1em; font-weight: 700; }
 
 @media (max-width: 900px) {
@@ -41,4 +38,10 @@
   .celulares { margin-top: 1rem; }
   .celulares img { border-width: 5px; border-radius: 24px; }
   .celulares img + img { margin-top: 2rem; }
+}
+/* No celular as telas ficam grandes, e a segunda aparece deslizando para o lado. */
+@media (max-width: 600px) {
+  .celulares { justify-content: flex-start; gap: 1.1rem; margin-inline: calc(-1 * var(--lado)); padding: 4px var(--lado) .8rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--lado); scrollbar-width: thin; scrollbar-color: #8C9296 transparent; }
+  .celulares img { flex: none; width: 78%; scroll-snap-align: start; }
+  .celulares img + img { margin-top: 0; }
 }
