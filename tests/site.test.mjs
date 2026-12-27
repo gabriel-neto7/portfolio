@@ -74,7 +74,7 @@ test('um único h1 e link de pular para o conteúdo', () => {
   }
   const titulo = (h) => h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ \./g, '.').trim();
   assert.equal(titulo(entrada), 'Gabriel Neto');
-  assert.match(entrada, /Tiro site do papel, dou suporte e sei vender\./);
+  assert.match(entrada, /Trabalho no Poupatempo e faço sites e apps\./);
   assert.equal(titulo(venda), 'Sua obra não cabe numa foto de WhatsApp.');
   assert.equal(titulo(pt), 'Tiro site do papel, dou suporte e sei vender.');
 });
@@ -132,11 +132,12 @@ test('contadores que mudam sozinhos não são anunciados sem parar pelo leitor d
   for (const h of Object.values(carreira)) assert.doesNotMatch(h, /<output|aria-live|role="status"/);
 });
 
-test('diz que o site da Sudeste foi feito com Claude Code, em todas as páginas que o mostram', () => {
-  assert.match(entrada, /feito com Claude Code e conduzido por mim/);
-  assert.match(venda, /Feito com Claude Code e conduzido por mim/);
-  assert.match(pt, /feito com Claude Code e conduzido por mim/);
-  for (const h of [entradaEn, vendaEn, en]) assert.match(h, /Built with Claude Code and led by me/);
+test('o método fica no README: nenhuma página do site diz "feito com Claude Code e conduzido por mim"', () => {
+  // Regra do Gabriel (27/12/2026), no lugar da anterior, que obrigava a frase nas páginas.
+  for (const [n, h] of Object.entries({ ...paginas, cadence: ler('site/cadence/index.html'), cadenceEn: ler('site/en/cadence/index.html') })) {
+    assert.doesNotMatch(h, /(com|with) Claude Code|conduzid[oa] por mim|led by me/i, n);
+  }
+  assert.match(ler('README.md'), /O código foi escrito com o Claude Code/);
 });
 
 test('o currículo baixa de verdade: link com download e PDF na pasta publicada', () => {
@@ -167,5 +168,13 @@ test('o ícone está na aba de cada página, e os SVGs são só desenho', () => 
     const svg = ler(arquivo);
     assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
     assert.doesNotMatch(svg, /<script|<style|<text|<image|<foreignObject|\son[a-z]+=|href=|url\((?!#)/i, arquivo);
+  }
+});
+
+test('nas histórias do trabalho, só a da garrafa térmica tem imagem', () => {
+  // Regra do Gabriel (27/12/2026): cena ilustrativa que não mostra nada não entra.
+  for (const h of [entrada, entradaEn]) {
+    const historias = h.match(/<section class="bloco" id="experiencia">[\s\S]*?<\/section>/)[0];
+    assert.deepEqual([...new Set([...historias.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]))], ['/img/cena-cafe.webp']);
   }
 });

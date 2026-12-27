@@ -20,6 +20,9 @@ Site pessoal em português e inglês. Estático, sem framework, publicado no Clo
 | `tools/oficina.py`, `tools/pecas.py`, `tools/grandes.py`, `tools/cena_*.py` | Peças e cenas em 3D, feitas no Blender. |
 | `SEGURANCA.md` | Regra permanente de segurança e registro de achados. |
 
+## Como foi feito
+Eu decido o que entra, escolho o visual, testo e aprovo cada versão. O código foi escrito com o Claude Code, que aparece como coautor nos commits. Todo erro corrigido vira teste, e nenhuma versão sai com teste reprovado: a lista está em `BUGS.md`.
+
 ## Comandos
 - `npm test` — todos os testes (Node 20+, nada para instalar)
 - `npm run cves` — portão de CVEs (precisa de internet)

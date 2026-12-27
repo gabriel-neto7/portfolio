@@ -68,9 +68,9 @@ test('o Google exige: página do app com link para a política, e política com 
   assert.match(en, /How to delete your data/);
 });
 
-test('a entrada e a carreira antiga mostram o Cadence e dizem como foi feito, sem prometer além', () => {
-  assert.match(ler('site/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="\/cadence\/privacidade\/"/);
-  assert.match(ler('site/en/index.html'), /id="cadence"[\s\S]*built with Claude Code and led by me[\s\S]*href="\/en\/cadence\/privacy\/"/);
-  assert.match(ler('site/carreira/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="\/cadence\/privacidade\/"/);
-  assert.match(ler('site/en/career/index.html'), /id="cadence"[\s\S]*built with Claude Code and led by me[\s\S]*href="\/en\/cadence\/privacy\/"/);
+test('a entrada e a carreira antiga mostram o Cadence e levam à política', () => {
+  assert.match(ler('site/index.html'), /id="cadence"[\s\S]*href="\/cadence\/privacidade\/"/);
+  assert.match(ler('site/en/index.html'), /id="cadence"[\s\S]*href="\/en\/cadence\/privacy\/"/);
+  assert.match(ler('site/carreira/index.html'), /id="cadence"[\s\S]*href="\/cadence\/privacidade\/"/);
+  assert.match(ler('site/en/career/index.html'), /id="cadence"[\s\S]*href="\/en\/cadence\/privacy\/"/);
 });

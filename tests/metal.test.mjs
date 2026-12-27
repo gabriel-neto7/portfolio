@@ -24,8 +24,8 @@ test('metal: a frase aprovada, só o ofício do metal e o aviso do caso da Sudes
   assert.match(pt, /<h1>Sua obra não cabe numa foto de WhatsApp\.<\/h1>/);
   assert.doesNotMatch(pt, /marcenaria|vidraçaria|class="palavra"/i);
   assert.doesNotMatch(en, /joinery|glazing|class="palavra"/i);
-  assert.match(pt, /Versão de teste[^<]*Claude Code/);
-  assert.match(en, /Test version[^<]*Claude Code/);
+  assert.match(pt, /Versão de teste/);
+  assert.match(en, /Test version/);
 });
 
 test('metal: a casinha volta para o início e a página rola livre por cima do galpão', () => {

@@ -1,9 +1,9 @@
 // Testa os balões da página de entrada num Chrome de verdade: clique, clique fora, X, Esc, mouse parado, toque, teclado e menos movimento.
 // Uso: node tools/testar-entrada.mjs <endereço da página de entrada>
 import { spawn } from 'node:child_process';
-const url = process.argv[2], PORTA = 9713;
+const url = process.argv[2], PORTA = /\/en\//.test(url) ? 9715 : 9713;
 setTimeout(() => { console.log('TEMPO'); process.exit(1); }, 150000);
-const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORTA}`, `--user-data-dir=${process.env.TEMP}/teste-entrada`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${PORTA}`, `--user-data-dir=${process.env.TEMP}/teste-entrada-${PORTA}`, 'about:blank'], { stdio: 'ignore' });
 process.on('exit', () => chrome.kill());
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 let aba;
@@ -42,7 +42,9 @@ await pagina(1440, 900, false);
 const ids = await js(`[...document.querySelectorAll('dialog')].map(d=>d.id)`);
 ok('são oito cartões, todos fechados', [ids.length, await aberto()], [8, null]);
 ok('todo cartão tem o seu balão, com nome', await js(`[...document.querySelectorAll('.cartao')].every(c=>{const d=c.nextElementSibling;return d?.id===c.querySelector('button').getAttribute('aria-controls')&&document.getElementById(d.getAttribute('aria-labelledby'))?.textContent.length>3})`), true);
-ok('cartão fechado não tem imagem', await js(`document.querySelectorAll('.cartao img').length`), 0);
+// Regra do Gabriel (27/12/2026): imagem só onde há algo a mostrar. Nos projetos, as telas; nas histórias, só a prateleira da garrafa.
+ok('fechado, só os projetos e a garrafa têm imagem', await js(`[...document.querySelectorAll('.cartao:has(img)')].map(c=>c.querySelector('button').getAttribute('aria-controls'))`), ['sudeste', 'cadence', 'cena-cafe']);
+ok('o clique acerta o botão em qualquer ponto do cartão, também em cima das telas', await js(`[...document.querySelectorAll('.cartao')].filter(c=>{c.scrollIntoView({block:'center',behavior:'instant'});const r=c.getBoundingClientRect();return ![.1,.5,.9].every(x=>[.1,.5,.9].every(y=>document.elementFromPoint(r.x+r.width*x,r.y+r.height*y)?.closest('button')===c.querySelector('button')))}).map(c=>c.className)`), []);
 
 for (const id of ids) {
   await clica(...await centro(cartao(id)));
@@ -87,7 +89,8 @@ ok('Tab não sai do balão', escapou, false); await esc(); ok('Esc devolve o foc
 await pagina(390, 844, true);
 ok('390 px: sem rolagem lateral', await js(`(scrollTo(9999,0),[document.documentElement.scrollWidth<=390,scrollX])`), [true, 0]);
 // O body corta o que passa da largura, então a rolagem sozinha não acusaria texto ou cartão cortado.
-ok('390 px: nada cortado na lateral', await js(`[...document.querySelectorAll('.barra a:not(.some), h1, h2, .cartao, .bt, .retrato, .ramos, main p, .estudos li, .fim li')].filter(e=>!e.closest('dialog')&&!e.parentElement.closest('.ramos')).filter(e=>{const r=e.getBoundingClientRect();return r.right>391||r.left< -1}).map(e=>e.tagName+'.'+e.className)`), []);
+ok('390 px: nada cortado na lateral', await js(`[...document.querySelectorAll('.barra a:not(.some), h1, h2, .cartao, .bt, .retrato, .ramos, main p, .ferramentas li, .fim li')].filter(e=>!e.closest('dialog')&&!e.parentElement.closest('.ramos')).filter(e=>{const r=e.getBoundingClientRect();return r.right>391||r.left< -1}).map(e=>e.tagName+'.'+e.className)`), []);
+ok('390 px: nome e + inteiros dentro de cada cartão', await js(`[...document.querySelectorAll('.cartao')].filter(c=>{const k=c.getBoundingClientRect();return [...c.querySelectorAll('h3,p,.mais,.fer li')].some(e=>{const r=e.getBoundingClientRect();return r.right>k.right-8||r.bottom>k.bottom-8||r.left<k.left+8})}).map(c=>c.querySelector('button').getAttribute('aria-controls'))`), []);
 for (const id of ids) {
   const [x, y] = await centro(cartao(id));
   const toque = async (px, py) => { await cmd('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: px, y: py }] }); await cmd('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await espera(800); };
