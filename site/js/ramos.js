@@ -79,7 +79,31 @@ function carregar(i) {
         .map((q) => baixar(endereco(i, q)).then((img) => { quadros[i][q] = img; }).catch(() => {})));
       posicionar();
     }
+    vida(i);
   })());
+}
+
+// data-vivo="esquerda,topo,largura,altura em %,quadros por segundo": 24 quadros que emendam, só com a peça parada e à vista.
+async function vida(i) {
+  const p = pecas[i], tela = p.querySelector('.vivo');
+  if (!tela) return;
+  const [x, y, l, a, qps] = tela.dataset.vivo.split(',').map(Number);
+  Object.assign(tela.style, { left: `${x}%`, top: `${y}%`, width: `${l}%`, height: `${a}%` });
+  const fotos = await Promise.all([...Array(24).keys()].map((q) => baixar(`${PASTA}${p.dataset.ramo}-laco-${String(q).padStart(2, '0')}.webp`))).catch(() => null);
+  if (!fotos) return;
+  tela.width = fotos[0].naturalWidth; tela.height = fotos[0].naturalHeight;
+  const c = tela.getContext('2d');
+  let antes = -1;
+  (function quadro(t) {
+    const q = Math.floor((t / 1000) * qps) % 24;
+    if (q !== antes && p.classList.contains('parada') && !caixa.classList.contains('longe')) {
+      antes = q;
+      c.clearRect(0, 0, tela.width, tela.height);
+      c.drawImage(fotos[q], 0, 0);
+      tela.classList.add('pronto');
+    }
+    requestAnimationFrame(quadro);
+  })(performance.now());
 }
 
 let toque = null, arrastou = false;
