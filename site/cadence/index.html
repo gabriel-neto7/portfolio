@@ -16,7 +16,7 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="barra">
-    <a class="marca" href="/"><img src="/marca.svg" width="52" height="52" alt="">Gabriel Neto</a>
+    <a class="marca" href="/" aria-label="Gabriel Neto, voltar ao início"><img src="/marca.svg" width="52" height="52" alt=""><svg class="casa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>Gabriel Neto</a>
     <nav aria-label="Páginas">
       <a class="some" href="/#projetos">Projetos</a>
       <a class="some" href="/#demos">Demonstrações</a>
@@ -32,11 +32,11 @@
         <p class="selo">Cadence</p>
         <h1>O app de hábitos que eu uso todo dia.</h1>
         <p>Eu usava um app de R$&nbsp;5,49 por mês. Marcar caixinha cansava, e em nenhum lugar estava escrito o que contava como feito. Parei de usar e fiz o meu: o Cadence, para Android.</p>
-        <p>Foi feito com Claude Code e conduzido por mim. É de uso próprio e ainda não está na Play Store. Hoje ele está na versão 2.0.7, com mais de 50 testes automáticos, e o <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">código é aberto</a>. As telas mostram hábitos de exemplo.</p>
+        <p>Foi feito com Claude Code e conduzido por mim. É de uso próprio e ainda não está na Play Store. Hoje ele está na versão 2.1.1, com mais de 60 testes automáticos, e o <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">código é aberto</a>. As telas mostram hábitos de exemplo.</p>
       </div>
       <div class="celulares">
-        <img src="/img/cadence-painel-2.webp" width="600" height="1300" alt="Painel do Cadence: hábitos com botão em losango e o histórico de cada um">
-        <img src="/img/cadence-numeros.webp" width="600" height="1300" alt="Números do ano no Cadence: total, sequência e gráfico por mês">
+        <img src="/img/cadence-grade.webp" width="600" height="1300" alt="Tela inicial do Cadence: cada hábito é uma carta colorida, com o que falta fazer em cima">
+        <img src="/img/cadence-mes.webp" width="600" height="1300" alt="Visão do mês no Cadence: calendário com os dias feitos, total e sequência">
       </div>
     </section>
 
@@ -46,10 +46,11 @@
         <ul>
           <li><b>Começar pequeno.</b> No máximo 3 hábitos, e era obrigatório escrever o que conta como feito.</li>
           <li><b>Mudar de ideia depois de usar.</b> Achei a primeira versão básica. Pedi as funções do app que eu pagava, com outro visual.</li>
-          <li><b>Não perder dados.</b> O backup vai pro Google Drive de quem usa, um por dia, e ficam os últimos 30.</li>
+          <li><b>Não perder dados.</b> O backup vai pro Google Drive de quem usa: uma cópia por dia, atualizada minutos depois de cada mudança. Ficam as últimas 30.</li>
           <li><b>Travar o nome interno.</b> Se ele muda, o Android trata como outro app. Um teste reprova se alguém mexer.</li>
           <li><b>Mandar por voz.</b> Eu falo com o Claude, o Cadence aplica o pedido e me avisa. Só o meu faz isso.</li>
-          <li><b>Partir de um estilo que eu admiro.</b> O visual é inspirado no <a href="https://ailair.akitaonrails.com/" target="_blank" rel="noopener">site do Fabio Akita</a>.</li>
+          <li><b>Refazer a tela inicial.</b> Com quatro hábitos, um botão ficava escondido embaixo. Agora cada hábito é uma carta, e o que falta fazer vem primeiro.</li>
+          <li><b>Partir de um estilo que eu admiro.</b> O visual começou inspirado no <a href="https://ailair.akitaonrails.com/" target="_blank" rel="noopener">site do Fabio Akita</a>, e depois vieram as cartas.</li>
         </ul>
       </div>
       <div>
@@ -78,5 +79,9 @@
       </div>
     </section>
   </main>
+  <footer class="rodape">
+    <p>Gabriel Neto, Pradópolis, SP</p>
+    <nav aria-label="Rodapé"><a href="/">Início</a><a href="/#projetos">Projetos</a><a href="/#contato">Contato</a><a href="mailto:gabrielneto.prod@gmail.com">E-mail</a><a href="/en/cadence/" hreflang="en" lang="en">English</a></nav>
+  </footer>
 </body>
 </html>

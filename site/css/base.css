@@ -4,6 +4,8 @@
   --fundo: #E4E2DC; --claro: #F3F1EC; --texto: #1D2124; --apoio: #4B4F52; --escuro: #1D2124; --sobre-escuro: #EFEDE7; --acento: #B8400E;
   --t-nome: clamp(4.6rem, 11.6vw, 10.4rem); --t-secao: clamp(2.3rem, 4.1vw, 3.6rem); --t-cartao: clamp(1.45rem, 2.1vw, 1.9rem); --t-texto: 1.1875rem; --t-apoio: .9375rem;
   --margem: clamp(1.1rem, 3vw, 2.75rem); --vao: clamp(4rem, 8vw, 7.5rem);
+  --lado: max(var(--margem), (100vw - 1528px) / 2 + var(--margem)); /* em tela muito larga, barra e conteúdo começam no mesmo lugar */
+  --r-grande: 28px; --r-medio: 14px;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol, figure { margin: 0; }
@@ -20,19 +22,35 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 .pular { position: absolute; left: -999px; z-index: 99; }
 .pular:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--texto); color: var(--claro); }
-.barra { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.9rem); height: 76px; padding: 0 var(--margem); background: var(--escuro); color: var(--sobre-escuro); font-weight: 650; }
-.barra .marca { display: flex; align-items: center; gap: .9rem; margin-right: auto; font-size: 1.25rem; text-decoration: none; }
+.barra { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.9rem); height: 76px; padding: 0 var(--lado); white-space: nowrap; background: var(--escuro); color: var(--sobre-escuro); font-weight: 650; }
+.barra .marca { display: flex; align-items: center; gap: .9rem; margin-right: auto; font-size: var(--t-texto); text-decoration: none; }
 .barra .marca img { width: 52px; height: 52px; }
+.barra .casa { width: 22px; height: 22px; margin-right: -.45rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.barra nav { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.9rem); }
 .barra a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .barra a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .barra :focus-visible { outline-color: var(--sobre-escuro); }
 .barra .bt { min-height: 44px; }
-.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .65rem 1.35rem; border: 2px solid; border-radius: 99px; background: none; font-weight: 700; line-height: 1.2; text-decoration: none; }
+.bt { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .65rem 1.35rem; border: 2px solid; border-radius: 99px; background: none; font-weight: 700; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
 .bt:hover { background: var(--texto); border-color: var(--texto); color: var(--claro); text-decoration: none; }
 .principal, .principal:hover, .barra .principal:hover { background: var(--acento); border-color: var(--acento); color: #FFF; }
 .principal:hover { text-decoration: underline; }
+.rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: 1.6rem var(--lado); background: var(--escuro); color: var(--sobre-escuro); }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.rodape a { display: inline-flex; align-items: center; min-height: 44px; }
+.rodape :focus-visible { outline-color: var(--sobre-escuro); }
+/* Página de erro (404.html) */
+.perdida { min-height: calc(100svh - 76px); padding: clamp(4rem, 12vw, 9rem) var(--lado); }
+.perdida h1 { font-size: var(--t-secao); }
+.perdida p { margin-top: 1.2rem; }
+@media (max-width: 800px) { .barra .some { display: none; } }
 @media (max-width: 760px) {
   .barra { height: 64px; }
   .barra .marca img { width: 44px; height: 44px; }
-  .barra .some { display: none; }
 }
+@media (max-width: 480px) {
+  .barra .marca:has(.casa) img { display: none; } /* a casinha e o nome ficam; os dois desenhos não cabem */
+  .barra .marca { gap: .8rem; }
+  .barra .bt { padding-inline: 1rem; font-size: var(--t-apoio); }
+}
+@media (max-width: 350px) { .barra .marca img { display: none; } }

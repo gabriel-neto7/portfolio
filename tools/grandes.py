@@ -289,6 +289,7 @@ def fachada():
             xp = x1 - .017 if puxador > 0 else x0 + .017
             cil((xp, y - .052, 1.05), .0095, .62, IN, (0, 0, 1), 48, .001); [cil((xp, y - .034, 1.05 + s*.24), .006, .034, IN, (0, 1, 0), 32, .0005) for s in (-1, 1)]
     lf = (X1 - X0)/4; bl(X0, X1 + .05, -.03, .09, H - .040, H, AL, .002); bl(X0, X0 + .03, -.03, .09, .004, H - .04, AL, .002)
+    for y in (0, .048): bl(X0, X1, y - .005, y + .005, .003, .013, IN, .001)  # os dois trilhos onde as folhas correm
     folha(X0 + .03, X0 + lf + .02, 0); folha(X1 - lf - .02, X1, 0)
     fe, fd = grupo(lambda: folha(X0 + lf - .02, -.002, .048, 1)), grupo(lambda: folha(.002, X1 - lf + .02, .048, -1))
     bl(X1, X1 + .05, -.03, .02, .004, H, AL, .003); bl(X1 - .01, X1 + .055, .02, FU, H - .040, H, AL, .002); bl(X1 - .01, X1 + .055, .02, FU, -.05, .010, AL, .002)
@@ -561,8 +562,8 @@ def varanda():
         dia_e_noite(sol, luzes, t, 3.6)
     return anima, dict(giro=-52, arco=-32, largura=8.5, alvo=(0, -.75, 1.32), altura=15, dist=15, desvio=(.0, .0)), .2
 
-# foto de perto de cada ofício: giro, largura do quadro, alvo, altura da câmera e distância
-PERTO = dict(moveis=(-22, 2.30, (.66, -.60, .92), 27, 5), vidro=(-34, 2.9, (.72, .05, .80), 10, 7), portao=(-40, 2.05, (.42, .25, .62), 15, 6), madeira=(-26, 3.0, (.30, -1.7, .86), 14, 6.5))
+# foto de perto de cada ofício: giro, largura do quadro, alvo, altura da câmera, distância e, se preciso, quanto está aberto (0 a 1) e luz a mais
+PERTO = dict(moveis=(-22, 2.30, (.66, -.60, .92), 27, 5), vidro=(-52, 1.9, (-.40, .02, .54), 17, 6, .62, .15), portao=(146, 1.22, (.13, .38, .20), 24, 2.2, .55, 1.1), madeira=(-26, 3.0, (.30, -1.7, .86), 14, 6.5))
 
 if __name__ == "__main__":
     anima, k, exp = dict(moveis=moveis, vidro=fachada, portao=entrada, madeira=varanda)[PECA](); giro, arco, desvio = k.pop("giro"), k.pop("arco"), k.pop("desvio"); L = int(TAM)
@@ -570,8 +571,8 @@ if __name__ == "__main__":
         if m.name.startswith("folha"): m.node_tree.nodes["Principled BSDF"].inputs["Subsurface Weight"].default_value = 0
     def olha(g, sx=0.): eixo.rotation_euler, cam.data.shift_x = (0, 0, -math.radians(g)), sx; bpy.context.view_layer.update()
     if TS[0] == "perto":
-        g, larg, alvo, alt, dist = PERTO[PECA]; v = Matrix.Rotation(math.radians(g), 4, "Z") @ Vector(alvo)  # o alvo é um ponto da cena, e a câmera gira em volta do zero
-        anima(1); camera(larg, v, alt, dist); cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = dist, 1.6; olha(g); foto(os.path.join(SAIDA, f"{PECA}-perto.png"), L, L//2, int(AM), exp); sys.exit()
+        g, larg, alvo, alt, dist, *ajuste = PERTO[PECA]; aberto, luz = ajuste or (1, 0); v = Matrix.Rotation(math.radians(g), 4, "Z") @ Vector(alvo)  # o alvo é um ponto da cena, e a câmera gira em volta do zero
+        anima(aberto); camera(larg, v, alt, dist); cam.data.dof.focus_distance, cam.data.dof.aperture_fstop = dist, 1.6; olha(g); foto(os.path.join(SAIDA, f"{PECA}-perto.png"), L, L//2, int(AM), exp + luz); sys.exit()
     camera(**k); cam.data.dof.use_dof = False
     for q in map(int, TS):
         t = q/(QUADROS - 1); anima(t); olha(giro - arco*suave(t), desvio[0] + (desvio[1] - desvio[0])*suave(t)); foto(os.path.join(SAIDA, f"{PECA}-{q:02}.png"), L, L*3//4, int(AM), exp)

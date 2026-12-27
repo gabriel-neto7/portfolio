@@ -26,15 +26,16 @@ function desenhar(i, q) {
 }
 
 function posicionar() {
-  const L = caixa.clientWidth, cel = L <= 760, rx = L * (cel ? 0.36 : 0.375), ry = cel ? 128 : 160;
+  const L = caixa.clientWidth, cel = L <= 760, rx = L * (cel ? 0.36 : 0.375), ry = cel ? 165 : 160;
   pecas.forEach((p, i) => {
     const d = longe(i, giro), a = (d * 2 * Math.PI) / N, f = (Math.cos(a) + 1) / 2;
-    p.style.transform = `translate(${Math.sin(a) * rx}px, ${-(1 - f) * ry}px) scale(${0.13 + 0.87 * f ** 2.1})`;
+    p.style.transform = `translate(${Math.sin(a) * rx * (cel ? 1.25 - f * 0.25 : 1)}px, ${-(1 - f) * ry}px) scale(${0.13 + 0.87 * f ** 2.1})`;
     p.style.zIndex = 5 + Math.round(f * 20);
     desenhar(i, Math.round(Math.max(0, 1 - Math.abs(d)) * abertura * (QUADROS - 1)));
     p.classList.toggle('parada', Math.abs(d) < 0.004 && abertura === 1 && p.dataset.nitida === '1');
     p.classList.toggle('lado', Math.abs(Math.abs(d) - 1) < 0.05);
   });
+  caixa.classList.toggle('girando', Math.abs(giro - Math.round(giro)) > 0.03);
   marcar(resto(Math.round(giro)));
 }
 
@@ -138,7 +139,14 @@ function soltar(e) {
 addEventListener('pointerup', soltar);
 addEventListener('pointercancel', soltar);
 
-pecas.forEach((p, i) => p.addEventListener('click', () => { if (!arrastou) irPara(i); }));
+// O desenho da peça da frente continua na frente: tocar nele não troca para uma peça escondida atrás.
+function noDesenhoDaFrente(e) {
+  const tela = pecas[atual].firstElementChild, r = tela.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  if (!e.detail || x < 0 || y < 0 || x >= 1 || y >= 1) return false; // clique do teclado, ou fora da peça
+  return tela.getContext('2d').getImageData(x * tela.width, y * tela.height, 1, 1).data[3] > 60;
+}
+pecas.forEach((p, i) => p.addEventListener('click', (e) => { if (!arrastou && !noDesenhoDaFrente(e)) irPara(i); }));
 caixa.querySelectorAll('[data-anda]').forEach((b) => b.addEventListener('click', () => animar(Math.round(alvo) + Number(b.dataset.anda))));
 caixa.addEventListener('keydown', (e) => {
   const lado = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
