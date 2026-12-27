@@ -7,6 +7,7 @@
 Site estático pessoal: `/` vende sites para empresas, `/carreira/` é para recrutadores e `/en/` e `/en/career/` são as mesmas páginas em inglês. Projeto do Gabriel, que está aprendendo a programar: código simples, que ele consiga explicar.
 
 ## Regras do projeto
+- Mudança grande, função nova e correção de bug (com o seu teste) vão por pull request, e quem dá o Merge é o Gabriel. Coisa menor, como teste avulso, texto ou troca de imagem, vai direto (regra dele, 26/12/2026). Aqui, o Merge na `main` publica o site.
 - Nada de código novo sem o Gabriel aprovar o briefing antes (briefing no segundo cérebro: `Work/Portfolio/Briefing Portfólio.md`; visual vigente em `Work/Portfolio/Visuais 23-12/modelo-2.html`).
 - Não inventar números, clientes, depoimentos ou credenciais. Tudo que está no site tem fonte.
 - Português e inglês sempre juntos: mudou uma página, muda a outra (o teste de paridade confere).
