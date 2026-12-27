@@ -36,13 +36,12 @@ test('os testes de navegador usam a CSP de verdade, e não um comentário do _he
   assert.match(csp, /^default-src 'none'; script-src 'self';/);
 });
 
+// Um grupo por vez: com nove Chromes juntos o computador fica lento e os testes reprovam sem haver defeito.
 test('balões e carrossel funcionam no Chrome, em português e inglês', { skip, timeout: 280000 }, async () => {
-    // Uma língua por vez, porque cada script usa uma porta fixa; os dois scripts rodam juntos.
-    for (const lingua of ['/', '/en/']) {
-      for (const { codigo, saida } of await Promise.all(['testar-entrada.mjs', 'testar-ramos.mjs'].map((s) => roda(s, base + lingua)))) {
-        assert.equal(codigo, 0, `${lingua}\n${saida.split('\n').filter((l) => !l.startsWith('passou')).join('\n')}`);
-      }
-    }
+    // As duas línguas e os dois scripts rodam juntos: cada um abre o seu Chrome, numa porta própria.
+    const casos = ['/', '/en/'].flatMap((lingua) => ['testar-entrada.mjs', 'testar-ramos.mjs'].map((s) => [lingua, s]));
+    const saidas = await Promise.all(casos.map(([lingua, s]) => roda(s, base + lingua)));
+    saidas.forEach(({ codigo, saida }, i) => assert.equal(codigo, 0, `${casos[i]}\n${saida.split('\n').filter((l) => !l.startsWith('passou')).join('\n')}`));
 });
 
 test('os quatro ofícios abrem, giram e respondem no Chrome, em português e inglês', { skip, timeout: 280000 }, async () => {

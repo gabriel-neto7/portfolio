@@ -1,4 +1,4 @@
-/* Página de entrada: abertura, projetos, experiência, estudos e contato. As cores e os tamanhos vêm do base.css. */
+/* Página de entrada: abertura, projetos, experiência, ferramentas e contato. As cores e os tamanhos vêm do base.css. */
 .botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .bloco { max-width: 1528px; margin: 0 auto; padding: var(--vao) var(--margem) 0; scroll-margin-top: -1rem; }
 .bloco > h2 { max-width: 16em; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
@@ -7,20 +7,22 @@
 .abre { display: grid; grid-template-columns: 7fr 6fr; align-items: end; max-width: 1528px; min-height: min(100svh, 936px); margin: 0 auto; padding: var(--topo) var(--margem) 0; overflow: clip; }
 .quem { position: relative; z-index: 1; padding: 2.5rem 0 clamp(2.5rem, 5vw, 4.5rem); }
 .abre h1 { width: min-content; margin-left: -.04em; font-size: var(--t-nome); line-height: .88; letter-spacing: -.05em; }
-.frase { margin-top: 1.7rem; font-size: var(--t-cartao); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.frase { text-wrap: balance; margin-top: 1.7rem; font-size: var(--t-cartao); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
 .hoje { max-width: 34em; margin: .9rem 0 1.6rem; }
 /* O ombro direito termina reto na borda do desenho: por isso o arco tem a mesma largura dele. */
 .retrato { position: relative; justify-self: end; width: min(100%, 580px, (100svh - 96px) * .684); }
 .retrato::before { content: ""; position: absolute; inset: 11% 0 0; border-radius: 999px 999px 0 0; background: #C2440F; }
 .retrato img { position: relative; width: 100%; }
 
-/* Cartões fechados: só texto. O botão do título cobre o cartão inteiro. */
+/* Cartões. O botão do título cobre o cartão inteiro, por cima das telas. */
 .cartao, .balao { --papel: var(--claro); --tinta: var(--texto); background: var(--papel); color: var(--tinta); border-radius: var(--r-grande); }
 .azul { --papel: #17408B; --tinta: #FFF; }
 .roxo { --papel: #56298C; --tinta: #FFF; }
+.laranja { --papel: #C2440F; --tinta: #FFF; }
+.escuro { --papel: var(--escuro); --tinta: var(--sobre-escuro); }
 .cartao { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(1.4rem, 2.2vw, 2rem); transition: translate .25s; }
 .cartao h3 button { padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; }
-.cartao h3 button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cartao h3 button::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
 .cartao h3 button:focus-visible { outline: none; }
 .cartao:has(:focus-visible) { outline: 3px solid var(--texto); outline-offset: 4px; }
 .cartao:hover { translate: 0 -5px; }
@@ -30,15 +32,39 @@
 .mais, .fecha svg { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
 .cartao:hover .mais { background: var(--tinta); border-color: var(--tinta); stroke: var(--papel); }
 
-.projetos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-.projetos .cartao { min-height: clamp(380px, 32vw, 480px); padding: clamp(1.5rem, 2.8vw, 2.6rem); }
+/* Projetos: uma faixa inteira para cada, com a tela grande de um lado. */
+.projetos { display: grid; gap: 1.25rem; }
+.projetos .cartao { display: grid; grid-template-columns: 5fr 8fr; height: 560px; padding: 0; overflow: hidden; }
+.dito { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.8vw, 2.6rem); }
 .projetos .cartao h3 { font-size: var(--t-secao); }
-.projetos .cartao h3 + p { max-width: 20em; margin-top: auto; padding-top: 2.5rem; font-size: var(--t-cartao); font-weight: 600; line-height: 1.22; letter-spacing: -.015em; }
-/* Nome em cima, frase e prova embaixo: o espaço vazio fica no meio, de propósito. */
-.projetos .cartao .pe { margin-top: 0; padding-top: 1.2rem; font-size: var(--t-texto); }
-.cenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.cenas .cartao { min-height: 270px; }
-.cenas .cartao h3 { line-height: 1.08; }
+.projetos .cartao h3 + p { margin: 1rem 0 1.3rem; font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+.projetos .cartao .pe { justify-content: flex-start; font-size: var(--t-texto); }
+.fer { display: flex; flex-wrap: wrap; gap: .45rem; font-size: var(--t-apoio); font-weight: 650; }
+.fer li { padding: .3rem .8rem; border: 1.5px solid #FFFFFF66; border-radius: 99px; }
+.tela { position: relative; }
+.tela img { position: absolute; height: auto; }
+.janela { position: absolute; top: 12%; left: 0; width: 112%; aspect-ratio: 1280 / 665; overflow: hidden; border-radius: var(--r-medio); box-shadow: 0 30px 70px #0007; }
+.janela img { width: 100%; }
+.janela + img { left: -5%; bottom: 9%; width: 34%; border-radius: var(--r-medio); box-shadow: 0 20px 50px #0009; }
+.projetos .roxo.cartao { grid-template-columns: 8fr 5fr; }
+.roxo .tela { order: -1; }
+.roxo .tela img { --l: 245px; left: 50%; width: var(--l); margin-left: calc(var(--l) / -2); border: 7px solid #0B0D0E; border-radius: 36px; box-shadow: 0 0 0 2px #FFFFFF44, 0 30px 60px #0008; }
+.roxo .tela img:nth-child(1) { translate: calc(var(--l) * -1.04) 95px; rotate: -6deg; }
+.roxo .tela img:nth-child(2) { z-index: 1; translate: 0 44px; }
+.roxo .tela img:nth-child(3) { translate: calc(var(--l) * 1.04) 95px; rotate: 6deg; }
+
+/* Histórias do trabalho: tamanhos e cores diferentes. Imagem só na que tem algo a mostrar, a da prateleira. */
+.cenas { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(270px, auto); gap: 1.25rem; }
+.cenas .cartao { padding: 1.6rem; overflow: hidden; }
+.cenas .cartao h3 { font-size: 1.55rem; line-height: 1.08; }
+.larga { grid-column: span 2; }
+.grande { grid-area: span 2 / span 2; }
+:is(.larga, .grande) .cartao h3 { max-width: 13em; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.04; }
+.cenas .cartao img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.grande .cartao { --tinta: #FFF; justify-content: flex-end; }
+.grande .cartao::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#0B0D0E00 40%, #0B0D0EE0 72%, #0B0D0EF2); }
+.grande .cartao h3 { z-index: 1; }
+.grande .cartao .pe { z-index: 1; pointer-events: none; margin-top: 0; padding-top: .7rem; }
 
 /* Balão */
 .balao { width: min(880px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; box-shadow: 0 40px 90px -20px #0009; }
@@ -56,7 +82,7 @@
 .texto > p { max-width: 38em; }
 .texto > p + p, .texto h3 + p { margin-top: .8rem; }
 .onde { font-size: var(--t-apoio); font-weight: 650; }
-.onde + h3 { margin-top: .35rem; line-height: 1.05; }
+.onde + h3 { margin-top: .35rem; padding-right: 3.5rem; line-height: 1.05; }
 .projetos .texto h3 { padding-right: 3.5rem; font-size: var(--t-secao); }
 .texto h4 { margin: 0 0 .7rem; font-size: var(--t-cartao); line-height: 1.1; letter-spacing: -.03em; }
 .decisoes { display: grid; gap: .8rem; margin-bottom: 2rem; }
@@ -69,10 +95,14 @@
 .roxo .telas { height: 400px; padding: 1.8rem 1rem 0; background: #3E1B69; }
 .roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: var(--r-medio) var(--r-medio) 0 0; }
 
-/* Estudos */
-.estudos ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
-.estudos li { padding-top: .9rem; border-top: 3px solid; }
-.estudos b, .estudos span { display: block; }
+/* Ferramentas */
+.painel { padding: 1rem clamp(1.4rem, 2.8vw, 2.6rem); border-radius: var(--r-grande); background: var(--escuro); color: var(--sobre-escuro); }
+.painel > div { display: grid; grid-template-columns: 190px 1fr; gap: 2rem; align-items: baseline; padding: 2rem 0; }
+.painel > div + div { border-top: 2px solid #FFFFFF2B; }
+.painel h3 { font-size: var(--t-texto); font-weight: 650; letter-spacing: 0; }
+.painel ul { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; font-size: clamp(1.75rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.14; letter-spacing: -.04em; }
+.painel > div:nth-child(2) ul { color: #F26B2E; }
+.painel > div:nth-child(3) ul { color: #9FA3A2; font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
 
 /* Contato */
 .fim { margin-top: var(--vao); padding: var(--vao) var(--lado) 2.2rem; background: var(--escuro); color: var(--sobre-escuro); }
@@ -86,16 +116,32 @@
 @media (max-width: 1000px) {
   .abre { min-height: 0; }
   .cenas { grid-template-columns: 1fr 1fr; }
+  .roxo .tela img { --l: 180px; }
 }
 @media (max-width: 760px) {
   .abre { --t-nome: 26vw; grid-template-columns: 1fr; min-height: 0; }
   .quem { padding: 1rem 0 1.5rem; }
   .abre .botoes .bt { width: 100%; }
   .retrato { justify-self: center; width: min(100%, 420px); }
-  .projetos, .cenas { grid-template-columns: 1fr; }
-  .projetos .cartao { min-height: 340px; }
-  .cenas .cartao { min-height: 190px; }
-  .estudos ul { grid-template-columns: 1fr 1fr; }
+  .projetos .cartao { display: flex; height: 660px; }
+  .dito { padding: 1.5rem 1.4rem; }
+  .projetos .cartao h3 + p { font-size: 1.12rem; }
+  .projetos .cartao .pe { margin-top: 0; padding-top: 1.1rem; }
+  .tela { flex: 1; }
+  .roxo .tela { order: 0; }
+  .janela { top: 0; left: 1.4rem; width: 130%; }
+  .janela + img { display: none; }
+  .roxo .tela img { --l: 170px; border-width: 5px; border-radius: 26px; }
+  .roxo .tela img:nth-child(1) { translate: -115px 40px; }
+  .roxo .tela img:nth-child(2) { translate: 0 10px; }
+  .roxo .tela img:nth-child(3) { translate: 115px 40px; }
+  .cenas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .cenas .cartao { min-height: 215px; padding: 1.2rem; }
+  .cenas .grande .cartao { min-height: 380px; }
+  .cenas .cartao h3 { font-size: 1.2rem; }
+  .cenas :is(.larga, .grande) .cartao h3 { font-size: 1.6rem; }
+  .cenas li:not(.larga, .grande) .cartao .pe { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .painel > div { grid-template-columns: 1fr; gap: .6rem; padding: 1.4rem 0; }
   /* uma tela por vez, em tamanho que dá para ler */
   .roxo .telas { height: 420px; }
   .roxo .telas img { width: min(82%, 270px); }
