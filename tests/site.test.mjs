@@ -145,8 +145,20 @@ test('o currículo baixa de verdade: link com download e PDF na pasta publicada'
   for (const f of ['Curriculo-Gabriel-Neto.pdf', 'Gabriel-Neto-Resume.pdf']) assert.equal(readFileSync(join(SITE, 'docs', f)).toString('ascii', 0, 5), '%PDF-');
 });
 
-test('a logo está no topo de cada página e na aba, e os SVGs são só desenho', () => {
-  for (const [n, h] of Object.entries(paginas)) assert.match(h, /<img src="(?:\.\.|)\/marca\.svg" width="(64|52)" height="\1"/, n);
+// Pedido do Gabriel (27/12/2026): o nome já abre a página, e a logo antiga não combina com o visual novo.
+test('o topo é a cápsula: sem logo e sem o nome, em todas as páginas novas', () => {
+  const novas = [...Object.keys(paginas).filter((n) => !/carreira|career/.test(n)), '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html'];
+  assert.equal(novas.length, 17);
+  for (const n of novas) {
+    const topo = ler(`site/${n}`).match(/<header class="barra">([\s\S]*?)<\/header>/)[1];
+    assert.doesNotMatch(topo, /<img|marca\.svg/, n);
+    assert.doesNotMatch(topo.replace(/<[^>]*>/g, ''), /Gabriel/, n);
+    // Só a entrada não precisa da casinha de voltar.
+    if (!/^(en\/)?index\.html$/.test(n)) assert.match(topo, /<a class="marca" href="\/(en\/)?" aria-label="[^"]+"><svg class="casa"/, n);
+  }
+});
+
+test('o ícone está na aba de cada página, e os SVGs são só desenho', () => {
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
   for (const p of ['index.html', 'carreira/index.html', 'en/index.html', 'demos/metal/index.html', 'en/demos/metal/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
     assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-dragoes\.svg"/, p);
