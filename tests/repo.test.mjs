@@ -62,10 +62,10 @@ test('imagens publicadas são WebP sem metadados (sem GPS, câmera ou data)', ()
   }
 });
 
-test('a pasta de documentos publica só o currículo, sem autor nem palavras-chave escondidas', () => {
+test('a pasta de documentos publica só o currículo nas duas línguas, sem autor nem palavras-chave escondidas', () => {
   const pasta = join(SITE, 'docs');
-  assert.deepEqual(readdirSync(pasta), ['Curriculo-Gabriel-Neto.pdf']);
-  assert.doesNotMatch(readFileSync(join(pasta, 'Curriculo-Gabriel-Neto.pdf'), 'latin1'), /\/(Author|Keywords|Subject)\s*[(<]/);
+  assert.deepEqual(readdirSync(pasta), ['Curriculo-Gabriel-Neto.pdf', 'Gabriel-Neto-Resume.pdf']);
+  for (const f of readdirSync(pasta)) assert.doesNotMatch(readFileSync(join(pasta, f), 'latin1'), /\/(Author|Keywords|Subject)\s*[(<]/);
 });
 
 test('toda fonte publicada tem a licença ao lado e está na lista do portão de CVEs', () => {

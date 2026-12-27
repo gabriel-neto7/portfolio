@@ -9,26 +9,30 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/">
   <link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/">
   <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/cadence.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
-  <header class="topo">
-    <strong><a href="/en/"><img src="/marca.svg" width="58" height="57" alt="Gabriel Neto, go to the portfolio"></a></strong>
+  <header class="barra">
+    <a class="marca" href="/en/"><img src="/marca.svg" width="52" height="52" alt="">Gabriel Neto</a>
     <nav aria-label="Pages">
-      <a class="idioma" href="/cadence/" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a>
-      <a class="bt linha" href="/en/">Portfolio</a>
+      <a class="some" href="/en/#projetos">Projects</a>
+      <a class="some" href="/en/#demos">Demos</a>
+      <a class="some" href="/en/#experiencia">Experience</a>
+      <a href="/cadence/" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a>
+      <a class="bt principal" href="/en/#contato">Contact</a>
     </nav>
   </header>
   <main id="conteudo">
 
-    <section class="app lilas g57">
+    <section class="abertura">
       <div>
-        <p class="ola">Cadence</p>
-        <h1>The habit app I use <em>every day</em>.</h1>
+        <p class="selo">Cadence</p>
+        <h1>The habit app I use every day.</h1>
         <p>I used an app that cost R$&nbsp;5.49 a month. Checking boxes got tiring, and nowhere did it say what counted as done. I stopped using it and made my own: Cadence, for Android.</p>
-        <p>It was built with Claude Code and led by me. It is for personal use and is not on the Play Store yet. Today it is on version 2.0.7, with 51 automated tests, and the <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">code is open</a>. The screens show sample habits.</p>
+        <p>It was built with Claude Code and led by me. It is for personal use and is not on the Play Store yet. Today it is on version 2.0.7, with more than 50 automated tests, and the <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">code is open</a>. The screens show sample habits.</p>
       </div>
       <div class="celulares">
         <img src="/img/cadence-painel-2.webp" width="600" height="1300" alt="Cadence dashboard, in Portuguese: habits with a diamond button and their history">
@@ -36,10 +40,10 @@
       </div>
     </section>
 
-    <section class="app g11">
+    <section class="colunas">
       <div>
-        <h2>What I <em>decided</em></h2>
-        <ul class="decisoes">
+        <h2>What I decided</h2>
+        <ul>
           <li><b>Start small.</b> Three habits at most, and you had to write down what counts as done.</li>
           <li><b>Change my mind after using it.</b> The first version felt basic. I asked for the features of the app I used to pay for, with a different look.</li>
           <li><b>Never lose data.</b> The backup goes to the user’s own Google Drive, once a day, and the last 30 are kept.</li>
@@ -49,30 +53,28 @@
         </ul>
       </div>
       <div>
-        <h2>What went <em>wrong</em></h2>
-        <ul class="decisoes">
+        <h2>What went wrong</h2>
+        <ul>
           <li><b>The letters came out too thin.</b> They looked fine on the computer. On my phone they were hard to read, because its Android ignored the font weight. Now there is one file per weight, and two tests keep it from coming back.</li>
           <li><b>The widget looked like a cutout.</b> It was a piece of the app pasted on the home screen. I turned it down, and all three were redesigned.</li>
           <li><b>Google showed a warning on install.</b> I registered the app and authorized my phone. After that, on a clean install, the warning did not show up.</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="app g11">
-      <div>
-        <h2>What it <em>does</em></h2>
-        <ul class="decisoes">
+        <h2>What it does</h2>
+        <ul>
           <li><b>Builds or quits a habit.</b> Reading every day, or giving up soda.</li>
           <li><b>Tracks it your way.</b> Yes or no, a count of glasses, or liters of water.</li>
           <li><b>Reminds you on time.</b> Up to three reminders per habit, and you can check it off right in the notification.</li>
           <li><b>Shows your progress.</b> Streak, calendar, notes and the year in numbers.</li>
         </ul>
       </div>
+    </section>
+
+    <section class="drive">
+      <h2>Why it asks for Google Drive access</h2>
       <div>
-        <h2>Why it asks for <em>Google Drive</em> access</h2>
         <p>Only for the backup, which is optional and starts turned off. If you turn it on, Cadence keeps a copy of your habits in your own Google Drive.</p>
         <p>It uses a folder that only the app can access and cannot see your other files. The data never reaches me.</p>
-        <div class="botoes"><a class="bt cheio" href="/en/cadence/privacy/">Read the privacy policy</a></div>
+        <a class="bt principal" href="/en/cadence/privacy/">Read the privacy policy</a>
       </div>
     </section>
   </main>

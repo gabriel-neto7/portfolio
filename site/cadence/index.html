@@ -9,26 +9,30 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/cadence/">
   <link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/cadence/">
   <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/cadence.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topo">
-    <strong><a href="/"><img src="/marca.svg" width="58" height="57" alt="Gabriel Neto, ir para o portfólio"></a></strong>
+  <header class="barra">
+    <a class="marca" href="/"><img src="/marca.svg" width="52" height="52" alt="">Gabriel Neto</a>
     <nav aria-label="Páginas">
-      <a class="idioma" href="/en/cadence/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
-      <a class="bt linha" href="/">Portfólio</a>
+      <a class="some" href="/#projetos">Projetos</a>
+      <a class="some" href="/#demos">Demonstrações</a>
+      <a class="some" href="/#experiencia">Experiência</a>
+      <a href="/en/cadence/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+      <a class="bt principal" href="/#contato">Contato</a>
     </nav>
   </header>
   <main id="conteudo">
 
-    <section class="app lilas g57">
+    <section class="abertura">
       <div>
-        <p class="ola">Cadence</p>
-        <h1>O app de hábitos que eu uso <em>todo dia</em>.</h1>
+        <p class="selo">Cadence</p>
+        <h1>O app de hábitos que eu uso todo dia.</h1>
         <p>Eu usava um app de R$&nbsp;5,49 por mês. Marcar caixinha cansava, e em nenhum lugar estava escrito o que contava como feito. Parei de usar e fiz o meu: o Cadence, para Android.</p>
-        <p>Foi feito com Claude Code e conduzido por mim. É de uso próprio e ainda não está na Play Store. Hoje ele está na versão 2.0.7, com 51 testes automáticos, e o <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">código é aberto</a>. As telas mostram hábitos de exemplo.</p>
+        <p>Foi feito com Claude Code e conduzido por mim. É de uso próprio e ainda não está na Play Store. Hoje ele está na versão 2.0.7, com mais de 50 testes automáticos, e o <a href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">código é aberto</a>. As telas mostram hábitos de exemplo.</p>
       </div>
       <div class="celulares">
         <img src="/img/cadence-painel-2.webp" width="600" height="1300" alt="Painel do Cadence: hábitos com botão em losango e o histórico de cada um">
@@ -36,10 +40,10 @@
       </div>
     </section>
 
-    <section class="app g11">
+    <section class="colunas">
       <div>
-        <h2>O que eu <em>decidi</em></h2>
-        <ul class="decisoes">
+        <h2>O que eu decidi</h2>
+        <ul>
           <li><b>Começar pequeno.</b> No máximo 3 hábitos, e era obrigatório escrever o que conta como feito.</li>
           <li><b>Mudar de ideia depois de usar.</b> Achei a primeira versão básica. Pedi as funções do app que eu pagava, com outro visual.</li>
           <li><b>Não perder dados.</b> O backup vai pro Google Drive de quem usa, um por dia, e ficam os últimos 30.</li>
@@ -49,30 +53,28 @@
         </ul>
       </div>
       <div>
-        <h2>O que deu <em>errado</em></h2>
-        <ul class="decisoes">
+        <h2>O que deu errado</h2>
+        <ul>
           <li><b>A letra saiu fina demais.</b> No computador estava boa. No meu celular quase não dava pra ler, porque o Android dele ignorava o peso da fonte. Agora há um arquivo pra cada peso, e dois testes impedem que volte.</li>
           <li><b>O widget parecia um recorte.</b> Era um pedaço do app colado na tela inicial. Reprovei, e os três foram redesenhados.</li>
           <li><b>O Google avisava ao instalar.</b> Registrei o app e autorizei o meu celular. Depois, instalando do zero, o aviso não apareceu.</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="app g11">
-      <div>
-        <h2>O que ele <em>faz</em></h2>
-        <ul class="decisoes">
+        <h2>O que ele faz</h2>
+        <ul>
           <li><b>Cria ou larga um hábito.</b> Pode ser ler todo dia ou parar com refrigerante.</li>
           <li><b>Marca do seu jeito.</b> Sim ou não, contagem de copos ou litros de água.</li>
           <li><b>Lembra na hora.</b> São até três lembretes por hábito, e dá para marcar na própria notificação.</li>
           <li><b>Mostra o progresso.</b> Sequência, calendário, notas e os números do ano.</li>
         </ul>
       </div>
+    </section>
+
+    <section class="drive">
+      <h2>Por que ele pede acesso ao Google Drive</h2>
       <div>
-        <h2>Por que ele pede acesso ao <em>Google Drive</em></h2>
         <p>Só para o backup, que é opcional e começa desligado. Se você ligar, o Cadence guarda uma cópia dos seus hábitos no seu próprio Google Drive.</p>
         <p>Ele usa uma pasta que só ele acessa e não vê seus outros arquivos. Os dados não passam por mim.</p>
-        <div class="botoes"><a class="bt cheio" href="/cadence/privacidade/">Ler a política de privacidade</a></div>
+        <a class="bt principal" href="/cadence/privacidade/">Ler a política de privacidade</a>
       </div>
     </section>
   </main>

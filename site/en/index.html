@@ -3,131 +3,332 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Websites for metalwork and steel structures | Gabriel Neto</title>
-  <meta name="description" content="Websites for people who work with their hands: your jobs sorted by service, and quote requests arriving already written on WhatsApp.">
+  <title>Gabriel Neto, looking for a junior job in tech</title>
+  <meta name="description" content="Gabriel Neto, from Pradópolis, Brazil. Gets sites built, does tech support and can sell. Looking for a junior job in tech, remote or in Ribeirão Preto.">
   <link rel="canonical" href="https://portfolio.gabrielneto-prod.workers.dev/en/">
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/">
   <link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://portfolio.gabrielneto-prod.workers.dev/en/">
-  <meta property="og:title" content="Websites for metalwork and steel structures">
-  <meta property="og:description" content="Websites for people who work with their hands: your jobs sorted by service, and quote requests arriving already written on WhatsApp.">
+  <meta property="og:title" content="Gabriel Neto, looking for a junior job in tech">
+  <meta property="og:description" content="Gabriel Neto, from Pradópolis, Brazil. Gets sites built, does tech support and can sell. Looking for a junior job in tech, remote or in Ribeirão Preto.">
   <meta property="og:image" content="https://portfolio.gabrielneto-prod.workers.dev/capa.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/vitrine.css">
-  <link rel="stylesheet" href="/css/venda.css">
-  <script type="module" src="/js/galpao.js"></script>
-  <script type="module" src="/js/pedido.js"></script>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/ramos.css">
+  <link rel="stylesheet" href="/css/entrada.css">
+  <script type="module" src="/js/entrada.js"></script>
+  <script type="module" src="/js/ramos.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
-  <header>
-    <a class="marca" href="/en/"><img src="/marca.svg" width="64" height="64" alt="Gabriel Neto, home page"></a>
+  <header class="barra">
+    <a class="marca" href="/en/"><img src="/marca.svg" width="52" height="52" alt="">Gabriel Neto</a>
     <nav aria-label="Pages">
-      <a href="#sudeste">Example</a>
-      <a href="#como">Step by step</a>
-      <a href="/en/career/">Career</a>
+      <a class="some" href="#projetos">Projects</a>
+      <a class="some" href="#demos">Demos</a>
+      <a class="some" href="#experiencia">Experience</a>
+      <a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a>
+      <a class="bt principal" href="#contato">Contact</a>
     </nav>
-    <a class="lingua" href="/" hreflang="pt-BR" lang="pt-BR"><span>Português</span><abbr title="Português">PT</abbr></a>
-    <a class="contato" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20for%20my%20company.">I want a website</a>
   </header>
   <main id="conteudo">
-    <section class="palco" aria-label="Steel building">
-        <p class="palavra" aria-hidden="true">METAL</p>
-        <div class="cena" tabindex="0" role="application" aria-label="Steel building in 3D. Enter turns zoom on, left and right arrows spin it, plus and minus zoom, Esc leaves.">
-          <div class="lente">
-            <img src="/img/galpao-0-0-800.webp" srcset="/img/galpao-0-0-800.webp 800w, /img/galpao-0-0-1600.webp 1600w" sizes="(max-width: 820px) 108vw, 82vw" fetchpriority="high" width="1600" height="900" alt="Steel-frame building with columns, beams, purlins and cross bracing" draggable="false">
-            <video muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
-            <video muted playsinline preload="none" width="1280" height="720" aria-hidden="true" tabindex="-1"></video>
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
-            <img class="perto" width="1600" height="900" alt="" draggable="false">
+
+    <section class="abre">
+      <div class="quem">
+        <h1>Gabriel Neto</h1>
+        <p class="frase">I get sites built, I do tech support and I can sell.</p>
+        <p class="hoje">I currently serve the public at Poupatempo, a São Paulo state service center, and I’m looking for a junior job in support, data, development or tech sales.</p>
+        <div class="botoes">
+          <a class="bt principal" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20talk." target="_blank" rel="noopener">Message me on WhatsApp</a>
+          <a class="bt" href="/docs/Gabriel-Neto-Resume.pdf" download>Download résumé (PDF)</a>
+        </div>
+      </div>
+      <div class="retrato">
+        <img src="/img/gabriel-anime.webp" width="832" height="1216" alt="Anime drawing of Gabriel Neto: curly black hair, short beard, eyebrow piercing and cross earring.">
+      </div>
+    </section>
+
+    <section class="bloco" id="projetos">
+      <h2>Two projects you can open and check</h2>
+      <ul class="projetos">
+      <li>
+        <article class="cartao azul">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="sudeste">Sudeste Montagens</button></h3>
+          <p>A website for a steel structure company. If you need stairs, you see photos of stairs.</p>
+          <p class="pe">49 tests before publishing<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao azul" id="sudeste" aria-labelledby="sudeste-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <div class="texto">
+            <h3 id="sudeste-t">Sudeste Montagens</h3>
+            <p>First, I listened to the owners. Then I looked at 10 competitors, set the scope and reviewed every delivery.</p>
+            <p>Built with Claude Code and led by me.</p>
           </div>
-        </div>
-        <p class="dica" data-parada="Click the building to get closer. Drag to spin." data-ativa="Scroll up to zoom in. Esc to leave." data-parada-toque="Tap to get closer. Swipe to spin." data-ativa-toque="Swipe up.">Click the building to get closer. Drag to spin.</p>
-        <div class="ficha">
-          <h1>Websites for people who work with their hands.</h1>
-          <p>Metalwork, steel structures, joinery, glazing.</p>
-          <a class="abrir" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20your%20portfolio%20and%20I%20want%20a%20website%20for%20my%20company.">I want a website</a>
-        </div>
-        <p class="detalhe" aria-live="polite" hidden>Weld, bolts and plate. Your next client sees your work up close.</p>
-        <div class="giro">
-          <button type="button" data-sair hidden aria-label="Leave zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-          <button type="button" data-zoom="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-          <button type="button" data-zoom="1" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-          <button type="button" data-pausa aria-label="Stop spinning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
-        </div>
+          <div class="telas"><img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Sudeste home page, in Portuguese: a steel structure and a button to ask for a quote on WhatsApp"></div>
+          <div class="texto">
+            <h4>What I decided</h4>
+            <ul class="decisoes">
+              <li><b>I kept the company’s look.</b> The visual identity came from the presentation it already had.</li>
+              <li><b>I sorted the jobs by service.</b> Clients go straight to the kind of job they need.</li>
+              <li><b>Clients arrive already saying what they need.</b> The form writes the message and opens WhatsApp. The site stores no one’s data.</li>
+            </ul>
+            <h4>Check it yourself</h4>
+            <p>The site goes through 49&nbsp;tests. If one fails, it doesn’t publish. The link opens the test version, in Portuguese.</p>
+            <div class="botoes">
+            <a class="bt" href="https://sudeste-site.gabrielneto-prod.workers.dev/" target="_blank" rel="noopener">Open the Sudeste website</a>
+            </div>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao roxo">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cadence">Cadence</button></h3>
+          <p>I didn’t want a subscription for a habit app. I made my own.</p>
+          <p class="pe">Over 50 tests and open code<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao roxo" id="cadence" aria-labelledby="cadence-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <div class="texto">
+            <h3 id="cadence-t">Cadence</h3>
+            <p>I used an app that cost R$&nbsp;5.49 a month. Checking boxes got tiring, and nowhere did it say what counted as done. I stopped using it and made my own, for Android.</p>
+            <p>It was built with Claude Code and led by me. It is for personal use and is not on the Play Store yet.</p>
+          </div>
+          <div class="telas"><img src="/img/cadence-painel-2.webp" width="600" height="1300" loading="lazy" alt="Cadence dashboard, in Portuguese: habits with a diamond button and the history of each one"><img src="/img/cadence-numeros.webp" width="600" height="1300" loading="lazy" alt="Year numbers in Cadence, in Portuguese: total, streak and a chart by month"></div>
+          <div class="texto">
+            <h4>What I decided</h4>
+            <ul class="decisoes">
+              <li><b>Check it off without opening the app.</b> The reminder comes with a “Done” button.</li>
+              <li><b>Never lose data.</b> The backup goes to the user’s own Google Drive, once a day, and the last 30 are kept.</li>
+              <li><b>Redo the lettering.</b> On my phone it came out too thin to read. I fixed it, and two tests keep it from coming back.</li>
+            </ul>
+            <h4>Check it yourself</h4>
+            <p>Version 2.0.7 has 51&nbsp;automated tests, and anyone can read the code. The screens show sample habits.</p>
+            <div class="botoes">
+            <a class="bt" href="/en/cadence/">See Cadence</a>
+            <a class="bt" href="https://github.com/gabriel-neto7/cadence" target="_blank" rel="noopener">Code on GitHub</a>
+            </div>
+          </div>
+        </div></dialog>
+      </li>
+      </ul>
     </section>
 
-    <section class="pedido">
-      <div class="texto">
-        <h2>Clients arrive already saying what they need.</h2>
-        <p>Just pick the service and the city, and WhatsApp opens with the message ready. Try it:</p>
-        <div class="opcoes" role="group" aria-label="Service">
-          <button type="button" data-servico="a steel building" aria-pressed="false">Building</button>
-          <button type="button" data-servico="a staircase" aria-pressed="true">Staircase</button>
-          <button type="button" data-servico="a gate" aria-pressed="false">Gate</button>
-          <button type="button" data-servico="a metal roof" aria-pressed="false">Roof</button>
-        </div>
-        <div class="opcoes" role="group" aria-label="City">
-          <button type="button" data-cidade="Guariba" aria-pressed="true">Guariba</button>
-          <button type="button" data-cidade="Jaboticabal" aria-pressed="false">Jaboticabal</button>
-          <button type="button" data-cidade="Ribeirão Preto" aria-pressed="false">Ribeirão Preto</button>
-        </div>
-      </div>
-      <div class="conversa">
-        <p class="quem">On your WhatsApp</p>
-        <p class="balao" aria-live="polite">Hi! I saw your website and would like a quote for <b data-vai="servico">a staircase</b> in <b data-vai="cidade">Guariba</b>.</p>
-      </div>
+    <div class="bloco">
+<div class="ramos-fora"><section class="ramos" id="demos" data-ramo="metal" data-de="of" data-pasta="/img/ramo-" aria-label="Demos by trade">
+<div class="fundo on"><div class="luz"></div></div>
+<div class="fundo"><div class="luz"></div></div>
+<div class="fundo"><div class="luz"></div></div>
+<div class="fundo"><div class="luz"></div></div>
+<div class="fundo"><div class="luz"></div></div>
+<div class="disco"></div><div class="bandeja"></div><h2 class="titulo">Your trade, on a site like this</h2>
+<div class="palavra" aria-hidden="true"><i>M</i><i>E</i><i>T</i><i>A</i><i>L</i></div>
+<div class="palavra" aria-hidden="true"><i>G</i><i>A</i><i>T</i><i>E</i><i>S</i></div>
+<div class="palavra longa" aria-hidden="true"><i>C</i><i>A</i><i>B</i><i>I</i><i>N</i><i>E</i><i>T</i><i>S</i></div>
+<div class="palavra" aria-hidden="true"><i>G</i><i>L</i><i>A</i><i>S</i><i>S</i></div>
+<div class="palavra" aria-hidden="true"><i>S</i><i>T</i><i>A</i><i>I</i><i>R</i><i>S</i></div>
+<button type="button" class="peca" data-ramo="metal"><canvas width="640" height="640"></canvas><img data-src="/img/ramo-metal-grande.webp" width="1280" height="1280" alt=""><span>Metal</span></button>
+<button type="button" class="peca" data-ramo="portao"><canvas width="640" height="640"></canvas><img data-src="/img/ramo-portao-grande.webp" width="1280" height="1280" alt=""><span>Gates</span></button>
+<button type="button" class="peca" data-ramo="moveis"><canvas width="640" height="640"></canvas><img data-src="/img/ramo-moveis-grande.webp" width="1280" height="1280" alt=""><span>Cabinets</span></button>
+<button type="button" class="peca" data-ramo="vidro"><canvas width="640" height="640"></canvas><img data-src="/img/ramo-vidro-grande.webp" width="1280" height="1280" alt=""><canvas class="vivo" data-vivo="33,20,18,56,24"></canvas><span>Glass</span></button>
+<button type="button" class="peca" data-ramo="madeira"><canvas width="640" height="640"></canvas><img data-src="/img/ramo-madeira-grande.webp" width="1280" height="1280" alt=""><canvas class="vivo" data-vivo="16,8,68,82,12"></canvas><span>Stairs</span></button>
+<div class="soltas" aria-hidden="true">
+  <div class="solta"><img src="/img/ramo-solta-metal-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-metal-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-metal-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta canto"><img src="/img/ramo-solta-metal-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-metal-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-metal-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-metal-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-metal-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-metal-1.webp" loading="lazy" width="300" height="300" alt=""></div></div>
+<div class="soltas" aria-hidden="true">
+  <div class="solta"><img src="/img/ramo-solta-portao-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-portao-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-portao-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta canto"><img src="/img/ramo-solta-portao-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-portao-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-portao-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-portao-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-portao-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-portao-1.webp" loading="lazy" width="300" height="300" alt=""></div></div>
+<div class="soltas" aria-hidden="true">
+  <div class="solta"><img src="/img/ramo-solta-moveis-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-moveis-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-moveis-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta canto"><img src="/img/ramo-solta-moveis-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-moveis-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-moveis-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-moveis-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-moveis-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-moveis-1.webp" loading="lazy" width="300" height="300" alt=""></div></div>
+<div class="soltas" aria-hidden="true">
+  <div class="solta"><img src="/img/ramo-solta-vidro-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-vidro-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-vidro-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta canto"><img src="/img/ramo-solta-vidro-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-vidro-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-vidro-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-vidro-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-vidro-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-vidro-1.webp" loading="lazy" width="300" height="300" alt=""></div></div>
+<div class="soltas" aria-hidden="true">
+  <div class="solta"><img src="/img/ramo-solta-madeira-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-madeira-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-madeira-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta canto"><img src="/img/ramo-solta-madeira-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-madeira-2.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta baixo"><img src="/img/ramo-solta-madeira-1.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-madeira-3.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-madeira-0.webp" loading="lazy" width="300" height="300" alt=""></div>
+  <div class="solta"><img src="/img/ramo-solta-madeira-1.webp" loading="lazy" width="300" height="300" alt=""></div></div>
+<div class="ficha" aria-live="polite">
+  <div><h3>Metalwork and steel frames</h3><p>The beam drops in and the bolts go through. Anyone who builds steel will recognize it.</p><a class="bt" href="/en/demos/metal/">See it up close</a></div>
+  <div><h3>Gates and locks</h3><p>The slats slide into the frame, the key goes in and the handle turns down.</p><a class="bt" href="/en/demos/portao/">See it up close</a></div>
+  <div><h3>Cabinetmaking</h3><p>The doors open, the light comes on and the drawer slides out. You can see everything inside.</p><a class="bt" href="/en/demos/moveis/">See it up close</a></div>
+  <div><h3>Glasswork</h3><p>The door slides, the niche lights up and the shower turns on.</p><a class="bt" href="/en/demos/vidro/">See it up close</a></div>
+  <div><h3>Stairs and carpentry</h3><p>The steps swing into place, the handrail follows and light climbs from below.</p><a class="bt" href="/en/demos/madeira/">See it up close</a></div></div>
+<div class="itens" aria-hidden="true">
+  <ul><li>Bolt<img src="/img/ramo-solta-metal-0.webp" loading="lazy" width="300" height="300" alt=""></li><li>Nut<img src="/img/ramo-solta-metal-1.webp" loading="lazy" width="300" height="300" alt=""></li><li>Washer<img src="/img/ramo-solta-metal-2.webp" loading="lazy" width="300" height="300" alt=""></li></ul>
+  <ul><li>Key<img src="/img/ramo-solta-portao-0.webp" loading="lazy" width="300" height="300" alt=""></li><li>Stainless screw<img src="/img/ramo-solta-portao-1.webp" loading="lazy" width="300" height="300" alt=""></li><li>Hinge<img src="/img/ramo-solta-portao-2.webp" loading="lazy" width="300" height="300" alt=""></li></ul>
+  <ul><li>Brass handle<img src="/img/ramo-solta-moveis-0.webp" loading="lazy" width="300" height="300" alt=""></li><li>Dowel<img src="/img/ramo-solta-moveis-1.webp" loading="lazy" width="300" height="300" alt=""></li><li>Walnut sample<img src="/img/ramo-solta-moveis-2.webp" loading="lazy" width="300" height="300" alt=""></li></ul>
+  <ul><li>Water drop<img src="/img/ramo-solta-vidro-0.webp" loading="lazy" width="300" height="300" alt=""></li><li>Tempered shard<img src="/img/ramo-solta-vidro-1.webp" loading="lazy" width="300" height="300" alt=""></li><li>Stainless ball joint<img src="/img/ramo-solta-vidro-2.webp" loading="lazy" width="300" height="300" alt=""></li></ul>
+  <ul><li>Plane shaving<img src="/img/ramo-solta-madeira-0.webp" loading="lazy" width="300" height="300" alt=""></li><li>Dowel<img src="/img/ramo-solta-madeira-1.webp" loading="lazy" width="300" height="300" alt=""></li><li>Oak sample<img src="/img/ramo-solta-madeira-2.webp" loading="lazy" width="300" height="300" alt=""></li></ul></div>
+<div class="passos"><button type="button" data-anda="-1" aria-label="Previous trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="conta">1 of 5</span><button type="button" data-anda="1" aria-label="Next trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section></div>
+    </div>
+
+    <section class="bloco" id="experiencia">
+      <h2>Problems I’ve solved on the job</h2>
+      <ul class="cenas">
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-caixa">The checkout kept selling and the stock never knew.</button></h3>
+          <p class="pe">Favo Supermarket<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-caixa" aria-labelledby="cena-caixa-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-caixa.webp" width="1280" height="800" loading="lazy" alt="Supermarket checkout with a no connection to the server warning on the screen, in Portuguese"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Favo Supermarket</p>
+            <h3 id="cena-caixa-t">The checkout kept selling and the stock never knew.</h3>
+            <p>One of the checkouts stopped updating the stock and issuing receipts. It stayed like that for about 10 days, and support couldn’t find the cause.</p>
+            <p>With a connection test (ping) and remote access, I saw it wasn’t reaching the server. I took the diagnosis to the vendor, who reconfigured the database.</p>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-cafe">Nobody goes to the store looking for a thermos.</button></h3>
+          <p class="pe">Supermercado Favo<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-cafe" aria-labelledby="cena-cafe-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-cafe.webp" width="1280" height="800" loading="lazy" alt="Store shelf with thermos bottles between coffee packs, capsules and paper filters"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Supermercado Favo</p>
+            <h3 id="cena-cafe-t">Nobody goes to the store looking for a thermos.</h3>
+            <p>Ours started selling when it ended up next to the coffee, at eye level. I put it all together there: regular, strong and extra strong coffee, capsules, sachets, paper filters, cloth strainers.</p>
+            <p>People came for one pack and saw the rest. Then I taught the team to set up the other shelves with the same thinking.</p>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-equipe">I stayed beside each new cashier until they could run it alone.</button></h3>
+          <p class="pe">Real Mais Supermarket<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-equipe" aria-labelledby="cena-equipe-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-equipe.webp" width="1280" height="800" loading="lazy" alt="Supermarket front with four checkouts and a clipboard with the staff schedule"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Real Mais Supermarket</p>
+            <h3 id="cena-equipe-t">I stayed beside each new cashier until they could run it alone.</h3>
+            <p>There were about 5 of them, with 1 to 2 weeks of support each. I taught the system and also what to do when a customer shows up angry.</p>
+            <p>As a checkout supervisor, I looked after 4 checkouts. One of the cashiers I trained became a supervisor after I left.</p>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-suporte">Printer stuck, network down: I went to look.</button></h3>
+          <p class="pe">Real Mais Supermarket<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-suporte" aria-labelledby="cena-suporte-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-suporte.webp" width="1280" height="800" loading="lazy" alt="Workbench with a laptop testing the connection, an open receipt printer and a network cable"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Real Mais Supermarket</p>
+            <h3 id="cena-suporte-t">Printer stuck, network down: I went to look.</h3>
+            <p>Frozen systems came to me too. Power supplies and simple parts I replaced myself.</p>
+            <p>When the problem was bigger, I called in specialized support.</p>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-bling">Hundreds of products, from spreadsheet to Bling.</button></h3>
+          <p class="pe">Freelance job for an auto parts store<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-bling" aria-labelledby="cena-bling-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-bling.webp" width="1280" height="800" loading="lazy" alt="Monitor with the spreadsheet beside the product form, between boxes of auto parts"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Freelance job for an auto parts store</p>
+            <h3 id="cena-bling-t">Hundreds of products, from spreadsheet to Bling.</h3>
+            <p>Bling is the store’s management system. I registered the products from the client’s spreadsheet, including items that had never been registered.</p>
+            <p>When something failed, I read the documentation in English and fixed it.</p>
+          </div>
+        </div></dialog>
+      </li>
+      <li>
+        <article class="cartao claro">
+          <h3><button type="button" aria-haspopup="dialog" aria-controls="cena-poupatempo">25 to 40 people served a day, across 6 systems.</button></h3>
+          <p class="pe">Poupatempo, my current job<svg class="mais" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M4 12h16"/></svg></p>
+        </article>
+        <dialog class="balao claro" id="cena-poupatempo" aria-labelledby="cena-poupatempo-t"><div class="dentro">
+          <button type="button" class="fecha" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+          <figure><img src="/img/cena-poupatempo.webp" width="1280" height="800" loading="lazy" alt="Service desk 05 with a pile of documents, a stamp and the screen calling ticket A027"><figcaption>3D scene</figcaption></figure>
+          <div class="texto">
+            <p class="onde">Poupatempo, my current job</p>
+            <h3 id="cena-poupatempo-t">25 to 40 people served a day, across 6 systems.</h3>
+            <p>I help people who come to get an ID, renew a driver’s license or transfer a vehicle. I check the documents, find the detail that doesn’t match and explain what is missing.</p>
+            <p>All 6 systems belong to the São Paulo state government.</p>
+          </div>
+        </div></dialog>
+      </li>
+      </ul>
     </section>
 
-    <section class="como" id="como">
-      <h2>From first chat to live website</h2>
-      <ol>
-        <li><h3>We talk</h3><p>You tell me what you do, where you work and who usually hires you.</p></li>
-        <li><h3>You send the photos</h3><p>Phone photos are fine. I pick the best ones and sort them by service.</p></li>
-        <li><h3>I build it and show you</h3><p>You ask for changes. It only goes live with your ok.</p></li>
-        <li><h3>The website is yours</h3><p>The domain and the Google profile stay in your name.</p></li>
-      </ol>
-    </section>
-
-    <section class="fala">
-      <h2>Up close, your work sells itself.</h2>
-      <p>The website is there to bring clients that close. They see the job, understand what you do and ask for a quote without having to guess.</p>
-      <img src="/img/galpao-0-6-1600.webp" srcset="/img/galpao-0-6-800.webp 800w, /img/galpao-0-6-1600.webp 1600w" sizes="94vw" width="1600" height="900" loading="lazy" alt="Close-up of the 3D steel building: beam welded to a plate and bolted to the column">
-    </section>
-
-    <section class="caso" id="sudeste">
-      <div class="texto">
-        <h2>Sudeste Montagens, from Pradópolis, Brazil</h2>
-        <p>Before designing, I listened to the owners and looked at 10 competitors.</p>
-        <p>Jobs are sorted by service. If you need stairs, you see photos of stairs.</p>
-        <a class="abrir" href="https://sudeste-site.gabrielneto-prod.workers.dev/">Open the Sudeste website</a>
-        <p class="nota">Test version of the company website, a study project. Built with Claude Code and led by me.</p>
-      </div>
-      <div class="telas">
-        <img src="/img/sudeste-topo.webp" width="1280" height="800" loading="lazy" alt="Sudeste home page, in Portuguese: steel structure and a button to ask for a quote on WhatsApp">
-        <img class="cel" src="/img/sudeste-servicos-cel.webp" width="780" height="532" loading="lazy" alt="Sudeste services on a phone, each with a photo and a link to ask for a quote">
-      </div>
-    </section>
-
-    <section class="chamada">
-      <h2>Send me a photo of a job you did.</h2>
-      <p>I will tell you how it would look on the website.</p>
-      <a class="abrir" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20am%20sending%20you%20a%20photo%20of%20a%20job%20I%20did.">Send it on WhatsApp</a>
-      <p class="outro">If you prefer, <a href="mailto:gabrielneto.prod@gmail.com?subject=I%20want%20a%20website">write me an email</a>.</p>
+    <section class="bloco estudos">
+      <h2>What I’m studying</h2>
+      <ul>
+        <li><b>CS50P, Harvard</b> <span>Python, in progress</span></li>
+        <li><b>CS50x, Harvard</b> <span>computer science, in progress</span></li>
+        <li><b>IT Management, UNIP</b> <span>starts in Feb. 2027</span></li>
+        <li><b>English B1</b> <span>reading C1</span></li>
+      </ul>
     </section>
   </main>
-  <footer>
-    <p>Gabriel Neto, Pradópolis, Brazil</p>
-    <p><a href="/en/career/">Career</a><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a><a href="https://github.com/gabriel-neto7">GitHub</a><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+
+  <footer class="fim" id="contato">
+    <h2>Let’s talk.</h2>
+    <p>I live in Pradópolis, Brazil. I can work remotely or in Ribeirão Preto.</p>
+    <div class="botoes">
+      <a class="bt principal" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20your%20portfolio%20and%20I%20would%20like%20to%20talk." target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <a class="bt" href="mailto:gabrielneto.prod@gmail.com">gabrielneto.prod@gmail.com</a>
+      <a class="bt" href="https://www.linkedin.com/in/gabrielneto7/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="bt" href="https://github.com/gabriel-neto7" target="_blank" rel="noopener">GitHub</a>
+      <a class="bt" href="/docs/Gabriel-Neto-Resume.pdf" download>Download résumé (PDF)</a>
+    </div>
+    <ul>
+      <li><a href="https://github.com/gabriel-neto7/portfolio" target="_blank" rel="noopener">Code of this site</a></li>
+      <li><a href="/en/cadence/privacy/">Cadence privacy</a></li>
+      <li><a href="/" hreflang="pt-BR" lang="pt-BR">Versão em português</a></li>
+    </ul>
   </footer>
 </body>
 </html>

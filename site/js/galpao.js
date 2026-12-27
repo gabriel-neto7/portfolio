@@ -197,7 +197,8 @@ function pintar() {
     img.style.opacity = o;
     img.style.visibility = o === 0 || zoom - i > 4.2 ? 'hidden' : 'visible';
   });
-  palavra.style.opacity = limitar(1 - zoom * 0.9, 0, 1);
+  if (palavra) palavra.style.opacity = limitar(1 - zoom * 0.9, 0, 1);
+  cena.parentElement.style.setProperty('--perto', limitar(zoom / 2, 0, 1)); // o fundo colorido clareia conforme chega perto
   ficha.classList.toggle('some', zoom > 0.25);
   detalhe.hidden = zoom < NIVEIS - 1.2;
 }

@@ -1,0 +1,116 @@
+/* Cartão das demonstrações: cinco peças em 3D numa bandeja. A própria peça é o seletor. */
+.ramos-fora { container-type: inline-size; }
+.ramos {
+  --p: clamp(420px, 52cqw, 700px);
+  position: relative; isolation: isolate; overflow: hidden;
+  height: clamp(700px, 64cqw, 880px); border-radius: 36px;
+  color: #FFF; background: var(--borda-ramo); transition: background-color .8s;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: grab;
+}
+.ramos.puxando { cursor: grabbing; }
+.ramos[data-ramo=metal] { --borda-ramo: #2C465D; --meio-ramo: #A9C2D6; --disco: #D9E6EF; }
+.ramos[data-ramo=portao] { --borda-ramo: #465126; --meio-ramo: #C3CB8E; --disco: #E6EAC4; }
+.ramos[data-ramo=moveis] { --borda-ramo: #571F30; --meio-ramo: #E3A3A0; --disco: #F6D6D0; }
+.ramos[data-ramo=vidro] { --borda-ramo: #0F5447; --meio-ramo: #74CDB9; --disco: #C2EDE2; }
+.ramos[data-ramo=madeira] { --borda-ramo: #2A2150; --meio-ramo: #A596D3; --disco: #DDD5F2; }
+.ramos .luz, .ramos .disco, .ramos .bandeja { position: absolute; left: 50%; pointer-events: none; }
+.ramos .luz { inset: 0; background: radial-gradient(ellipse 62% 74% at 50% 50%, var(--meio-ramo), transparent); }
+.ramos .fundo { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+.ramos .fundo.on { opacity: 1; }
+/* Cada fundo guarda a própria cor, para uma sumir enquanto a outra aparece. */
+.ramos .fundo:nth-child(1) { --meio-ramo: #A9C2D6; }
+.ramos .fundo:nth-child(2) { --meio-ramo: #C3CB8E; }
+.ramos .fundo:nth-child(3) { --meio-ramo: #E3A3A0; }
+.ramos .fundo:nth-child(4) { --meio-ramo: #74CDB9; }
+.ramos .fundo:nth-child(5) { --meio-ramo: #A596D3; }
+.ramos .disco { top: 50%; width: calc(var(--p) * .84); aspect-ratio: 1; translate: -50% -46%; border-radius: 50%; background: var(--disco); opacity: .55;
+  box-shadow: 0 0 0 calc(var(--p) * .085) #FFFFFF12, 0 0 0 calc(var(--p) * .19) #FFFFFF0D; }
+.ramos .bandeja { top: 60%; width: 84%; height: calc(var(--p) * .40); translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #3A3E42, #15181A 70%); box-shadow: inset 0 0 0 2px #FFFFFF2E, inset 0 -14px 30px #0008, 0 40px 60px -18px #0009; }
+
+.ramos .titulo { position: absolute; z-index: 40; left: 44px; top: 36px; font-size: clamp(1.4rem, 2.5cqw, 2.1rem); }
+.ramos .palavra {
+  position: absolute; left: 0; right: 0; top: 9%; text-align: center; white-space: nowrap;
+  font-size: min(20.5cqw, 285px); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; color: #FFFFFFEB;
+}
+.ramos .palavra i { display: inline-block; font-style: normal; translate: 0 55%; opacity: 0; transition: translate .35s, opacity .25s; }
+.ramos .palavra i:nth-child(1) { --i: 0; }
+.ramos .palavra i:nth-child(2) { --i: 1; }
+.ramos .palavra i:nth-child(3) { --i: 2; }
+.ramos .palavra i:nth-child(4) { --i: 3; }
+.ramos .palavra i:nth-child(5) { --i: 4; }
+.ramos .palavra i:nth-child(6) { --i: 5; }
+.ramos .palavra i:nth-child(7) { --i: 6; }
+.ramos .palavra i:nth-child(8) { --i: 7; }
+.ramos .palavra.on i { translate: 0 0; opacity: 1; transition: translate .8s cubic-bezier(.2, .9, .25, 1) calc(.18s + var(--i) * .045s), opacity .4s calc(.18s + var(--i) * .045s); }
+
+.ramos .peca { position: absolute; left: 50%; top: 53%; width: var(--p); height: var(--p); margin: calc(var(--p) / -2); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; will-change: transform; }
+.ramos .peca.on { cursor: inherit; }
+.ramos .peca canvas, .ramos .peca img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ramos .peca img { opacity: 0; transition: opacity .25s; }
+.ramos .peca.parada img { opacity: 1; }
+/* Movimento que continua depois que a peça para: água do chuveiro, luz da escada. Cobre só o pedaço que muda. */
+.ramos .peca .vivo { inset: auto; opacity: 0; }
+.ramos .peca.parada .vivo.pronto { opacity: 1; }
+.ramos .peca::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, #000A, transparent); }
+.ramos .peca span { position: absolute; left: 50%; top: 95%; translate: -50% 0; font-size: 2.5rem; font-weight: 800; letter-spacing: -.02em; opacity: 0; transition: opacity .3s; }
+.ramos .peca.lado span { opacity: 1; }
+.ramos .peca:focus-visible { outline: 5px solid #FFF; outline-offset: -4%; border-radius: 24px; }
+
+/* Peças soltas: cada uma tem um lugar, um tamanho e uma distância. As de perto ficam maiores e desfocadas. */
+.ramos .soltas { position: absolute; inset: 0; pointer-events: none; }
+.ramos .solta { position: absolute; left: calc(50% + var(--x) * 1cqw); top: calc(50% + var(--y) * 1%); width: calc(var(--s) * 1cqw); aspect-ratio: 1; margin: calc(var(--s) * -.5cqw);
+  translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px); }
+.ramos .solta:nth-child(1) { --x: -41; --y: -30; --s: 13; --d: 70; --b: 3.2; --r: -80; --n: 0; z-index: 30; }
+.ramos .solta:nth-child(2) { --x: -25; --y: -39; --s: 6; --d: 26; --b: 0.8; --r: 60; --n: 1; z-index: 4; }
+.ramos .solta:nth-child(3) { --x: 27; --y: -41; --s: 7; --d: 34; --b: 0.4; --r: -50; --n: 2; z-index: 30; }
+.ramos .solta:nth-child(4) { --x: 42; --y: -26; --s: 10.5; --d: 60; --b: 1.6; --r: 70; --n: 3; z-index: 30; }
+.ramos .solta:nth-child(5) { --x: -17; --y: 39; --s: 6.5; --d: 46; --b: 0; --r: 90; --n: 4; z-index: 30; }
+.ramos .solta:nth-child(6) { --x: 20; --y: 41; --s: 8.5; --d: 64; --b: 0.6; --r: -70; --n: 5; z-index: 30; }
+.ramos .solta:nth-child(7) { --x: -34; --y: 13; --s: 4.2; --d: 14; --b: 1.6; --r: 40; --n: 6; z-index: 4; }
+.ramos .solta:nth-child(8) { --x: 35; --y: 10; --s: 4; --d: 12; --b: 1.8; --r: -40; --n: 7; z-index: 4; }
+.ramos .solta:nth-child(9) { --x: 8; --y: -33; --s: 3.8; --d: 10; --b: 1.4; --r: 30; --n: 8; z-index: 4; }
+.ramos .solta img { display: block; width: 100%; filter: blur(calc(var(--b) * 1px)) drop-shadow(0 10px 12px #0005); rotate: calc(var(--r) * 1deg);
+  opacity: 0; translate: calc(var(--x) * -.55cqw) calc(var(--y) * -.3cqw); scale: .3; transition: opacity .3s, translate .45s ease-in, scale .45s ease-in, rotate .45s; }
+.ramos .on > .solta img { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; transition: opacity .35s .3s, translate 1s cubic-bezier(.15, .9, .3, 1) .3s, scale 1s cubic-bezier(.15, .9, .3, 1) .3s, rotate 1.2s cubic-bezier(.15, .9, .3, 1) .3s; }
+.ramos .on > .solta { animation: boiar calc(5s + var(--n) * .8s) ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
+.ramos.longe .solta { animation-play-state: paused; }
+@keyframes boiar { from { transform: translateY(-9px) rotate(-5deg); } to { transform: translateY(9px) rotate(6deg); } }
+
+.ramos .ficha { position: absolute; z-index: 40; left: 44px; bottom: 40px; width: min(25cqw, 330px); }
+.ramos .ficha > div { opacity: 0; visibility: hidden; position: absolute; left: 0; right: 0; bottom: 0; transition: opacity .25s, visibility .25s; }
+.ramos .ficha > .on { opacity: 1; visibility: visible; transition-delay: .35s; }
+.ramos .ficha h3 { font-size: clamp(1.5rem, 2.6cqw, 2.2rem); }
+.ramos .ficha p { margin-top: .6rem; line-height: 1.4; }
+.ramos .ficha a { margin-top: 1.2rem; background: #FFF; border-color: #FFF; color: #1D2023; }
+.ramos .itens { position: absolute; z-index: 40; right: 44px; bottom: 104px; }
+.ramos .itens ul { opacity: 0; visibility: hidden; position: absolute; right: 0; bottom: 0; display: grid; gap: .3rem; width: max-content; transition: opacity .25s, visibility .25s; }
+.ramos .itens ul.on { opacity: 1; visibility: visible; transition-delay: .35s; }
+.ramos .itens li { display: flex; align-items: center; justify-content: flex-end; gap: .7rem; font-size: 1rem; font-weight: 650; }
+.ramos .itens img { width: 44px; }
+.ramos .passos { position: absolute; z-index: 40; right: 44px; bottom: 40px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ramos .passos button { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid; border-radius: 50%; background: none; cursor: pointer; }
+.ramos .passos button:hover { background: #FFF; color: #1D2023; }
+.ramos .passos svg { width: 20px; }
+.ramos :is(a, .passos button):focus-visible { outline-color: #FFF; }
+
+@container (max-width: 760px) {
+  .ramos { --p: min(94cqw, 440px); height: 780px; border-radius: 26px; }
+  .ramos .titulo { left: 20px; right: 20px; top: 20px; font-size: 1.5rem; }
+  .ramos .palavra { top: 72px; font-size: 23cqw; }
+  .ramos .palavra.longa { font-size: 20.5cqw; top: 80px; }
+  .ramos .peca { top: 325px; }
+  .ramos .peca span { top: auto; bottom: 94%; font-size: 2.1rem; }
+  .ramos .solta.baixo, .ramos .solta.canto { display: none; }
+  .ramos .disco { top: 325px; }
+  .ramos .bandeja { top: 385px; width: 112%; }
+  .ramos .luz { background: radial-gradient(ellipse 90% 52% at 50% 42%, var(--meio-ramo), transparent); }
+  .ramos .solta { top: calc(325px + var(--y) * 5.6px); width: calc(var(--s) * 1.9cqw); margin: calc(var(--s) * -.95cqw); left: calc(50% + var(--x) * .98cqw); }
+  .ramos .itens { display: none; }
+  .ramos .ficha { left: 20px; right: 20px; width: auto; bottom: 86px; }
+  .ramos .ficha a { display: flex; }
+  .ramos .passos { left: 20px; right: 20px; bottom: 20px; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ramos, .ramos * { transition: none !important; animation: none !important; }
+}

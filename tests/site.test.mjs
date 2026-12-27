@@ -1,21 +1,48 @@
-// Testes das páginas de carreira (português) e de sua versão em inglês, e do que vale para o site todo.
+// Testes da entrada (/), da página do metal, da carreira antiga (que hoje só redireciona) e do que vale para o site todo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { ler, SITE } from './util.mjs';
 
-const venda = ler('site/index.html');
+const entrada = ler('site/index.html');
+const entradaEn = ler('site/en/index.html');
+const venda = ler('site/demos/metal/index.html');
 const pt = ler('site/carreira/index.html');
-const vendaEn = ler('site/en/index.html');
+const vendaEn = ler('site/en/demos/metal/index.html');
 const en = ler('site/en/career/index.html');
 const carreira = { pt, en };
-const paginas = { 'index.html': venda, 'carreira/index.html': pt, 'en/index.html': vendaEn, 'en/career/index.html': en };
+const paginas = { 'index.html': entrada, 'en/index.html': entradaEn, 'demos/metal/index.html': venda, 'carreira/index.html': pt, 'en/demos/metal/index.html': vendaEn, 'en/career/index.html': en };
+
+// Páginas dos outros ofícios: entram em todas as regras gerais abaixo.
+const OFICIOS = ['moveis', 'vidro', 'portao', 'madeira'];
+for (const o of OFICIOS) for (const p of [`demos/${o}/index.html`, `en/demos/${o}/index.html`]) paginas[p] = ler(`site/${p}`);
+
+test('cada ofício tem página própria nas duas línguas, avisa que é demonstração e não usa a obra da Sudeste', () => {
+  const base = 'https://portfolio.gabrielneto-prod.workers.dev';
+  for (const o of OFICIOS) {
+    const [a, b] = [paginas[`demos/${o}/index.html`], paginas[`en/demos/${o}/index.html`]];
+    assert.match(a, /<html lang="pt-BR">/);
+    assert.match(b, /<html lang="en">/);
+    for (const [h, url] of [[a, `/demos/${o}/`], [b, `/en/demos/${o}/`]]) {
+      assert.ok(h.includes(`<link rel="canonical" href="${base}${url}">`) && h.includes(`hreflang="pt-BR" href="${base}/demos/${o}/"`) && h.includes(`hreflang="en" href="${base}/en/demos/${o}/"`), url);
+      assert.ok(ler('site/sitemap.xml').includes(`<loc>${base}${url}</loc>`), url);
+      assert.ok(h.includes(`${base}/capa-${o}.jpg`) && existsSync(join(SITE, `capa-${o}.jpg`)), url);
+      assert.doesNotMatch(h, /sudeste/i, url);
+    }
+    assert.match(a, /Não é\s+obra de cliente/, o);
+    assert.match(b, /Not a client job/, o);
+    assert.match(a, /<a class="marca" href="\/"/, o);
+    assert.ok(entrada.includes(`href="/demos/${o}/"`) && entradaEn.includes(`href="/en/demos/${o}/"`), o);
+    for (const re of [/<section/g, /<h2/g, /<li/g, /<p[ >]/g, /<a /g, /<button/g, /<img/g]) assert.equal((a.match(re) || []).length, (b.match(re) || []).length, `${o} ${re}`);
+    for (let q = 0; q < 48; q++) assert.ok(existsSync(join(SITE, 'img', `grande-${o}-${String(q).padStart(2, '0')}.webp`)), `${o} ${q}`);
+  }
+});
 
 test('cada página declara a língua certa; carreira e inglês apontam uma para a outra', () => {
-  for (const h of [venda, pt]) assert.match(h, /<html lang="pt-BR">/);
-  for (const h of [vendaEn, en]) assert.match(h, /<html lang="en">/);
-  for (const h of [venda, vendaEn]) {
+  for (const h of [entrada, venda, pt]) assert.match(h, /<html lang="pt-BR">/);
+  for (const h of [entradaEn, vendaEn, en]) assert.match(h, /<html lang="en">/);
+  for (const h of [entrada, entradaEn]) {
     assert.match(h, /hreflang="pt-BR" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/"/);
     assert.match(h, /hreflang="en" href="https:\/\/portfolio\.gabrielneto-prod\.workers\.dev\/en\/"/);
   }
@@ -27,12 +54,17 @@ test('cada página declara a língua certa; carreira e inglês apontam uma para 
   assert.match(en, /<a [^>]*href="\/carreira\/"/);
   // Mesma estrutura nas duas línguas: mudou uma, muda a outra.
   const conta = (h, re) => (h.match(re) || []).length;
-  for (const [a, b] of [[venda, vendaEn], [pt, en]]) for (const re of [/<section/g, /<h2/g, /<h3/g, /<li/g, /<p[ >]/g, /<a /g, /<button/g, /<img/g]) assert.equal(conta(a, re), conta(b, re), String(re));
+  for (const [a, b] of [[entrada, entradaEn], [venda, vendaEn], [pt, en]]) for (const re of [/<section/g, /<h2/g, /<h3/g, /<li/g, /<p[ >]/g, /<a /g, /<button/g, /<img/g]) assert.equal(conta(a, re), conta(b, re), String(re));
 });
 
-test('as duas portas se encontram: venda leva à carreira e carreira leva à venda', () => {
-  assert.match(venda, /<a href="\/carreira\/">Carreira<\/a>/);
-  assert.match(pt, /href="\/">Sites para empresas<\/a>/);
+test('as duas portas se encontram: a carreira é a entrada, leva ao metal, e o metal volta para ela', () => {
+  assert.match(entrada, /<a [^>]*href="\/demos\/metal\/"/);
+  assert.match(entradaEn, /<a [^>]*href="\/en\/demos\/metal\/"/);
+  assert.match(venda, /<a class="marca" href="\/"/);
+  assert.match(vendaEn, /<a class="marca" href="\/en\/"/);
+  // Os endereços antigos da carreira não quebram: levam para a entrada.
+  assert.match(ler('site/_redirects'), /^\/carreira\/ \/ 301$/m);
+  assert.match(ler('site/_redirects'), /^\/en\/career\/ \/en\/ 301$/m);
 });
 
 test('um único h1 e link de pular para o conteúdo', () => {
@@ -41,7 +73,9 @@ test('um único h1 e link de pular para o conteúdo', () => {
     assert.match(h, /class="pular" href="#conteudo"/, n);
   }
   const titulo = (h) => h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ \./g, '.').trim();
-  assert.equal(titulo(venda), 'Site pra quem trabalha com as mãos.');
+  assert.equal(titulo(entrada), 'Gabriel Neto');
+  assert.match(entrada, /Tiro site do papel, dou suporte e sei vender\./);
+  assert.equal(titulo(venda), 'Sua obra não cabe numa foto de WhatsApp.');
   assert.equal(titulo(pt), 'Tiro site do papel, dou suporte e sei vender.');
 });
 
@@ -69,11 +103,11 @@ test('todo arquivo e toda página citados existem na pasta publicada', () => {
   assert.ok(existsSync(join(SITE, '404.html')));
 });
 
-test('imagens com tamanho declarado e texto alternativo (vazio só na logo com nome ao lado e nas fotos do zoom)', () => {
+test('imagens com tamanho declarado e texto alternativo (vazio só na logo com nome ao lado, nas fotos do zoom e nas peças do carrossel, que têm o nome no botão)', () => {
   for (const [n, h] of Object.entries(paginas)) {
     for (const img of h.match(/<img\b[^>]*>/g) || []) {
       assert.match(img, /width="\d+" height="\d+"/, n);
-      if (/class="perto"/.test(img) || (/career|carreira/.test(n) && /marca\.svg/.test(img))) assert.match(img, /\salt=""/);
+      if (/class="perto"/.test(img) || /marca\.svg/.test(img) || /src="\/img\/ramo-/.test(img)) assert.match(img, /\salt=""/);
       else assert.match(img, /\salt="[^"]{20,}"/, `${n}: ${img}`);
     }
   }
@@ -99,20 +133,22 @@ test('contadores que mudam sozinhos não são anunciados sem parar pelo leitor d
 });
 
 test('diz que o site da Sudeste foi feito com Claude Code, em todas as páginas que o mostram', () => {
+  assert.match(entrada, /feito com Claude Code e conduzido por mim/);
   assert.match(venda, /Feito com Claude Code e conduzido por mim/);
   assert.match(pt, /feito com Claude Code e conduzido por mim/);
-  for (const h of [vendaEn, en]) assert.match(h, /Built with Claude Code and led by me/);
+  for (const h of [entradaEn, vendaEn, en]) assert.match(h, /Built with Claude Code and led by me/);
 });
 
 test('o currículo baixa de verdade: link com download e PDF na pasta publicada', () => {
-  for (const h of Object.values(carreira)) assert.equal((h.match(/href="(?:\.\.|)\/docs\/Curriculo-Gabriel-Neto\.pdf" download/g) || []).length, 2);
-  assert.equal(readFileSync(join(SITE, 'docs', 'Curriculo-Gabriel-Neto.pdf')).toString('ascii', 0, 5), '%PDF-');
+  for (const h of [entrada, ...Object.values(carreira)]) assert.equal((h.match(/href="(?:\.\.|)\/docs\/Curriculo-Gabriel-Neto\.pdf" download/g) || []).length, 2);
+  assert.equal((entradaEn.match(/href="\/docs\/Gabriel-Neto-Resume\.pdf" download/g) || []).length, 2);
+  for (const f of ['Curriculo-Gabriel-Neto.pdf', 'Gabriel-Neto-Resume.pdf']) assert.equal(readFileSync(join(SITE, 'docs', f)).toString('ascii', 0, 5), '%PDF-');
 });
 
 test('a logo está no topo de cada página e na aba, e os SVGs são só desenho', () => {
-  for (const [n, h] of Object.entries(paginas)) assert.match(h, /<img src="(?:\.\.|)\/marca\.svg" width="64" height="64"/, n);
+  for (const [n, h] of Object.entries(paginas)) assert.match(h, /<img src="(?:\.\.|)\/marca\.svg" width="(64|52)" height="\1"/, n);
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
-  for (const p of ['index.html', 'carreira/index.html', 'en/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
+  for (const p of ['index.html', 'carreira/index.html', 'en/index.html', 'demos/metal/index.html', 'en/demos/metal/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
     assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-dragoes\.svg"/, p);
   }
   for (const arquivo of ['site/marca.svg', 'site/icone-dragoes.svg']) {
