@@ -5,14 +5,19 @@ Site pessoal em português e inglês. Estático, sem framework, publicado no Clo
 | Pasta ou arquivo | O que é |
 |---|---|
 | `site/` | O site. **Só esta pasta vai para o ar.** |
-| `site/index.html`, `site/en/index.html` | Página em português e em inglês. |
+| `site/index.html`, `site/en/index.html` | Entrada, em português e em inglês. |
+| `site/demos/`, `site/en/demos/` | Uma página de demonstração por ofício, com o projeto em 3D. |
+| `site/js/entrada.js`, `site/js/ramos.js` | Cartões que abrem como balão e carrossel das demonstrações. |
+| `site/carreira/`, `site/en/career/` | Página antiga: hoje os endereços redirecionam para a entrada. |
 | `site/cadence/`, `site/en/cadence/` | App Cadence: página do app e política de privacidade, em português e inglês. O login do Google do app aponta para estes endereços: não mudar. |
 | `site/js/caixa.js` | Cena do caixa que parou de falar com o servidor: 4 passos, pela rolagem ou por clique. |
-| `site/docs/` | Currículo em PDF (sem telefone). |
+| `site/docs/` | Currículo em PDF, em português e em inglês. |
 | `site/css/style.css` | Cores, tipografia e layout. |
 | `site/_headers` | Cabeçalhos de segurança (o Cloudflare lê e não publica o arquivo). |
 | `tests/` | Testes funcionais e de segurança (`node --test`, sem dependências). |
 | `tools/checar_cves.mjs` | Portão de CVEs: bloqueia a publicação se alguma peça tiver vulnerabilidade conhecida (OSV + CISA KEV). |
+| `tools/testar-entrada.mjs`, `tools/testar-ramos.mjs`, `tools/testar-oficios.mjs` | Testes no Chrome de verdade. O `npm test` roda os três quando há Chrome no computador. |
+| `tools/oficina.py`, `tools/pecas.py`, `tools/grandes.py`, `tools/cena_*.py` | Peças e cenas em 3D, feitas no Blender. |
 | `SEGURANCA.md` | Regra permanente de segurança e registro de achados. |
 
 ## Comandos

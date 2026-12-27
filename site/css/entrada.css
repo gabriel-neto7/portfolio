@@ -1,0 +1,111 @@
+/* Página de entrada: abertura, projetos, experiência, estudos e contato. As cores e os tamanhos vêm do base.css. */
+.barra nav { display: flex; align-items: center; gap: clamp(1rem, 2.1vw, 1.9rem); }
+.botoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.bloco { max-width: 1528px; margin: 0 auto; padding: var(--vao) var(--margem) 0; scroll-margin-top: -1rem; }
+.bloco > h2 { max-width: 16em; margin-bottom: clamp(1.6rem, 3vw, 2.6rem); }
+
+/* Abertura */
+.abre { display: grid; grid-template-columns: 7fr 6fr; align-items: end; max-width: 1528px; min-height: min(100svh - 76px, 860px); margin: 0 auto; padding: 0 var(--margem); overflow: clip; }
+.quem { position: relative; z-index: 1; padding: 2.5rem 0 clamp(2.5rem, 5vw, 4.5rem); }
+.abre h1 { width: min-content; margin-left: -.04em; font-size: var(--t-nome); line-height: .88; letter-spacing: -.05em; }
+.frase { margin-top: 1.7rem; font-size: var(--t-cartao); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.hoje { max-width: 34em; margin: .9rem 0 1.6rem; }
+/* O ombro direito termina reto na borda do desenho: por isso o arco tem a mesma largura dele. */
+.retrato { position: relative; justify-self: end; width: min(100%, 580px, (100svh - 96px) * .684); }
+.retrato::before { content: ""; position: absolute; inset: 11% 0 0; border-radius: 999px 999px 0 0; background: #C2440F; }
+.retrato img { position: relative; width: 100%; }
+
+/* Cartões fechados: só texto. O botão do título cobre o cartão inteiro. */
+.cartao, .balao { --papel: var(--claro); --tinta: var(--texto); background: var(--papel); color: var(--tinta); border-radius: 28px; }
+.azul { --papel: #17408B; --tinta: #FFF; }
+.roxo { --papel: #56298C; --tinta: #FFF; }
+.cartao { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(1.4rem, 2.2vw, 2rem); transition: translate .25s; }
+.cartao h3 button { padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; }
+.cartao h3 button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cartao h3 button:focus-visible { outline: none; }
+.cartao:has(:focus-visible) { outline: 3px solid var(--texto); outline-offset: 4px; }
+.cartao:hover { translate: 0 -5px; }
+.cartao.aberto { opacity: 0; transition: none; }
+.pe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.6rem; font-size: var(--t-apoio); font-weight: 650; }
+.mais { flex: none; width: 46px; padding: 12px; border: 2px solid; border-radius: 50%; }
+.mais, .fecha svg { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.cartao:hover .mais { background: var(--tinta); border-color: var(--tinta); stroke: var(--papel); }
+
+.projetos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.projetos .cartao { min-height: clamp(380px, 32vw, 480px); padding: clamp(1.5rem, 2.8vw, 2.6rem); }
+.projetos .cartao h3 { font-size: var(--t-secao); }
+.projetos .cartao h3 + p { max-width: 20em; margin-top: auto; padding-top: 2.5rem; font-size: var(--t-cartao); font-weight: 600; line-height: 1.22; letter-spacing: -.015em; }
+/* Nome em cima, frase e prova embaixo: o espaço vazio fica no meio, de propósito. */
+.projetos .cartao .pe { margin-top: 0; padding-top: 1.2rem; font-size: var(--t-texto); }
+.cenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.cenas .cartao { min-height: 270px; }
+.cenas .cartao h3 { line-height: 1.08; }
+
+/* Balão */
+.balao { width: min(880px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; box-shadow: 0 40px 90px -20px #0009; }
+.balao::backdrop { background: #1D212480; backdrop-filter: blur(10px); }
+.balao .fecha { position: sticky; z-index: 2; top: 1rem; display: grid; place-items: center; width: 48px; height: 48px; margin: 1rem 1rem -64px auto; padding: 0; border: 0; border-radius: 50%; background: var(--texto); color: #FFF; }
+.fecha svg { width: 22px; }
+.fecha:hover { background: var(--acento); }
+.balao .fecha:focus-visible { outline: 3px solid #FFF; outline-offset: 0; box-shadow: 0 0 0 6px var(--texto); }
+.balao .bt:focus-visible { outline-color: var(--tinta); }
+.balao figure { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #CFCCC4; }
+.balao figure img { width: 100%; height: 100%; object-fit: cover; animation: camera 16s ease-out both; }
+@keyframes camera { from { transform: scale(1.01); } to { transform: scale(1.1) translate(-1.2%, -.8%); } }
+.balao figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .25rem .7rem; border-radius: 99px; background: #1D2124D9; color: #FFF; font-size: var(--t-apoio); font-weight: 600; }
+.texto { padding: clamp(1.3rem, 3vw, 2.2rem); }
+.texto > p { max-width: 38em; }
+.texto > p + p, .texto h3 + p { margin-top: .8rem; }
+.onde { font-size: var(--t-apoio); font-weight: 650; }
+.onde + h3 { margin-top: .35rem; line-height: 1.05; }
+.projetos .texto h3 { padding-right: 3.5rem; font-size: var(--t-secao); }
+.texto h4 { margin: 0 0 .7rem; font-size: var(--t-cartao); line-height: 1.1; letter-spacing: -.03em; }
+.decisoes { display: grid; gap: .8rem; margin-bottom: 2rem; }
+.balao .botoes { margin-top: 1.5rem; }
+:is(.azul, .roxo) .bt:hover { background: #FFF; border-color: #FFF; color: var(--papel); }
+.telas { display: flex; justify-content: center; gap: 1.2rem; margin: 0 clamp(1.3rem, 3vw, 2.2rem); overflow: hidden; border-radius: 18px; }
+/* Corta o rodapé da foto, onde um título aparecia pela metade. */
+.azul .telas img { aspect-ratio: 1280 / 665; object-fit: cover; object-position: top; }
+/* As telas do app são muito altas: mostra o começo delas. */
+.roxo .telas { height: 400px; padding: 1.8rem 1rem 0; background: #3E1B69; }
+.roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: 20px 20px 0 0; }
+
+/* Estudos */
+.estudos ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.estudos li { padding-top: .9rem; border-top: 3px solid; }
+.estudos b, .estudos span { display: block; }
+
+/* Contato */
+.fim { margin-top: var(--vao); padding: var(--vao) max(var(--margem), (100vw - 1528px) / 2 + var(--margem)) 2.2rem; background: var(--escuro); color: var(--sobre-escuro); }
+.fim h2 { font-size: var(--t-nome); letter-spacing: -.05em; line-height: .9; }
+.fim > p { margin: 1.8rem 0 1.4rem; }
+.fim .bt:not(.principal):hover { background: var(--sobre-escuro); border-color: var(--sobre-escuro); color: var(--escuro); }
+.fim :focus-visible { outline-color: var(--sobre-escuro); }
+.fim ul { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; margin-top: clamp(3rem, 6vw, 5rem); font-size: var(--t-apoio); }
+.fim li a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+
+@media (max-width: 1000px) { .cenas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .abre { --t-nome: 26vw; grid-template-columns: 1fr; min-height: 0; }
+  .quem { padding: 2rem 0 1.5rem; }
+  .abre .botoes .bt { width: 100%; }
+  .retrato { justify-self: center; width: min(100%, 420px); }
+  .projetos, .cenas { grid-template-columns: 1fr; }
+  .projetos .cartao { min-height: 340px; }
+  .cenas .cartao { min-height: 190px; }
+  .estudos ul { grid-template-columns: 1fr 1fr; }
+  .roxo .telas { height: 300px; }
+}
+/* Sem JavaScript os balões viram texto comum, logo abaixo de cada cartão. */
+@media (scripting: none) {
+  .balao { display: block; position: static; width: auto; max-height: none; margin-top: .75rem; box-shadow: none; }
+  .balao .fecha, .mais { display: none; }
+  .cartao { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartao, .balao figure img { transition: none; animation: none; }
+  .cartao:hover { translate: none; }
+}
+
+/* rolagem do balão discreta, na cor do texto dele */
+dialog { scrollbar-width: thin; scrollbar-color: currentColor transparent; }

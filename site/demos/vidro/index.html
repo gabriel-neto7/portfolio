@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site para vidraçaria | Gabriel Neto</title>
+  <meta name="description" content="Site para vidraçaria: a porta de correr abrindo na tela, de dia e de noite, e o pedido de orçamento chegando escrito no seu WhatsApp.">
+  <link rel="canonical" href="https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/">
+  <link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/">
+  <link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/vidro/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/">
+  <meta property="og:title" content="Site para vidraçaria">
+  <meta property="og:description" content="Site para vidraçaria: a porta de correr abrindo na tela, de dia e de noite, e o pedido de orçamento chegando escrito no seu WhatsApp.">
+  <meta property="og:image" content="https://portfolio.gabrielneto-prod.workers.dev/capa-vidro.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/demos.css">
+  <link rel="stylesheet" href="/css/oficios.css">
+  <script type="module" src="/js/oficio.js"></script>
+  <script type="module" src="/js/pedido.js"></script>
+</head>
+<body class="vidro">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra">
+    <a class="marca" href="/" aria-label="Gabriel Neto, voltar ao início"><img src="/marca.svg" width="52" height="52" alt=""><svg class="casa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>Gabriel Neto</a>
+    <nav aria-label="Páginas">
+      <a class="some" href="#como">Passo a passo</a>
+      <a href="/en/demos/vidro/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+      <a class="bt principal" href="https://wa.me/5516997376869?text=Oi%2C%20Gabriel%21%20Vi%20a%20p%C3%A1gina%20da%20fachada%20de%20vidro%20e%20quero%20um%20site%20pra%20minha%20vidra%C3%A7aria.">Quero um site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="palco" aria-label="Fachada de vidro">
+      <div class="cena" tabindex="0" role="slider" aria-label="Sala com fachada de vidro em 3D. As setas para os lados giram, abrem a porta e acendem a luz." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Porta fechada, de dia" data-fechado="Porta fechada, de dia" data-aberto="Porta aberta, de noite, com a luz acesa">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/img/grande-vidro-47.webp">
+          <img src="/img/grande-vidro-00.webp" data-quadros="/img/grande-vidro-NN.webp" fetchpriority="high" width="1200" height="900" alt="Casa com fachada de vidro do chão ao teto, porta de correr de quatro folhas e sala mobiliada" draggable="false">
+        </picture>
+        <canvas width="1200" height="900" aria-hidden="true"></canvas>
+      </div>
+      <div class="ficha">
+        <h1>Vidro limpo some na foto.</h1>
+        <p>No site, a porta corre, a luz acende e o cliente entende o que você instala.</p>
+        <a class="bt principal" href="https://wa.me/5516997376869?text=Oi%2C%20Gabriel%21%20Vi%20a%20p%C3%A1gina%20da%20fachada%20de%20vidro%20e%20quero%20um%20site%20pra%20minha%20vidra%C3%A7aria.">Quero um site</a>
+      </div>
+      <p class="aviso">Casa de demonstração, feita em 3D. Não é obra de cliente.</p>
+      <p class="dica">Arraste pra girar e abrir.</p>
+      <button class="bt abre" type="button" data-abrir="Abrir a porta" data-fechar="Fechar a porta">Abrir a porta</button>
+    </section>
+
+    <section class="parte pedido">
+      <div>
+        <h2>O pedido já chega dizendo o vidro e a cidade.</h2>
+        <p>O cliente escolhe o serviço e a cidade, e o WhatsApp dele abre com a mensagem escrita. Toque pra ver como fica:</p>
+        <div class="opcoes" role="group" aria-label="Serviço">
+          <button type="button" data-servico="uma porta de correr" aria-pressed="true">Porta de correr</button>
+          <button type="button" data-servico="um box" aria-pressed="false">Box</button>
+          <button type="button" data-servico="um espelho" aria-pressed="false">Espelho</button>
+          <button type="button" data-servico="um guarda-corpo de vidro" aria-pressed="false">Guarda-corpo</button>
+        </div>
+        <div class="opcoes" role="group" aria-label="Cidade">
+          <button type="button" data-cidade="Guariba" aria-pressed="true">Guariba</button>
+          <button type="button" data-cidade="Jaboticabal" aria-pressed="false">Jaboticabal</button>
+          <button type="button" data-cidade="Ribeirão Preto" aria-pressed="false">Ribeirão Preto</button>
+        </div>
+      </div>
+      <div class="conversa">
+        <p class="quem">No seu WhatsApp</p>
+        <p class="balao" aria-live="polite">Oi! Vi o site de vocês e queria um orçamento de <b data-vai="servico">uma porta de correr</b> em <b data-vai="cidade">Guariba</b>.</p>
+      </div>
+    </section>
+
+    <section class="parte como" id="como">
+      <h2>Da conversa ao site no ar</h2>
+      <ol>
+        <li><h3>A gente conversa</h3><p>Você me conta o que faz, onde atende e quem costuma contratar.</p></li>
+        <li><h3>Você manda as fotos</h3><p>Pode ser do celular. Eu escolho as melhores e separo por serviço.</p></li>
+        <li><h3>Eu monto e te mostro</h3><p>Você pede ajuste. Só vai pro ar com o seu ok.</p></li>
+        <li><h3>O site é seu</h3><p>O endereço e o perfil no Google ficam no seu nome.</p></li>
+      </ol>
+    </section>
+
+    <section class="parte perto">
+      <h2>O puxador e o trilho também aparecem.</h2>
+      <p>Foto de frente pega o reflexo da rua e esconde a ferragem. De perto, dá pra ver o perfil fino, o puxador e a folha correndo atrás da outra.</p>
+      <img src="/img/grande-vidro-perto.webp" width="1280" height="640" loading="lazy" alt="Detalhe da fachada em 3D: porta de vidro aberta, puxador de inox e a sala iluminada">
+    </section>
+
+    <section class="parte chamada">
+      <h2>Me manda a foto de um serviço seu.</h2>
+      <p>Eu te digo como ela entraria no site.</p>
+      <a class="bt principal" href="https://wa.me/5516997376869?text=Oi%2C%20Gabriel%21%20Vou%20te%20mandar%20a%20foto%20de%20um%20servi%C3%A7o%20meu.">Mandar pelo WhatsApp</a>
+      <p>Se preferir, <a href="mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site">me escreve por e-mail</a>.</p>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Gabriel Neto, Pradópolis, SP</p>
+    <nav aria-label="Rodapé"><a href="/">Início</a><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a><a href="https://github.com/gabriel-neto7">GitHub</a><a href="/en/demos/vidro/" hreflang="en" lang="en">English</a></nav>
+  </footer>
+</body>
+</html>

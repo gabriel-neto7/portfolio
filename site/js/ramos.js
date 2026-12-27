@@ -44,7 +44,7 @@ function marcar(n) {
   caixa.dataset.ramo = pecas[n].dataset.ramo;
   for (const g of grupos) g.forEach((e, i) => e.classList.toggle('on', i === n));
   pecas.forEach((p, i) => { p.classList.toggle('on', i === n); p.setAttribute('aria-pressed', i === n); });
-  conta.textContent = `${n + 1} de ${N}`;
+  conta.textContent = `${n + 1} ${caixa.dataset.de} ${N}`;
   [n, resto(n + 1), resto(n - 1)].reduce((antes, i) => antes.then(() => carregar(i)), Promise.resolve());
 }
 

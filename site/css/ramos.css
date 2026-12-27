@@ -17,6 +17,12 @@
 .ramos .luz { inset: 0; background: radial-gradient(ellipse 62% 74% at 50% 50%, var(--meio-ramo), transparent); }
 .ramos .fundo { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
 .ramos .fundo.on { opacity: 1; }
+/* Cada fundo guarda a própria cor, para uma sumir enquanto a outra aparece. */
+.ramos .fundo:nth-child(1) { --meio-ramo: #A9C2D6; }
+.ramos .fundo:nth-child(2) { --meio-ramo: #C3CB8E; }
+.ramos .fundo:nth-child(3) { --meio-ramo: #E3A3A0; }
+.ramos .fundo:nth-child(4) { --meio-ramo: #74CDB9; }
+.ramos .fundo:nth-child(5) { --meio-ramo: #A596D3; }
 .ramos .disco { top: 50%; width: calc(var(--p) * .84); aspect-ratio: 1; translate: -50% -46%; border-radius: 50%; background: var(--disco); opacity: .55;
   box-shadow: 0 0 0 calc(var(--p) * .085) #FFFFFF12, 0 0 0 calc(var(--p) * .19) #FFFFFF0D; }
 .ramos .bandeja { top: 60%; width: 84%; height: calc(var(--p) * .40); translate: -50% -50%; border-radius: 50%;
@@ -28,6 +34,14 @@
   font-size: min(20.5cqw, 285px); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; color: #FFFFFFEB;
 }
 .ramos .palavra i { display: inline-block; font-style: normal; translate: 0 55%; opacity: 0; transition: translate .35s, opacity .25s; }
+.ramos .palavra i:nth-child(1) { --i: 0; }
+.ramos .palavra i:nth-child(2) { --i: 1; }
+.ramos .palavra i:nth-child(3) { --i: 2; }
+.ramos .palavra i:nth-child(4) { --i: 3; }
+.ramos .palavra i:nth-child(5) { --i: 4; }
+.ramos .palavra i:nth-child(6) { --i: 5; }
+.ramos .palavra i:nth-child(7) { --i: 6; }
+.ramos .palavra i:nth-child(8) { --i: 7; }
 .ramos .palavra.on i { translate: 0 0; opacity: 1; transition: translate .8s cubic-bezier(.2, .9, .25, 1) calc(.18s + var(--i) * .045s), opacity .4s calc(.18s + var(--i) * .045s); }
 
 .ramos .peca { position: absolute; left: 50%; top: 53%; width: var(--p); height: var(--p); margin: calc(var(--p) / -2); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; will-change: transform; }
@@ -47,6 +61,15 @@
 .ramos .soltas { position: absolute; inset: 0; pointer-events: none; }
 .ramos .solta { position: absolute; left: calc(50% + var(--x) * 1cqw); top: calc(50% + var(--y) * 1%); width: calc(var(--s) * 1cqw); aspect-ratio: 1; margin: calc(var(--s) * -.5cqw);
   translate: calc(var(--mx, 0) * var(--d) * 1px) calc(var(--my, 0) * var(--d) * 1px); }
+.ramos .solta:nth-child(1) { --x: -41; --y: -30; --s: 13; --d: 70; --b: 3.2; --r: -80; --n: 0; z-index: 30; }
+.ramos .solta:nth-child(2) { --x: -25; --y: -39; --s: 6; --d: 26; --b: 0.8; --r: 60; --n: 1; z-index: 4; }
+.ramos .solta:nth-child(3) { --x: 27; --y: -41; --s: 7; --d: 34; --b: 0.4; --r: -50; --n: 2; z-index: 30; }
+.ramos .solta:nth-child(4) { --x: 42; --y: -26; --s: 10.5; --d: 60; --b: 1.6; --r: 70; --n: 3; z-index: 30; }
+.ramos .solta:nth-child(5) { --x: -17; --y: 39; --s: 6.5; --d: 46; --b: 0; --r: 90; --n: 4; z-index: 30; }
+.ramos .solta:nth-child(6) { --x: 20; --y: 41; --s: 8.5; --d: 64; --b: 0.6; --r: -70; --n: 5; z-index: 30; }
+.ramos .solta:nth-child(7) { --x: -34; --y: 13; --s: 4.2; --d: 14; --b: 1.6; --r: 40; --n: 6; z-index: 4; }
+.ramos .solta:nth-child(8) { --x: 35; --y: 10; --s: 4; --d: 12; --b: 1.8; --r: -40; --n: 7; z-index: 4; }
+.ramos .solta:nth-child(9) { --x: 8; --y: -33; --s: 3.8; --d: 10; --b: 1.4; --r: 30; --n: 8; z-index: 4; }
 .ramos .solta img { display: block; width: 100%; filter: blur(calc(var(--b) * 1px)) drop-shadow(0 10px 12px #0005); rotate: calc(var(--r) * 1deg);
   opacity: 0; translate: calc(var(--x) * -.55cqw) calc(var(--y) * -.3cqw); scale: .3; transition: opacity .3s, translate .45s ease-in, scale .45s ease-in, rotate .45s; }
 .ramos .on > .solta img { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; transition: opacity .35s .3s, translate 1s cubic-bezier(.15, .9, .3, 1) .3s, scale 1s cubic-bezier(.15, .9, .3, 1) .3s, rotate 1.2s cubic-bezier(.15, .9, .3, 1) .3s; }

@@ -11,14 +11,54 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/"/>
   </url>
   <url>
-    <loc>https://portfolio.gabrielneto-prod.workers.dev/carreira/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/carreira/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/career/"/>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/demos/metal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/metal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/metal/"/>
   </url>
   <url>
-    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/career/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/carreira/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/career/"/>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/demos/metal/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/metal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/metal/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/demos/portao/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/portao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/portao/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/demos/portao/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/portao/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/portao/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/demos/moveis/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/moveis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/moveis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/vidro/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/demos/vidro/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/vidro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/vidro/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/demos/madeira/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/madeira/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/madeira/"/>
+  </url>
+  <url>
+    <loc>https://portfolio.gabrielneto-prod.workers.dev/en/demos/madeira/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/madeira/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/madeira/"/>
   </url>
   <url>
     <loc>https://portfolio.gabrielneto-prod.workers.dev/cadence/</loc>

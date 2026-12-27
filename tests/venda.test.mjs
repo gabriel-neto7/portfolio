@@ -1,4 +1,4 @@
-// Testes da página inicial, que vende: galpão que gira e aproxima até a solda, caso da Sudeste e pedido de orçamento.
+// Testes da página do metal, que vende (até 26/12/2026 ela era a inicial): galpão que gira e aproxima até a solda, caso da Sudeste e pedido de orçamento.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -6,17 +6,20 @@ import { join } from 'node:path';
 import { ler, SITE, infoWebp } from './util.mjs';
 
 const BASE = 'https://portfolio.gabrielneto-prod.workers.dev';
-const h = ler('site/index.html');
+const h = ler('site/demos/metal/index.html');
 const js = ler('site/js/galpao.js');
 
 test('aberta ao Google, com endereço oficial, sitemap e capa para quando o link for compartilhado', () => {
   assert.doesNotMatch(h, /noindex/);
-  assert.ok(h.includes(`<link rel="canonical" href="${BASE}/">`));
+  assert.ok(h.includes(`<link rel="canonical" href="${BASE}/demos/metal/">`));
+  assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}/demos/metal/</loc>`));
   assert.ok(ler('site/sitemap.xml').includes(`<loc>${BASE}/</loc>`));
-  assert.ok(h.includes(`<meta property="og:image" content="${BASE}/capa.jpg">`));
-  const capa = readFileSync(join(SITE, 'capa.jpg'));
-  assert.equal(capa.readUInt16BE(0), 0xffd8, 'é JPEG');
-  assert.ok(!capa.includes('Exif') && !capa.includes('ns.adobe.com'), 'sem metadados');
+  assert.ok(h.includes(`<meta property="og:image" content="${BASE}/capa-metal.jpg">`));
+  for (const f of ['capa.jpg', 'capa-metal.jpg']) {
+    const capa = readFileSync(join(SITE, f));
+    assert.equal(capa.readUInt16BE(0), 0xffd8, 'é JPEG');
+    assert.ok(!capa.includes('Exif') && !capa.includes('ns.adobe.com'), 'sem metadados');
+  }
 });
 
 test('um h1, link de pular, sem script ou estilo embutido, formulário ou recurso de fora', () => {
@@ -31,7 +34,7 @@ test('um h1, link de pular, sem script ou estilo embutido, formulário ou recurs
 });
 
 test('links só para destinos conhecidos e todo botão tem nome', () => {
-  const certos = ['#conteudo', '#sudeste', '#como', '/', '/carreira/', '/en/', 'https://www.linkedin.com/in/gabrielneto7/', 'https://github.com/gabriel-neto7', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
+  const certos = ['#conteudo', '#sudeste', '#como', '/', '/en/demos/metal/', 'https://www.linkedin.com/in/gabrielneto7/', 'https://github.com/gabriel-neto7', 'mailto:gabrielneto.prod@gmail.com?subject=Quero%20um%20site', 'https://sudeste-site.gabrielneto-prod.workers.dev/'];
   for (const m of h.matchAll(/<a\b[^>]*href="([^"]*)"/g)) assert.ok(certos.includes(m[1]) || /^https:\/\/wa\.me\/5516997376869\?text=[\w%.!~-]+$/.test(m[1]), `link inesperado: ${m[1]}`);
   for (const b of h.match(/<button[\s\S]*?<\/button>/g)) assert.ok(/aria-label="[^"]+"/.test(b) || b.replace(/<[^>]+>/g, '').trim(), `botão sem nome: ${b}`);
 });
@@ -66,14 +69,14 @@ test('a página rola livre por cima do galpão: o zoom só liga com clique, toqu
   assert.match(js, /if \(!ativa\) return;\s*\/\/ Já está todo afastado/);
   assert.match(js, /'Escape'/);
   assert.match(h, /data-sair hidden aria-label="[^"]+"/);
-  assert.match(ler('site/css/venda.css'), /\.cena \{ touch-action: pan-y;/);
+  assert.match(ler('site/css/metal.css'), /\.cena \{[^}]*touch-action: pan-y;/);
   assert.match(ler('site/_redirects'), /^\/sites\/ \/ 302$/m);
 });
 
 test('ordem da página: orçamento e passo a passo vêm logo depois do galpão', () => {
-  for (const p of [h, ler('site/en/index.html')]) {
-    assert.deepEqual([...p.matchAll(/<section class="([a-z]+)"/g)].map((m) => m[1]), ['palco', 'pedido', 'como', 'fala', 'caso', 'chamada']);
-    assert.match(p, /<\/nav>\s*<a class="lingua"/, 'o botão da língua fica fora do menu');
+  for (const p of [h, ler('site/en/demos/metal/index.html')]) {
+    assert.deepEqual([...p.matchAll(/<section class="(?:parte )?([a-z]+)"/g)].map((m) => m[1]), ['palco', 'pedido', 'como', 'fala', 'caso', 'chamada']);
+    assert.match(p, /<a href="[^"]+" hreflang="[^"]+" lang="[^"]+" aria-label="[^"]+">(EN|PT)<\/a>/, 'o botão da língua está na barra e tem nome');
   }
 });
 

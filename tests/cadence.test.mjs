@@ -51,7 +51,7 @@ test('links internos existem e os de fora só vão para destinos conhecidos', ()
   const deFora = /^(https:\/\/github\.com\/gabriel-neto7\/cadence|https:\/\/ailair\.akitaonrails\.com\/|https:\/\/myaccount\.google\.com\/connections|https:\/\/developers\.google\.com\/terms\/api-services-user-data-policy|mailto:gabrielneto\.prod@gmail\.com)$/;
   for (const { caminho, h } of todas) {
     for (const m of h.matchAll(/<a\b[^>]*href="([^"#][^"]*)"/g)) {
-      if (m[1].startsWith('/')) assert.ok(existsSync(join(SITE, m[1], 'index.html')), `${caminho}: ${m[1]}`);
+      if (m[1].startsWith('/')) assert.ok(existsSync(join(SITE, m[1].split('#')[0], 'index.html')), `${caminho}: ${m[1]}`);
       else assert.match(m[1], deFora, caminho);
     }
   }
@@ -68,7 +68,9 @@ test('o Google exige: página do app com link para a política, e política com 
   assert.match(en, /How to delete your data/);
 });
 
-test('a página de carreira mostra o Cadence e diz como foi feito, sem prometer além', () => {
+test('a entrada e a carreira antiga mostram o Cadence e dizem como foi feito, sem prometer além', () => {
+  assert.match(ler('site/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="\/cadence\/privacidade\/"/);
+  assert.match(ler('site/en/index.html'), /id="cadence"[\s\S]*built with Claude Code and led by me[\s\S]*href="\/en\/cadence\/privacy\/"/);
   assert.match(ler('site/carreira/index.html'), /id="cadence"[\s\S]*com Claude Code e conduzido por mim[\s\S]*href="\/cadence\/privacidade\/"/);
   assert.match(ler('site/en/career/index.html'), /id="cadence"[\s\S]*built with Claude Code and led by me[\s\S]*href="\/en\/cadence\/privacy\/"/);
 });

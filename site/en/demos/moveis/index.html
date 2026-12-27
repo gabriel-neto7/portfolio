@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites for cabinet makers and kitchen fitters | Gabriel Neto</title>
+  <meta name="description" content="Websites for cabinet makers and kitchen fitters: doors and drawers that open on the screen, and quote requests that arrive already written on WhatsApp.">
+  <link rel="canonical" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/">
+  <link rel="alternate" hreflang="pt-BR" href="https://portfolio.gabrielneto-prod.workers.dev/demos/moveis/">
+  <link rel="alternate" hreflang="en" href="https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://portfolio.gabrielneto-prod.workers.dev/en/demos/moveis/">
+  <meta property="og:title" content="Websites for cabinet makers and kitchen fitters">
+  <meta property="og:description" content="Websites for cabinet makers and kitchen fitters: doors and drawers that open on the screen, and quote requests that arrive already written on WhatsApp.">
+  <meta property="og:image" content="https://portfolio.gabrielneto-prod.workers.dev/capa-moveis.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/icone-dragoes.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-vitrine.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/demos.css">
+  <link rel="stylesheet" href="/css/oficios.css">
+  <script type="module" src="/js/oficio.js"></script>
+  <script type="module" src="/js/pedido.js"></script>
+</head>
+<body class="moveis">
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <header class="barra">
+    <a class="marca" href="/en/" aria-label="Gabriel Neto, back to home page"><img src="/marca.svg" width="52" height="52" alt=""><svg class="casa" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-5.5h4V20"/></svg>Gabriel Neto</a>
+    <nav aria-label="Pages">
+      <a class="some" href="#como">Step by step</a>
+      <a href="/demos/moveis/" hreflang="pt-BR" lang="pt-BR" aria-label="PT, versão em português">PT</a>
+      <a class="bt principal" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20the%20kitchen%20page%20and%20I%20want%20a%20website%20for%20my%20workshop.">I want a website</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="palco" aria-label="Fitted kitchen">
+      <div class="cena" tabindex="0" role="slider" aria-label="Fitted kitchen in 3D. Left and right arrows spin it and open the doors." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Kitchen closed" data-fechado="Kitchen closed" data-aberto="Doors and drawers open, lights on">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/img/grande-moveis-47.webp">
+          <img src="/img/grande-moveis-00.webp" data-quadros="/img/grande-moveis-NN.webp" fetchpriority="high" width="1200" height="900" alt="Fitted walnut kitchen with an oven tower, light wall cabinets and an open shelf unit" draggable="false">
+        </picture>
+        <canvas width="1200" height="900" aria-hidden="true"></canvas>
+      </div>
+      <div class="ficha">
+        <h1>A photo can't open a drawer.</h1>
+        <p>On a website, clients look inside your kitchen before they call you.</p>
+        <a class="bt principal" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20saw%20the%20kitchen%20page%20and%20I%20want%20a%20website%20for%20my%20workshop.">I want a website</a>
+      </div>
+      <p class="aviso">Demo kitchen, made in 3D. Not a client job.</p>
+      <p class="dica">Drag to spin and open.</p>
+      <button class="bt abre" type="button" data-abrir="Open the cabinets" data-fechar="Close the cabinets">Open the cabinets</button>
+    </section>
+
+    <section class="parte pedido">
+      <div>
+        <h2>Every request names the piece and the city.</h2>
+        <p>Your client picks the job and the city, and WhatsApp opens with the message already written. Tap to see how it changes:</p>
+        <div class="opcoes" role="group" aria-label="Job">
+          <button type="button" data-servico="a fitted kitchen" aria-pressed="true">Kitchen</button>
+          <button type="button" data-servico="a wardrobe" aria-pressed="false">Wardrobe</button>
+          <button type="button" data-servico="a TV wall unit" aria-pressed="false">TV unit</button>
+          <button type="button" data-servico="a bathroom cabinet" aria-pressed="false">Bathroom</button>
+        </div>
+        <div class="opcoes" role="group" aria-label="City">
+          <button type="button" data-cidade="Springfield" aria-pressed="true">Springfield</button>
+          <button type="button" data-cidade="Riverside" aria-pressed="false">Riverside</button>
+          <button type="button" data-cidade="Fairview" aria-pressed="false">Fairview</button>
+        </div>
+      </div>
+      <div class="conversa">
+        <p class="quem">On your WhatsApp</p>
+        <p class="balao" aria-live="polite">Hi! I saw your website and would like a quote for <b data-vai="servico">a fitted kitchen</b> in <b data-vai="cidade">Springfield</b>.</p>
+      </div>
+    </section>
+
+    <section class="parte como" id="como">
+      <h2>From first chat to live website</h2>
+      <ol>
+        <li><h3>We talk</h3><p>You tell me what you make, where you work and who usually hires you.</p></li>
+        <li><h3>You send the photos</h3><p>Phone photos are fine. I pick the best ones and sort them by type of job.</p></li>
+        <li><h3>I build it and show you</h3><p>You ask for changes. It only goes live with your ok.</p></li>
+        <li><h3>The website is yours</h3><p>The web address and the Google profile stay in your name.</p></li>
+      </ol>
+    </section>
+
+    <section class="parte perto">
+      <h2>Look inside the drawer.</h2>
+      <p>Photos of a finished kitchen nearly always show it closed. The cutlery divider, the shelves and the cabinet light took work, and nobody sees them.</p>
+      <img src="/img/grande-moveis-perto.webp" width="1280" height="640" loading="lazy" alt="Close-up of the 3D kitchen: open cutlery drawer, worktop with sink and light under the wall units">
+    </section>
+
+    <section class="parte chamada">
+      <h2>Send me a photo of a job you did.</h2>
+      <p>I will tell you how it would look on the website.</p>
+      <a class="bt principal" href="https://wa.me/5516997376869?text=Hi%20Gabriel%21%20I%20am%20sending%20you%20a%20photo%20of%20a%20job%20I%20did.">Send it on WhatsApp</a>
+      <p>If you prefer, <a href="mailto:gabrielneto.prod@gmail.com?subject=I%20want%20a%20website">write me an email</a>.</p>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Gabriel Neto, Pradópolis, Brazil</p>
+    <nav aria-label="Footer"><a href="/en/">Home</a><a href="https://www.linkedin.com/in/gabrielneto7/">LinkedIn</a><a href="https://github.com/gabriel-neto7">GitHub</a><a href="/demos/moveis/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+  </footer>
+</body>
+</html>

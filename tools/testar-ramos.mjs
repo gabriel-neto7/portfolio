@@ -15,7 +15,7 @@ await arrasta(-300); ok('arrastar para a esquerda',await ramo(),'portao'); await
 await clica('[data-anda="1"]'); ok('seta dá a volta',await ramo(),'metal');
 await js(`document.querySelector('.peca.on').focus()`); for(const k of ['ArrowRight','ArrowRight']){await cmd('Input.dispatchKeyEvent',{type:'keyDown',key:k,code:k});await cmd('Input.dispatchKeyEvent',{type:'keyUp',key:k,code:k});} await d(1800); ok('teclado, duas vezes seguidas',await ramo(),'moveis');
 await js(`for(let i=0;i<5;i++)document.querySelector('[data-anda="1"]').click()`); await d(1900); ok('cinco cliques rápidos dão a volta',await ramo(),'moveis');
-ok('nome de cada botão',await js(`[...document.querySelectorAll('.peca')].map(b=>b.innerText.trim())`),['Metal','Portão','Móveis','Vidro','Madeira']);
+ok('nome de cada botão',await js(`[...document.querySelectorAll('.peca')].map(b=>b.innerText.trim())`),await js('document.documentElement.lang')==='en'?['Metal','Gates','Cabinets','Glass','Stairs']:['Metal','Portão','Móveis','Vidro','Madeira']);
 const fps=await js(`new Promise(r=>{let n=0,pior=0,u=performance.now(),t0=u;document.querySelector('[data-anda="1"]').click();(function f(t){n++;pior=Math.max(pior,t-u);u=t;t-t0<1100?requestAnimationFrame(f):r([Math.round(n/1.1),Math.round(pior)])})(u)})`); console.log('quadros por segundo na troca e pior quadro em ms:',fps);
 // Pedido do Gabriel: vidro e madeira não podem ficar estáticos depois que a peça para.
 for (const r of ['vidro','madeira']) { for(let i=0;i<5&&(await ramo())!==r;i++){await clica('[data-anda="1"]')} await d(2500);
