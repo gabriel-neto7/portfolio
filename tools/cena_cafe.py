@@ -1,52 +1,61 @@
-# Cena do cartão de vendas: a prateleira do café com tudo o que combina junto (garrafas, cápsula, sachê e filtros).
-# Uso: blender -b --factory-startup -P tools/cena_cafe.py -- <largura> <amostras> <arquivo.png>
+# Cena do cartão de vendas: gôndola de mercado com o café e tudo o que combina com ele. Marcas inventadas.
+# Uso: blender -b --factory-startup -P tools/cena_cafe.py -- <largura> <amostras> <arquivo.png> <pasta das embalagens>
 import sys, os; sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from oficina import *
-A=sys.argv[sys.argv.index("--")+1:]; TAM,AM=int(A[0]),int(A[1]); random.seed(9)
-def pacote(nome,cor,faixa,letra,metal=.12,asp=.24):
-    """Plástico a vácuo com a estampa impressa: ela acompanha os vincos."""
-    s=No(nome); q=s.n.new("ShaderNodeSeparateXYZ"); s.l.new(s.local,q.inputs[0]); x,z=q.outputs[0],q.outputs[2]
-    dentro=lambda v,a,b: s.conta("MULTIPLY",s.conta("GREATER_THAN",v,a),s.conta("LESS_THAN",v,b))
-    fx=dentro(z,-.034,.026); fio=s.conta("ADD",dentro(z,-.0385,-.0370),dentro(z,.029,.0305))
-    c=s.mix(s.conta("MINIMUM",s.conta("ADD",fx,fio),1),cor,faixa); c=s.mix(s.rampa(s.ruido(9,4),(.4,0.),(.75,.25)),c,tuple(k*.6 for k in cor))
-    a,b=s.ruido(26,3,.5,1.1),s.ruido(58,3,.5,.8); dobra=lambda n,l: s.rampa(s.conta("ABSOLUTE",s.conta("SUBTRACT",n,.5),0),(0.,1.),(l,0.))
-    v1,v2=dobra(a,.045),dobra(b,.035)
-    s.relevo(v1,.40,.0014); s.relevo(v2,.22,.0008); s.relevo(s.ruido(14,4,.55),.45,.004); s.relevo(s.ruido(420,3),.05,.0003)
-    s.p.inputs["Coat Weight"].default_value=.35; s.p.inputs["Coat Roughness"].default_value=.12
-    return s.liga(cor=c,aspero=s.conta("ADD",s.conta("MULTIPLY",a,.16),asp-.06),metal=metal),liso(nome+"t",letra,.35)
-TRAD=pacote("trad",(.270,.012,.008),(.66,.56,.36),(.22,.010,.007)); FORTE=pacote("forte",(.070,.022,.009),(.50,.33,.14),(.055,.017,.007)); EXTRA=pacote("extra",(.010,.0095,.009),(.42,.25,.075),(.010,.0095,.009),.3)
-FONTE=bpy.data.fonts.load("C:/Windows/Fonts/arialbd.ttf")
-PAPEL=liso("papel",(.74,.70,.60),.62,0,.5); PR=liso("plastico preto",(.012,.0125,.013),.26,0,.25); BR=liso("aco pintado",(.50,.49,.46),.45,0,.35); TINTA=liso("tinta",(.02,.02,.02),.5)
-def escrever(txt,tam,x,y,z,mat):
-    cu=bpy.data.curves.new("e","FONT"); cu.body,cu.size,cu.align_x,cu.font=txt,tam,"CENTER",FONTE; l=bpy.data.objects.new("e",cu); C.collection.objects.link(l); cu.materials.append(mat); l.location=(x,y,z); l.rotation_euler=(math.pi/2,0,0); return l
+A=sys.argv[sys.argv.index("--")+1:]; TAM,AM,EMB=int(A[0]),int(A[1]),A[3]; random.seed(11)
 def molde(monta):
     """Monta uma vez, guarda escondido e repete sem gastar memória."""
     antes=set(C.collection.objects); monta(); col=bpy.data.collections.new("m")
     for o in set(C.collection.objects)-antes: C.collection.objects.unlink(o); col.objects.link(o)
     return col
-def por(col,x,y,z,g=0):
-    e=bpy.data.objects.new("i",None); e.instance_type,e.instance_collection="COLLECTION",col; e.location,e.rotation_euler=(x,y,z),(0,0,g); C.collection.objects.link(e)
-def tijolo(x,y,z,mats,g=0,frente=True,nome='',tam_nome=.0098):
-    mat,tinta=mats
-    def m():
-        bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,.076)); o=bpy.context.object; o.scale=(.094,.060,.150); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-        b=o.modifiers.new("b","BEVEL"); b.width,b.segments=.0065,3; s=o.modifiers.new("s","SUBSURF"); s.subdivision_type="SIMPLE"; s.levels=s.render_levels=6 if frente else 3
-        for esc,f in ((.045,.0050),(.014,.0011)):
+def por(col,x,y,z,g=0,tomba=0):
+    e=bpy.data.objects.new("i",None); e.instance_type,e.instance_collection="COLLECTION",col; e.location,e.rotation_euler=(x,y,z),(tomba,0,g); C.collection.objects.link(e)
+def impresso(nome,asp,L=None,H=None,P=None,vinco=0.,coat=.15):
+    """Arte impressa. Com L e H, a frente recebe a arte e as laterais continuam as faixas; sem eles, usa o UV da malha."""
+    s=No(nome+str(asp)+str(L)); im=s.n.new("ShaderNodeTexImage"); im.image=bpy.data.images.load(os.path.join(EMB,nome+".jpg"),check_existing=True); im.extension="EXTEND"
+    if L:
+        q=s.n.new("ShaderNodeSeparateXYZ"); s.l.new(s.local,q.inputs[0]); g=s.n.new("ShaderNodeTexCoord"); m=s.n.new("ShaderNodeSeparateXYZ"); s.l.new(g.outputs["Normal"],m.inputs[0])
+        lado=s.conta("GREATER_THAN",s.conta("ABSOLUTE",m.outputs[0],0),.7); u=s.conta("ADD",s.conta("DIVIDE",q.outputs[0],L*1.01),.5); u2=s.conta("ADD",s.conta("MULTIPLY",q.outputs[1],.25),.028)
+        w=s.conta("ADD",s.conta("MULTIPLY",u,s.conta("SUBTRACT",1,lado)),s.conta("MULTIPLY",u2,lado)); k=s.n.new("ShaderNodeCombineXYZ"); s.l.new(w,k.inputs[0]); s.l.new(s.conta("ADD",s.conta("DIVIDE",q.outputs[2],H*1.01),.5),k.inputs[1]); s.l.new(k.outputs[0],im.inputs["Vector"])
+    a=s.ruido(20,3,.5,.9)
+    if vinco:
+        dobra=lambda n_,l_: s.rampa(s.conta("ABSOLUTE",s.conta("SUBTRACT",n_,.5),0),(0.,1.),(l_,0.))
+        s.relevo(dobra(a,.05),.30*vinco,.0012); s.relevo(dobra(s.ruido(46,3,.5,.8),.04),.16*vinco,.0007); s.relevo(s.ruido(13,3,.5),.40*vinco,.0035)
+    s.p.inputs["Coat Weight"].default_value=coat; s.p.inputs["Coat Roughness"].default_value=.22; s.p.inputs["Specular IOR Level"].default_value=.4
+    return s.liga(cor=im.outputs["Color"],aspero=s.conta("ADD",s.conta("MULTIPLY",a,.14),asp-.07),metal=0.)
+PR=liso("plastico preto",(.020,.020,.021),.42,0,.5); BR=liso("aco pintado",(.58,.57,.54),.5,0,.4); ROT=impresso("rotulo",.45,coat=.05)
+def tijolo(arte):
+    """Pacote a vácuo de 500 g."""
+    m=impresso(arte,.33,.094,.150,vinco=1.,coat=.22)
+    def monta(v):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=(v*.31,v*.17,.076)); o=bpy.context.object; o.scale=(.094,.060,.150); bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        b=o.modifiers.new("b","BEVEL"); b.width,b.segments=.0065,3; s=o.modifiers.new("s","SUBSURF"); s.subdivision_type="SIMPLE"; s.levels=s.render_levels=5
+        for esc,f in ((.050,.0052),(.016,.0011)):
             tx=bpy.data.textures.new("t","CLOUDS"); tx.noise_scale,tx.noise_depth=esc,1; dp=o.modifiers.new("d","DISPLACE"); dp.texture,dp.strength,dp.mid_level,dp.texture_coords=tx,f,.5,"GLOBAL"
-        fim(o,mat); a=caixa((0,-.003,.1525),(.086,.030,.0040),mat,.0016); a.rotation_euler.x=.12
-        if frente:
-            for txt,tam,h in (("CAFÉ",.0260,.0745),(nome,tam_nome,.0610),("TORRADO E MOÍDO",.0052,.0525),("500 g",.0085,.0335)):
-                cu=bpy.data.curves.new("txt","FONT"); cu.body,cu.size,cu.align_x,cu.font=txt,tam,"CENTER",FONTE; cu.resolution_u=4; l=bpy.data.objects.new("txt",cu); C.collection.objects.link(l)
-                bpy.context.view_layer.objects.active=l; bpy.ops.object.select_all(action="DESELECT"); l.select_set(True); bpy.ops.object.convert(target="MESH"); l=bpy.context.object
-                l.data.materials.clear(); l.data.materials.append(tinta if h>.045 else PAPEL); l.location=(0,-.050,h); l.rotation_euler=(1.5708,0,0)
-                rm=l.modifiers.new("sub","SUBSURF"); rm.subdivision_type="SIMPLE"; rm.levels=rm.render_levels=2
-                w_=l.modifiers.new("w","SHRINKWRAP"); w_.target,w_.wrap_method,w_.offset=o,"PROJECT",.00035; w_.use_project_z=True; w_.use_negative_direction=True; w_.use_positive_direction=False
-    e=grupo(m); e.location=(x,y,z); e.rotation_euler.z=g
-
+        fim(o,m); q=caixa((v*.31,v*.17-.003,.1530),(.085,.026,.0042),m,.0016); q.rotation_euler.x=.14
+    return [(molde(lambda: monta(v)),v*.31,v*.17) for v in range(3)]
+def almofada(arte):
+    """Pacote de almofada: estufado no meio, com solda dentada em cima e embaixo."""
+    m=impresso(arte,.30,vinco=.8,coat=.28); W,H,T=.118,.190,.031
+    def monta(v):
+        rnd=random.Random(v+40); fa=[rnd.uniform(0,6.28) for _ in range(6)]; nx,nz=44,64
+        for lado in (-1,1):
+            vs,fs=[],[]
+            for k in range(nz+1):
+                for i in range(nx+1):
+                    a,b=i/nx*2-1,k/nz*2-1; e=max(0,1-abs(a)**3.2)**.62*max(0,1-abs(b)**5)**.8; ap=1-.055*e*(1-abs(a)*.3)
+                    ruga=.0016*math.sin(a*19+fa[0])*max(0,abs(b)-.55)*2.2+.0012*math.sin(b*9+a*5+fa[1])*e+.0010*math.sin(a*11-b*7+fa[2])*e
+                    dente=.0010*math.sin(k*3.14)*(abs(b)>.94); vs.append((a*W/2*ap,lado*(T*e+.0004+ruga)+.0030*math.sin(b*1.4+fa[3]),H/2+b*H/2*(1-.012*e)+dente))
+            for k in range(nz):
+                for i in range(nx): q=k*(nx+1)+i; f_=(q,q+1,q+nx+2,q+nx+1); fs.append(f_ if lado<0 else f_[::-1])
+            o=malha("almofada",vs,fs,m); uv=o.data.uv_layers.new()
+            for l in o.data.loops: i_,k_=l.vertex_index%(nx+1),l.vertex_index//(nx+1); uv.data[l.index].uv=(i_/nx,k_/nz)
+    return [(molde(lambda: monta(v)),0,0) for v in range(3)]
+def cartucho(arte,L,P,H): m=impresso(arte,.36,L,H,coat=.12); return [(molde(lambda: caixa((0,0,H/2),(L,P,H),m,.0009)),0,0)]
 # --- garrafa de pressão, o modelo de mesa mais comum: corpo que afina, bico na frente, botão e alça em arco ---
 def corpo(nome,cor,metal,asp):
     s=No(nome); f=s.ruido(700,3,.6,0,(1,1,.02)); s.relevo(f,.07,.0002)
-    s.p.inputs["Coat Weight"].default_value=.0 if metal>.9 else .7; s.p.inputs["Coat Roughness"].default_value=.06
+    s.p.inputs["Coat Weight"].default_value=.0 if metal>.9 else .18; s.p.inputs["Coat Roughness"].default_value=.28
     return s.liga(cor=s.mix(f,tuple(c*.88 for c in cor),cor),aspero=s.conta("ADD",s.conta("MULTIPLY",f,.12),asp-.06),metal=metal)
 def garrafa(m):
     def monta():
@@ -65,77 +74,60 @@ def garrafa(m):
         tubo([(0,-.0880,.2300),(0,-.0885,.2250),(0,-.0885,.2190)],.0052,PR)
         for s in (-1,1): cil((s*.0510,.006,.2150),.0088,.0070,PR,(1,0,0),64,.0014)
         o=tubo([(-.0550,.006,.2120),(-.0565,.006,.2500),(-.0560,.006,.2900),(-.0420,.006,.3230),(0,.006,.3330),(.0420,.006,.3230),(.0560,.006,.2900),(.0565,.006,.2500),(.0550,.006,.2120)],.0036,PR,lados=32); o.scale.y=2.4; o.location.y=-.0084
+        vs,fs=[],[]
+        for k in range(25):
+            a=-math.pi/2+(k/24-.5)*1.15
+            for z in (.072,.132): r=.0560-(.0560-.0482)*(z-.0225)/.1815+.0004; vs.append((r*math.cos(a),r*math.sin(a),z))
+            if k: fs.append((2*k-2,2*k,2*k+1,2*k-1))
+        o=malha('rotulo',vs,fs,ROT); uv=o.data.uv_layers.new()
+        for l in o.data.loops: uv.data[l.index].uv=((l.vertex_index//2)/24,l.vertex_index%2)
     return molde(monta)
-CORES=[garrafa(corpo("inox",(.60,.60,.59),1.,.27)),garrafa(corpo("vermelha",(.38,.012,.012),.35,.26)),garrafa(corpo("cobre",(.62,.300,.200),1.,.28)),garrafa(corpo("preta",(.012,.012,.013),.2,.22)),garrafa(corpo("azul",(.012,.060,.165),.45,.26))]
-# --- caixas de papelão: cápsula, sachê e filtro de papel ---
-def cartao(nome,c): m=liso(nome,c,.34,0,.15); m.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value=.25; return m
-CREME,CAFE=cartao("creme",(.78,.72,.60)),cartao("cafe",(.075,.028,.013))
-def caixinha(L,P,H,base_,faixa,linhas,desenho=None):
-    def monta():
-        caixa((0,0,H/2),(L,P,H),base_,.0011); fx=[caixa((0,-P/2-.0002,H*.30),(L*.998,.0005,H*.34),faixa,0)]
-        fx+=[caixa((s*(L/2+.0001),0,H*.30),(.0005,P*.99,H*.34),faixa,0) for s in (-1,1)]
-        for o in fx:
-            for q in o.data.polygons: q.use_smooth=False
-        caixa((0,0,H+.0001),(L*.96,.0006,.0004),TINTA,0)
-        for txt,tam,z,mt in linhas: escrever(txt,tam,0,-P/2-.0009,H*z,mt)
-        if desenho: desenho(-P/2-.0007,H)
-    return molde(monta)
-def capsulas(y,H):
-    for k,c in enumerate(((.46,.27,.09),(.30,.012,.010),(.02,.02,.02))): torno([(0,0),(.0062,0),(.0095,.0150),(.0112,.0152),(.0112,.0164),(0,.0164)],escovado(f"cap{k}{H}",c,.3),((k-1)*.030,y-.004,H*.555),lados=64)
-def envelopes(y,H):
-    for k in range(3): o=caixa(((k-1)*.017,y-.0004-k*.0004,H*.665),(.020,.0006,.030),PAPEL if k%2 else CREME,.0002); o.rotation_euler.y=(k-1)*.22
-def cone(y,H): malha("cone",[(-.036,y-.0004,H*.80),(.036,y-.0004,H*.80),(.013,y-.0004,H*.50),(-.013,y-.0004,H*.50)],[(0,1,2,3)],PAPEL); malha("cafe",[(-.028,y-.0008,H*.72),(.028,y-.0008,H*.72),(.013,y-.0008,H*.52),(-.013,y-.0008,H*.52)],[(0,1,2,3)],CAFE)
-CAPS=[caixinha(.128,.045,.098,b,f,((n,.0125,.355,CREME),("10 CÁPSULAS",.0068,.225,CREME)),capsulas) for b,f,n in ((CREME,cartao("roxo",(.115,.018,.090)),"CÁPSULA"),(CREME,cartao("verde",(.012,.105,.060)),"CÁPSULA"))]
-SACHE=caixinha(.104,.060,.128,cartao("laranja",(.62,.200,.030)),CAFE,(("SACHÊ",.0190,.335,CREME),("CAFÉ SOLÚVEL",.0072,.215,CREME)),envelopes)
-FILTRO=[caixinha(.132,.034,.150,cartao("branco",(.80,.79,.75)),f,(("FILTRO DE PAPEL",.0112,.345,CREME),(n,.0150,.180,CREME)),cone) for f,n in ((cartao("marinho",(.012,.040,.130)),"103"),(cartao("vinho",(.200,.012,.018)),"102"))]
-# coador de pano: aro de arame, cabo de madeira e cone de flanela
-def coador():
-    s=No("flanela"); g=s.ruido(1600,3,.7); s.relevo(g,.5,.0004); s.relevo(s.ruido(24,4),.5,.004); FL=s.liga(cor=s.mix(g,(.70,.64,.52),(.82,.77,.66)),aspero=.95,metal=0.)
-    pts=[(.0480*(1-q)**.72+.0015,-.150*q) for q in [k/40 for k in range(41)]]; n=len(pts); vs,fs,la=[],[],160
-    for i in range(la):
-        a=i/la*2*math.pi
-        for k,(r,z) in enumerate(pts): q=k/40; rr=r*(1+.10*math.sin(5*a+1)*q*(1-q)*3+.05*math.sin(11*a)*q*(1-q)*3); vs.append((rr*math.cos(a),rr*math.sin(a)*.62,z))
-        fs+=[(i*n+k,((i+1)%la)*n+k,((i+1)%la)*n+k+1,i*n+k+1) for k in range(n-1)]
-    o=malha("cone",vs,fs,FL); o.modifiers.new("s","SOLIDIFY").thickness=.0014
-    tubo([(.0485*math.cos(q/24*2*math.pi),.0485*.62*math.sin(q/24*2*math.pi),.001) for q in range(24)],.0016,INOX(),True)
-    tabua((0,.080,.002),(0,1,0),(1,0,0),(.100,.012,.012),madeira("cabo",(.50,.30,.14),(.36,.20,.085),.003,(.02,-.05),onda_=.01),.004)
-    for s in (0,): caixa((0,-.0335,-.040),(.040,.0006,.050),cartao("etq",(.012,.105,.060)),.0002); escrever("COADOR",.0082,0,-.0345,-.034,CREME); escrever("DE PANO",.0066,0,-.0345,-.045,CREME)
-COADOR=molde(coador)
-# --- gôndola ---
+INOX_=corpo("inox",(.55,.55,.54),1.,.40)
+CORES=[garrafa(INOX_),garrafa(corpo("vermelha",(.33,.016,.016),0.,.42)),garrafa(corpo("azul",(.018,.055,.150),0.,.42)),garrafa(corpo("preta",(.022,.022,.023),0.,.42)),garrafa(corpo("cobre",(.50,.255,.170),1.,.42))]
+PK={k:tijolo(k) for k in ("alta_trad","alta_forte","mir_trad","mir_extra")}; PK.update({k:almofada(k) for k in ("zefa_trad","zefa_forte")})
+PK.update(cap_a=cartucho("cap_a",.128,.046,.099),cap_b=cartucho("cap_b",.128,.046,.099),sache=cartucho("sache",.104,.062,.128),filtro_a=cartucho("filtro_a",.132,.034,.151),filtro_b=cartucho("filtro_b",.132,.034,.151),pano=cartucho("pano",.108,.050,.151))
 Y=-.150
-def nivel(z,nomes=()):
-    caixa((0,.07,z-.011),(3.2,.46,.022),BR,.003); caixa((0,Y-.012,z-.014),(3.2,.006,.044),liso(f"trilho{z}",(.52,.51,.48),.3),.0015)
-    for x,a,b in nomes:
-        caixa((x,Y-.0160,z-.014),(.088,.0016,.036),PAPEL,.0004); escrever(a,.0080,x,Y-.0172,z-.0085,TINTA); escrever(b,.0062,x,Y-.0172,z-.0160,TINTA)
-        for i in range(24): caixa((x-.028+i*.0024,Y-.0172,z-.0240),(random.choice((.0006,.0011,.0016)),.0004,.0075),TINTA,0)
-nivel(0,((-.555,"CAFÉ TRADICIONAL","500 G"),(-.330,"CAFÉ EXTRAFORTE","500 G"),(-.040,"GARRAFA TÉRMICA","PRESSÃO 1 L"),(.285,"CAFÉ EM CÁPSULA","10 UN"),(.480,"CAFÉ EM SACHÊ","50 UN"),(.640,"FILTRO DE PAPEL","30 UN")))
-nivel(.455,((-.42,"CAFÉ FORTE","500 G"),(.05,"CAFÉ TRADICIONAL","500 G"),(.50,"CAFÉ EXTRAFORTE","500 G"))); nivel(-.330)
-caixa((0,.305,.15),(3.2,.01,2.2),BR,.001)
-TIPOS=dict(T=("TRADICIONAL",TRAD,.0098),F=("FORTE",FORTE,.0125),E=("EXTRAFORTE",EXTRA,.0104))
-MOL={k:[molde(lambda: tijolo(random.uniform(-.0,.0)+v*.37,0,0,m,0,True,n,tn)) for v in range(2)] for k,(n,m,tn) in TIPOS.items()}
-def fila(tipo,x,z,fundo=4):
-    for j in range(fundo): v=random.randint(0,1); por(MOL[tipo][v],x-v*.37+random.uniform(-.002,.002),Y+.048+j*.070+random.uniform(-.005,.003),z,random.uniform(-.0,.0))
-for x,tp in zip((-.690,-.592,-.494,-.392,-.294),"TTTEE"): fila(tp,x,0); fila("TTTEE"["TTTEE".index(tp)] if x<-.45 else "F",x,.1545)
-for k,x in enumerate((-.205,-.090,.025,.140)):
-    por(CORES[(1,0,2,4)[k]],x,Y+.112,0,-.62+random.uniform(-.05,.05)); por(CORES[(3,2,0,1)[k]],x+.004,Y+.255,0,-.62)
-for a in range(3):
-    for j in range(4): por(CAPS[a%2],.285,Y+.032+j*.048,a*.0985,random.uniform(-.02,.02))
-for a in range(2):
-    for j in range(3): por(SACHE,.425,Y+.040+j*.064,a*.1285,random.uniform(-.02,.02)); por(SACHE,.533,Y+.040+j*.064,a*.1285,random.uniform(-.02,.02))
-for a in range(1):
-    for j in range(5): por(FILTRO[0],.660,Y+.026+j*.037,0,random.uniform(-.015,.015)); por(FILTRO[1],.660,Y+.026+j*.037,.1505,random.uniform(-.015,.015))
-for x in (.300,.415): por(COADOR,x,Y+.034,.4180,random.uniform(-.10,.10))
-for i in range(-8,9):
-    tp="F" if i<-1 else "T" if i<3 else "E"; fila(tp,i*.0985,.455,3); fila("TFE"[(i+8)//6 if i<9 else 2],i*.0985,-.330,3)
-# --- luz de mercado e lente de foto ---
+def fila(k,x,z,passo,fundo,alt=0,n_=1,falta=0,y0=.034):
+    """Uma frente do produto: fila para o fundo, empilhada n_ vezes, com a folga de quem repõe na mão."""
+    for a in range(n_):
+        rec=falta if a==n_-1 else 0
+        for j in range(rec,fundo): c,dx,dy=random.choice(PK[k]); g=random.uniform(-.045,.045); por(c,x-dx*math.cos(g)+dy*math.sin(g)+random.uniform(-.003,.003),Y+y0+j*passo-dy*math.cos(g)-dx*math.sin(g)+random.uniform(-.004,.005),z+a*alt,g)
+TAG=[impresso(f"tag{i}",.35,coat=.4) for i in range(8)]; TRI=liso("trilho",(.70,.69,.66),.35)
+def etiqueta(i,x,z):
+    o=malha("tag",[(x-.047,Y-.0205,z-.036),(x+.047,Y-.0205,z-.036),(x+.047,Y-.0190,z+.0019),(x-.047,Y-.0190,z+.0019)],[(0,1,2,3)],TAG[i]); uv=o.data.uv_layers.new()
+    for l,q in zip(o.data.loops,((0,0),(1,0),(1,1),(0,1))): uv.data[l.index].uv=q
+def nivel(z,tags=()):
+    caixa((0,.07,z-.012),(3.4,.46,.024),BR,.003); caixa((0,Y-.0165,z-.017),(3.4,.003,.044),TRI,.001); caixa((0,Y-.0195,z+.0035),(3.4,.007,.0025),TRI,.0008); caixa((0,Y-.0195,z-.0375),(3.4,.007,.0025),TRI,.0008)
+    for i,x in tags: etiqueta(i,x,z)
+T_="alta_trad","alta_forte","zefa_trad","zefa_forte","mir_trad","mir_extra"
+nivel(0,((0,-.600),(0,-.400),(3,-.110),(3,.095),(4,.300),(5,.440),(6,.590),(7,.735))); nivel(.405,((1,-.62),(1,-.24),(2,.17),(2,.52))); nivel(-.395,((2,-.55),(2,-.12),(6,.40)))
+for z in (-.8,): nivel(z)
+# painel do fundo, com furos
+caixa((0,.300,0),(3.4,.01,2.6),BR,.001)
+# altura dos olhos: café, garrafa ao lado, cápsula, sachê, filtro e coador
+for k,x in (("alta_trad",-.700),("alta_trad",-.602),("alta_trad",-.504),("alta_forte",-.405),("alta_forte",-.307)): fila(k,x,0,.068,5,.156,2,falta=1 if x in (-.504,) else 0)
+for k,x in enumerate((-.200,-.082,.036,.154)):
+    por(CORES[(1,0,2,3)[k]],x,Y+.092+random.uniform(-.006,.006),0,-.50+random.uniform(-.16,.12)); por(CORES[(1,0,2,3)[k]],x+.004,Y+.222,0,-.5+random.uniform(-.2,.2))
+fila("cap_a",.300,0,.049,6,.0995,2,y0=.028); fila("cap_b",.300,.199,.049,6,y0=.030)
+fila("sache",.428,0,.066,5,.1285,2,falta=0,y0=.036)
+fila("filtro_a",.560,0,.037,9,.1515,1,y0=.022); fila("filtro_b",.560,.1515,.037,8,.1515,1,falta=1,y0=.024)
+fila("pano",.692,0,.054,5,.1515,2,falta=0,y0=.030); fila("pano",.806,0,.054,5,.1515,2,y0=.030)
+# prateleira de cima e de baixo
+for i in range(7): fila("zefa_trad" if i<4 else "zefa_forte",-.780+i*.122,.405,.064,4,y0=.040)
+for i in range(8): fila("mir_trad" if i<4 else "mir_extra",.100+i*.0985,.405,.068,4,.156,1)
+for i in range(6): fila("mir_extra" if i<3 else "mir_trad",-.76+i*.0985,-.395,.068,5,.156,2)
+for i in range(4): fila("zefa_forte",-.130+i*.122,-.395,.064,5,y0=.040)
+for i in range(4): fila("filtro_a" if i%2 else "filtro_b",.370+i*.135,-.395,.037,9,.1515,2,y0=.022)
+# --- luz de mercado: lâmpadas compridas no teto, muito rebatimento e pouca sombra dura ---
 for o in list(eixo.children):
     if o.type=="LIGHT": bpy.data.objects.remove(o)
-softbox((-.7,-1.9,2.1),3.0,.18,150,(1,.92,.82),(0,0,.12)); softbox((1.0,-2.3,1.9),3.0,.18,95,(1,.95,.88),(0,0,.12)); softbox((-2.0,-1.1,.5),.6,1.4,24,(.86,.92,1),(0,0,.15))
-n["Background"].inputs[1].default_value=.30
-camera(1.40,(.030,Y,.178),4,2.2); cam.data.dof.focus_distance=2.2-.02; cam.data.dof.aperture_fstop=3.2; eixo.rotation_euler=(0,0,.16)
+for y,W in ((-.9,46),(-2.1,64)):
+    for x in (-1.5,1.2): softbox((x,y,1.75),1.25,.14,W,(1,.965,.90),(x*.4,.1,-.3))
+softbox((0,-2.6,.1),3.2,1.6,20,(.93,.96,1),(0,0,0)); n["Background"].inputs[1].default_value=.30; hs.inputs["Saturation"].default_value=0
+camera(1.46,(.022,Y,.152),7,1.75); cam.data.dof.focus_distance=1.73; cam.data.dof.aperture_fstop=9; eixo.rotation_euler=(0,0,.10)
 R=C.render; R.engine="CYCLES"; C.cycles.samples,C.cycles.use_denoising,C.cycles.max_bounces=AM,True,10; C.cycles.sample_clamp_indirect=4
 P=bpy.context.preferences.addons["cycles"].preferences; P.compute_device_type="OPTIX"; P.get_devices()
 for d in P.devices: d.use=d.type=="OPTIX"
 C.cycles.device="GPU"; C.cycles.denoiser="OPTIX"; R.resolution_x,R.resolution_y=TAM,TAM*10//16
-C.view_settings.view_transform="AgX"; C.view_settings.look="AgX - Medium High Contrast"; C.view_settings.exposure=-.62
+C.view_settings.view_transform="AgX"; C.view_settings.look="AgX - High Contrast"; C.view_settings.exposure=-.55
 R.image_settings.file_format="PNG"; R.filepath=A[2]; bpy.ops.render.render(write_still=True)
