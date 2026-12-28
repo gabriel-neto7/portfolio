@@ -1,6 +1,7 @@
 // Testes do repositório: segredos, dados pessoais, .gitignore e imagens limpas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { relative, basename, join } from 'node:path';
 import { RAIZ, SITE, ler, listarArquivos, infoWebp } from './util.mjs';
@@ -66,6 +67,23 @@ test('a pasta de documentos publica só o currículo nas duas línguas, sem auto
   const pasta = join(SITE, 'docs');
   assert.deepEqual(readdirSync(pasta), ['Curriculo-Gabriel-Neto.pdf', 'Gabriel-Neto-Resume.pdf']);
   for (const f of readdirSync(pasta)) assert.doesNotMatch(readFileSync(join(pasta, f), 'latin1'), /\/(Author|Keywords|Subject)\s*[(<]/);
+});
+
+// Pedido do Gabriel (27/12/2026): o currículo do site acompanha os projetos. O texto do PDF é comprimido, então quem confere a letra é o pdftotext do PC.
+test('currículo do site: dev na frente, conta de testes atual e sem "feito com Claude Code", nas duas línguas', (t) => {
+  for (const f of ['Curriculo-Gabriel-Neto.pdf', 'Gabriel-Neto-Resume.pdf']) {
+    const r = spawnSync('pdftotext', ['-enc', 'UTF-8', join(SITE, 'docs', f), '-'], { encoding: 'utf8' });
+    if (r.error) return t.skip('sem pdftotext nesta máquina');
+    const texto = r.stdout.replace(/\s+/g, ' ');
+    assert.doesNotMatch(texto, /feito com Claude Code|built with Claude Code|conduzido por mim|led by me|\b(49|51) (testes|automated)/i, f);
+    assert.equal(texto.match(/mais de 60 testes|more than 60 automated tests/gi)?.length, 2, f);
+    // Dev vem primeiro, com atendimento, suporte e treinamento como prova logo depois, e fica claro que o código é com IA.
+    const sobre = texto.split(/SOBRE|ABOUT/)[1].split(/PROJETOS|PROJECTS/)[0];
+    assert.match(sobre, /vaga de desenvolvedor júnior|junior developer job/, f);
+    assert.match(sobre, /25 (?:a|to) 40/, f);
+    assert.match(sobre, /com IA escrevendo o código|with AI writing the code/, f);
+    assert.ok(texto.search(/PROJETOS|PROJECTS/) < texto.search(/EXPERIÊNCIA|EXPERIENCE/), f);
+  }
 });
 
 test('toda fonte publicada tem a licença ao lado e está na lista do portão de CVEs', () => {
