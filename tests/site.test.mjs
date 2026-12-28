@@ -178,10 +178,10 @@ function lerPng(png) {
 test('o ícone está na aba de cada página, e os SVGs são só desenho', () => {
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
   for (const p of ['index.html', 'carreira/index.html', 'en/index.html', 'demos/metal/index.html', 'en/demos/metal/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
-    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-retrato\.png" type="image\/png"/, p);
+    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-gabriel-neto\.png" type="image\/png"/, p);
   }
   // Regra do Gabriel (27/12/2026): o ícone é o retrato dele. PNG quadrado, leve e sem metadados.
-  const icone = readFileSync(join(RAIZ, 'site/icone-retrato.png'));
+  const icone = readFileSync(join(RAIZ, 'site/icone-gabriel-neto.png'));
   assert.equal(icone.toString('latin1', 1, 4), 'PNG');
   assert.deepEqual([icone.readUInt32BE(16), icone.readUInt32BE(20)], [180, 180]);
   assert.ok(icone.length < 80e3, `${icone.length} bytes`);
@@ -190,6 +190,11 @@ test('o ícone está na aba de cada página, e os SVGs são só desenho', () => 
   const px = lerPng(icone);
   const pele = Array.from({ length: 180 }, (_, x) => px(x, 150)).filter(([r, g, b]) => r > 110 && g > 65 && g > b && r > b + 25).length;
   assert.ok(pele < 10, `${pele} pontos de pele perto da base: o queixo foi cortado`);
+  // Bug de 27/12/2026: ele ficou puxado para a direita. A cabeça, do cabelo ao queixo, fica no meio.
+  const cabeca = [];
+  for (let y = 0; y < 150; y++) for (let x = 0; x < 180; x++) { const [r, g, b, a] = px(x, y); if (a > 250 && Math.hypot(r - 138, g - 21, b - 56) > 70) cabeca.push(x); }
+  const [esq, dir] = [cabeca.reduce((m, x) => Math.min(m, x), 180), 179 - cabeca.reduce((m, x) => Math.max(m, x), 0)];
+  assert.ok(Math.abs(esq - dir) <= 4, `sobra ${esq} à esquerda e ${dir} à direita`);
 });
 
 test('sem laranja: nenhuma cor do estilo do site é laranja', () => {
