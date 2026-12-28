@@ -96,6 +96,8 @@
 .roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: var(--r-medio) var(--r-medio) 0 0; }
 
 /* Ferramentas */
+.pessoa { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(1.2rem, 4vw, 4rem); align-items: end; padding: clamp(1.6rem, 3.4vw, 3.2rem); border-radius: var(--r-grande); background: #B8400E; color: #fff; }
+.pessoa .fala { font-size: clamp(1.6rem, 3vw, 2.7rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .painel { padding: 1rem clamp(1.4rem, 2.8vw, 2.6rem); border-radius: var(--r-grande); background: var(--escuro); color: var(--sobre-escuro); }
 .painel > div { display: grid; grid-template-columns: 190px 1fr; gap: 2rem; align-items: baseline; padding: 2rem 0; }
 .painel > div + div { border-top: 2px solid #FFFFFF2B; }
@@ -141,6 +143,7 @@
   .cenas .cartao h3 { font-size: 1.2rem; }
   .cenas :is(.larga, .grande) .cartao h3 { font-size: 1.6rem; }
   .cenas li:not(.larga, .grande) .cartao .pe { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .pessoa { grid-template-columns: 1fr; }
   .painel > div { grid-template-columns: 1fr; gap: .6rem; padding: 1.4rem 0; }
   /* uma tela por vez, em tamanho que dá para ler */
   .roxo .telas { height: 420px; }

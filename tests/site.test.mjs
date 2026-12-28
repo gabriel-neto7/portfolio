@@ -74,7 +74,7 @@ test('um único h1 e link de pular para o conteúdo', () => {
   }
   const titulo = (h) => h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ \./g, '.').trim();
   assert.equal(titulo(entrada), 'Gabriel Neto');
-  assert.match(entrada, /Trabalho no Poupatempo e faço sites e apps\./);
+  assert.match(entrada, /<p class="frase">Faço sites e apps\.<\/p>/);
   assert.equal(titulo(venda), 'Sua obra não cabe numa foto de WhatsApp.');
   assert.equal(titulo(pt), 'Tiro site do papel, dou suporte e sei vender.');
 });

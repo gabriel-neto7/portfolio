@@ -76,3 +76,16 @@ test('Sudeste: as telas declaram o tamanho certo, para a página não pular', ()
     for (const [, f, w, h] of ler(p).matchAll(/src="\/img\/(sudeste-[\w-]+\.webp)" width="(\d+)" height="(\d+)"/g)) assert.equal(`${w}x${h}`, tamanho(f), `${p}: ${f}`);
   }
 });
+
+// Pedido do Gabriel (27/12/2026): o topo e a prévia do link vendem o que ele faz e como pensa, não o emprego atual nem o suporte.
+test('apresentação: topo, título e prévia do link sem Poupatempo, supermercado ou suporte; o pessoal fica lá embaixo', () => {
+  for (const p of entradas) {
+    const h = ler(p);
+    const topo = h.split('</head>')[0] + h.split('<section class="abre">')[1].split('</section>')[0];
+    assert.doesNotMatch(topo, /Poupatempo|supermercado|supermarket|suporte|support|service center|anime e mang|violão|guitar/i, p);
+    // Também saíram, a pedido dele: a história do app, a vaga procurada e o nome de Harvard.
+    assert.doesNotMatch(topo, /não me servia|didn’t work for me|vaga|junior|Harvard/i, p);
+    assert.match(topo, /CS50/, p);
+    assert.ok(h.indexOf('id="fora"') > h.indexOf('class="painel"'), p);
+  }
+});
