@@ -63,7 +63,7 @@ section p { max-width: 34em; text-wrap: pretty; }
 .chamada h2 { max-width: 11em; font-size: clamp(2.6rem, 8vw, 7.8rem); }
 .chamada p { margin-top: 1.4rem; font-size: 1.35rem; }
 .chamada .outro { font-size: 1.05rem; }
-.chamada .abrir { margin-top: 2rem; background: #FFF; color: #7E2A08; }
+.chamada .abrir { margin-top: 2rem; background: #FFF; color: #8A1538; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 2rem var(--margem); background: var(--texto); color: #E4E2DC; }
 footer a { margin-left: 1.4rem; }
 footer a:first-child { margin-left: 0; }

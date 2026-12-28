@@ -38,6 +38,8 @@ html { scroll-behavior: smooth; }
 
 .chamada { background: var(--cor); color: #FFF; }
 .chamada .bt { margin-top: 1.8rem; }
+/* Sobre fundo escuro o vinho some: ali o botão é claro. */
+:is(.ficha, .chamada) .principal { background: var(--claro); border-color: var(--claro); color: var(--texto); }
 .chamada :focus-visible, .ficha :focus-visible { outline-color: #FFF; }
 
 @media (max-width: 820px) {

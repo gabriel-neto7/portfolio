@@ -1,9 +1,9 @@
 // Testes da entrada (/), da página do metal, da carreira antiga (que hoje só redireciona) e do que vale para o site todo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { ler, SITE } from './util.mjs';
+import { ler, RAIZ, SITE } from './util.mjs';
 
 const entrada = ler('site/index.html');
 const entradaEn = ler('site/en/index.html');
@@ -162,13 +162,38 @@ test('o topo é a cápsula: sem logo e sem o nome, em todas as páginas novas', 
 test('o ícone está na aba de cada página, e os SVGs são só desenho', () => {
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
   for (const p of ['index.html', 'carreira/index.html', 'en/index.html', 'demos/metal/index.html', 'en/demos/metal/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
-    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-dragoes\.svg"/, p);
+    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-gabriel\.png" type="image\/png"/, p);
   }
+  // Regra do Gabriel (27/12/2026): o ícone é o retrato dele. PNG quadrado, leve e sem metadados.
+  const icone = readFileSync(join(RAIZ, 'site/icone-gabriel.png'));
+  assert.equal(icone.toString('latin1', 1, 4), 'PNG');
+  assert.deepEqual([icone.readUInt32BE(16), icone.readUInt32BE(20)], [180, 180]);
+  assert.ok(icone.length < 80e3, `${icone.length} bytes`);
+  assert.doesNotMatch(icone.toString('latin1'), /eXIf|tEXt|iTXt|zTXt/);
   for (const arquivo of ['site/marca.svg', 'site/icone-dragoes.svg']) {
     const svg = ler(arquivo);
     assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
     assert.doesNotMatch(svg, /<script|<style|<text|<image|<foreignObject|\son[a-z]+=|href=|url\((?!#)/i, arquivo);
   }
+});
+
+test('sem laranja: nenhuma cor do estilo do site é laranja', () => {
+  // Regra do Gabriel (27/12/2026): "Eu não quero laranja." A cor do portfólio é o vinho.
+  const matiz = (hex) => {
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const [mx, mn] = [Math.max(r, g, b), Math.min(r, g, b)];
+    return { laranja: mx === r && g >= b && mx > .4 && (mx - mn) / mx > .55 && (g - b) / (mx - mn) > .12 && (g - b) / (mx - mn) < .72 };
+  };
+  for (const c of ['B8400E', 'C2440F', 'F26B2E', 'CF4B14', '7E2A08']) assert.ok(matiz(c).laranja, c);
+  for (const c of ['8A1538', 'FF8FA9', 'FFFFFF', '56298C']) assert.ok(!matiz(c).laranja, c);
+  for (const f of readdirSync(join(RAIZ, 'site'), { recursive: true }).filter((n) => /\.(css|html)$/.test(n))) {
+    const css = ler(`site/${f}`);
+    const cores = [...css.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z])/gi)].map((m) => (m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]));
+    assert.deepEqual(cores.filter((c) => matiz(c).laranja), [], f);
+  }
+  assert.match(ler('site/css/base.css'), /--acento: #8A1538/);
+  // Nas demonstrações o fundo é escuro, e uma delas já é vinho: ali o botão é claro.
+  assert.match(ler('site/css/demos.css'), /:is\(\.ficha, \.chamada\) \.principal[^}]*background: var\(--claro\)[^}]*color: var\(--texto\)/);
 });
 
 test('nas histórias do trabalho, só a da garrafa térmica tem imagem', () => {

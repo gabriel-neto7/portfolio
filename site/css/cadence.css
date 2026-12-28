@@ -17,7 +17,7 @@
 .colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--lado); }
 .colunas h2 { margin-bottom: 1.25rem; font-size: var(--t-cartao); }
 .colunas ul + h2 { margin-top: 3.5rem; }
-.colunas li { padding: .9rem 0; border-top: 2px solid #A9A69D; }
+.colunas li { padding: .9rem 0; border-top: 2px solid #B0A5A9; }
 .colunas b { display: block; font-weight: 750; }
 
 .drive { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4.5vw, 4.5rem); padding: clamp(3rem, 5vw, 5rem) var(--lado); background: var(--claro); }

@@ -11,14 +11,14 @@
 .hoje { max-width: 34em; margin: .9rem 0 1.6rem; }
 /* O ombro direito termina reto na borda do desenho: por isso o arco tem a mesma largura dele. */
 .retrato { position: relative; justify-self: end; width: min(100%, 580px, (100svh - 96px) * .684); }
-.retrato::before { content: ""; position: absolute; inset: 11% 0 0; border-radius: 999px 999px 0 0; background: #C2440F; }
+.retrato::before { content: ""; position: absolute; inset: 11% 0 0; border-radius: 999px 999px 0 0; background: var(--acento); }
 .retrato img { position: relative; width: 100%; }
 
 /* Cartões. O botão do título cobre o cartão inteiro, por cima das telas. */
 .cartao, .balao { --papel: var(--claro); --tinta: var(--texto); background: var(--papel); color: var(--tinta); border-radius: var(--r-grande); }
 .azul { --papel: #17408B; --tinta: #FFF; }
 .roxo { --papel: #56298C; --tinta: #FFF; }
-.laranja { --papel: #C2440F; --tinta: #FFF; }
+.vinho { --papel: var(--acento); --tinta: #FFF; }
 .escuro { --papel: var(--escuro); --tinta: var(--sobre-escuro); }
 .cartao { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(1.4rem, 2.2vw, 2rem); transition: translate .25s; }
 .cartao h3 button { padding: 0; border: 0; background: none; text-align: left; letter-spacing: inherit; }
@@ -68,16 +68,16 @@
 
 /* Balão */
 .balao { width: min(880px, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; border: 0; overflow: auto; overscroll-behavior: contain; transform-origin: 0 0; box-shadow: 0 40px 90px -20px #0009; }
-.balao::backdrop { background: #1D212480; backdrop-filter: blur(10px); }
+.balao::backdrop { background: #23151980; backdrop-filter: blur(10px); }
 .balao .fecha { position: sticky; z-index: 2; top: 1rem; display: grid; place-items: center; width: 48px; height: 48px; margin: 1rem 1rem -64px auto; padding: 0; border: 0; border-radius: 50%; background: var(--texto); color: #FFF; }
 .fecha svg { width: 22px; }
 .fecha:hover { background: var(--acento); }
 .balao .fecha:focus-visible { outline: 3px solid #FFF; outline-offset: 0; box-shadow: 0 0 0 6px var(--texto); }
 .balao .bt:focus-visible { outline-color: var(--tinta); }
-.balao figure { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #CFCCC4; }
+.balao figure { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #D6CED1; }
 .balao figure img { width: 100%; height: 100%; object-fit: cover; animation: camera 16s ease-out both; }
 @keyframes camera { from { transform: scale(1.01); } to { transform: scale(1.1) translate(-1.2%, -.8%); } }
-.balao figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .25rem .7rem; border-radius: 99px; background: #1D2124D9; color: #FFF; font-size: var(--t-apoio); font-weight: 600; }
+.balao figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .25rem .7rem; border-radius: 99px; background: #231519D9; color: #FFF; font-size: var(--t-apoio); font-weight: 600; }
 .texto { padding: clamp(1.3rem, 3vw, 2.2rem); }
 .texto > p { max-width: 38em; }
 .texto > p + p, .texto h3 + p { margin-top: .8rem; }
@@ -96,15 +96,15 @@
 .roxo .telas img { width: min(44%, 250px); height: max-content; border-radius: var(--r-medio) var(--r-medio) 0 0; }
 
 /* Ferramentas */
-.pessoa { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(1.2rem, 4vw, 4rem); align-items: end; padding: clamp(1.6rem, 3.4vw, 3.2rem); border-radius: var(--r-grande); background: #B8400E; color: #fff; }
+.pessoa { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(1.2rem, 4vw, 4rem); align-items: end; padding: clamp(1.6rem, 3.4vw, 3.2rem); border-radius: var(--r-grande); background: var(--acento); color: #fff; }
 .pessoa .fala { font-size: clamp(1.6rem, 3vw, 2.7rem); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .painel { padding: 1rem clamp(1.4rem, 2.8vw, 2.6rem); border-radius: var(--r-grande); background: var(--escuro); color: var(--sobre-escuro); }
 .painel > div { display: grid; grid-template-columns: 190px 1fr; gap: 2rem; align-items: baseline; padding: 2rem 0; }
 .painel > div + div { border-top: 2px solid #FFFFFF2B; }
 .painel h3 { font-size: var(--t-texto); font-weight: 650; letter-spacing: 0; }
 .painel ul { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; font-size: clamp(1.75rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.14; letter-spacing: -.04em; }
-.painel > div:nth-child(2) ul { color: #F26B2E; }
-.painel > div:nth-child(3) ul { color: #9FA3A2; font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
+.painel > div:nth-child(2) ul { color: #FF8FA9; }
+.painel > div:nth-child(3) ul { color: #ABA0A4; font-size: clamp(1.3rem, 2.4vw, 2.1rem); }
 
 /* Contato */
 .fim { margin-top: var(--vao); padding: var(--vao) var(--lado) 2.2rem; background: var(--escuro); color: var(--sobre-escuro); }
