@@ -52,15 +52,15 @@ button { cursor: pointer; }
 .perdida p { margin-top: 1.2rem; }
 @media (max-width: 760px) {
   :root { --topo: 80px; }
-  .barra { top: 12px; height: 54px; margin: 12px auto -66px; padding: 5px; gap: 0; font-size: .9375rem; }
+  .barra { top: 12px; height: 54px; margin: 12px auto -66px; padding: 5px; gap: 0; font-size: .8125rem; }
   .barra nav { gap: 0; }
   .barra a, .barra .luz { height: 44px; }
-  .barra a { padding: 0 .56rem; }
-  .barra a[hreflang] { padding: 0 .45rem; }
-  .barra .principal { padding: 0 .9rem; }
+  .barra a { padding: 0 .7rem; }
+  .barra a[hreflang] { padding: 0 .7rem; }
+  .barra .principal { margin-left: .2rem; padding: 0 1rem; }
   .barra .some, .barra .longo { display: none; }
   .barra .curto { display: inline; }
 }
-@media (max-width: 375px) { .barra { font-size: .8125rem; } .barra a { padding: 0 .42rem; } .barra a[hreflang] { padding: 0 .36rem; } .barra .principal { padding: 0 .7rem; } }
+@media (max-width: 375px) { .barra a, .barra a[hreflang] { padding: 0 .53rem; } .barra .principal { padding: 0 .85rem; } }
 @media (prefers-reduced-motion: reduce) { .barra .luz { transition: none; } }
-@media (max-width: 340px) { .barra a { padding: 0 .3rem; } .barra a[hreflang] { padding: 0 .28rem; } .barra .principal { padding: 0 .6rem; } }
+@media (max-width: 340px) { .barra { font-size: .75rem; } .barra a, .barra a[hreflang] { padding: 0 .4rem; } .barra .principal { padding: 0 .65rem; } }

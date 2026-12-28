@@ -113,6 +113,9 @@ for (const p of ['', 'cadence/', 'demos/metal/']) for (const w of [320, 360, 390
   await cmd('Page.navigate', { url: new URL(entrada + p, url).href }); await espera(450);
   ok(`cápsula em ${entrada}${p} com ${w} px`, await js(`(()=>{const b=document.querySelector('.barra').getBoundingClientRect(),l=[...document.querySelectorAll('.barra a')].map(a=>a.getBoundingClientRect()).filter(r=>r.width);return {dentro:b.left>=6&&b.right<=innerWidth-6,meio:Math.abs(b.left+b.right-document.documentElement.clientWidth)<3,links:l.length>=3&&l.every((r,i)=>r.height>=40&&r.left>=b.left&&r.right<=b.right&&(!i||r.left>=l[i-1].right-.5)),umaLinha:b.height<=64}})()`), { dentro: true, meio: true, links: true, umaLinha: true });
 }
+// Pedido do Gabriel (27/12/2026): no celular os itens do topo estavam grudados.
+await pagina(390, 844, true);
+ok('390 px: topo com respiro (20 px entre os itens, 12 até o botão)', await js(`(()=>{const v=[...document.querySelectorAll('.barra nav > a')].filter(a=>a.offsetWidth).map(a=>{const r=a.getBoundingClientRect(),p=a.classList.contains('principal')?0:parseFloat(getComputedStyle(a).paddingLeft);return [r.left+p,r.right-p]}),d=v.slice(1).map((x,i)=>x[0]-v[i][1]);return d.length===4&&d.slice(0,-1).every(x=>x>=20)&&d.at(-1)>=12})()`), true);
 for (const w of [390, 1440]) {
   await pagina(w, 844, w < 700); ok(`cápsula em ${w}: no alto da página, nada marcado`, await js(`document.querySelectorAll('.barra [aria-current]').length`), 0);
   for (const s of ['projetos', 'demos', 'experiencia', 'contato']) { await js(`document.querySelector('#${s}').scrollIntoView({behavior:'instant'})`); await espera(700); ok(`cápsula em ${w}: marca ${s} e segue no alto`, await js(`[document.querySelector('.barra [aria-current]')?.getAttribute('href'),Math.round(document.querySelector('.barra').getBoundingClientRect().top)<=20]`), ['#' + s, true]); }
