@@ -45,7 +45,7 @@
 .tela img { position: absolute; height: auto; }
 .janela { position: absolute; top: 12%; left: 0; width: 112%; aspect-ratio: 1280 / 665; overflow: hidden; border-radius: var(--r-medio); box-shadow: 0 30px 70px #0007; }
 .janela img { width: 100%; }
-.janela + img { left: -5%; bottom: 9%; width: 34%; border-radius: var(--r-medio); box-shadow: 0 20px 50px #0009; }
+.janela + img { right: 4%; bottom: 5%; width: 31%; border-radius: var(--r-medio); box-shadow: 0 20px 50px #0009; }
 .projetos .roxo.cartao { grid-template-columns: 8fr 5fr; }
 .roxo .tela { order: -1; }
 .roxo .tela img { --l: 245px; left: 50%; width: var(--l); margin-left: calc(var(--l) / -2); border: 7px solid #0B0D0E; border-radius: 36px; box-shadow: 0 0 0 2px #FFFFFF44, 0 30px 60px #0008; }

@@ -1,6 +1,7 @@
 // Defeitos achados na avaliação de 27/12/2026. Cada teste impede um deles de voltar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { ler } from './util.mjs';
 
 const OFICIOS = ['metal', 'moveis', 'vidro', 'portao', 'madeira'];
@@ -57,4 +58,21 @@ test('link para fora abre em outra aba em todas as páginas', () => {
 
 test('em inglês, o supermercado tem um nome só', () => {
   assert.doesNotMatch(ler('site/en/index.html'), /Favo Supermarket/);
+});
+
+// Site novo da Sudeste (27/12/2026): o portfólio não pode descrever o que saiu de lá.
+test('Sudeste: nada do site antigo (formulário, obras separadas por serviço, 49 testes) e a mesma conta de testes em todo lugar', () => {
+  const paginas = ['site/index.html', 'site/en/index.html', 'site/carreira/index.html', 'site/en/career/index.html', 'site/demos/metal/index.html', 'site/en/demos/metal/index.html'].map((p) => [p, ler(p)]);
+  for (const [p, h] of paginas) assert.doesNotMatch(h, /separad[ao]s? por serviço|Separei as obras|sorted (by|the jobs)|O formulário (escreve|monta)|The form writes|49&nbsp;/, p);
+  // Só no trecho da Sudeste: o Cadence tem a conta dele.
+  const conta = (p, ini, fim) => ler(p).split(ini)[1].split(fim)[0].match(/(?:mais de|more than) (\d+)&nbsp;(?:automated )?test(?:es|s)\b/)?.[1];
+  const contas = [...paginas.slice(0, 2).map(([p]) => conta(p, 'id="sudeste"', '</dialog>')), ...paginas.slice(2, 4).map(([p]) => conta(p, 'id="site"', '</section>'))];
+  assert.deepEqual(contas, ['60', '60', '60', '60']);
+});
+
+test('Sudeste: as telas declaram o tamanho certo, para a página não pular', () => {
+  const tamanho = (f) => { const b = readFileSync(new URL(`../site/img/${f}`, import.meta.url)); return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff].join('x'); };
+  for (const p of ['site/index.html', 'site/en/index.html', 'site/carreira/index.html', 'site/en/career/index.html', 'site/demos/metal/index.html', 'site/en/demos/metal/index.html']) {
+    for (const [, f, w, h] of ler(p).matchAll(/src="\/img\/(sudeste-[\w-]+\.webp)" width="(\d+)" height="(\d+)"/g)) assert.equal(`${w}x${h}`, tamanho(f), `${p}: ${f}`);
+  }
 });
