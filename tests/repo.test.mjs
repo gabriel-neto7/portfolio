@@ -77,11 +77,12 @@ test('currículo do site: dev na frente, conta de testes atual e sem "feito com 
     const texto = r.stdout.replace(/\s+/g, ' ');
     assert.doesNotMatch(texto, /feito com Claude Code|built with Claude Code|conduzido por mim|led by me|\b(49|51) (testes|automated)/i, f);
     assert.equal(texto.match(/mais de 60 testes|more than 60 automated tests/gi)?.length, 2, f);
-    // Dev vem primeiro, com atendimento, suporte e treinamento como prova logo depois, e fica claro que o código é com IA.
+    // Dev vem primeiro, com atendimento, suporte e treinamento como prova logo depois, e a IA aparece como auxílio, nas palavras do Gabriel.
     const sobre = texto.split(/SOBRE|ABOUT/)[1].split(/PROJETOS|PROJECTS/)[0];
     assert.match(sobre, /vaga de desenvolvedor júnior|junior developer job/, f);
     assert.match(sobre, /25 (?:a|to) 40/, f);
-    assert.match(sobre, /com IA escrevendo o código|with AI writing the code/, f);
+    assert.match(sobre, /com auxílio de ferramentas de IA|with the help of AI tools/, f);
+    assert.doesNotMatch(texto, /IA escrevendo o código|AI writing the code|Throttle/i, f);
     assert.ok(texto.search(/PROJETOS|PROJECTS/) < texto.search(/EXPERIÊNCIA|EXPERIENCE/), f);
   }
 });
