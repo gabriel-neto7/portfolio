@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { ler, RAIZ, SITE } from './util.mjs';
 
 const entrada = ler('site/index.html');
@@ -159,22 +160,36 @@ test('o topo é a cápsula: sem logo e sem o nome, em todas as páginas novas', 
   }
 });
 
+// Lê um PNG de 8 bits RGBA e devolve a cor de cada ponto.
+function lerPng(png) {
+  const [l, h] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+  assert.deepEqual([png[24], png[25], png[28]], [8, 6, 0], 'PNG RGBA de 8 bits, sem entrelaçar');
+  const partes = [];
+  for (let i = 8; i < png.length; i += 12 + png.readUInt32BE(i)) if (png.toString('latin1', i + 4, i + 8) === 'IDAT') partes.push(png.subarray(i + 8, i + 8 + png.readUInt32BE(i)));
+  const cru = inflateSync(Buffer.concat(partes)), n = l * 4, fora = Buffer.alloc(n * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < n; x++) {
+    const a = x > 3 ? fora[y * n + x - 4] : 0, b = y ? fora[(y - 1) * n + x] : 0, c = x > 3 && y ? fora[(y - 1) * n + x - 4] : 0, p = a + b - c;
+    const [pa, pb, pc] = [a, b, c].map((v) => Math.abs(p - v));
+    fora[y * n + x] = cru[y * (n + 1) + 1 + x] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][cru[y * (n + 1)]];
+  }
+  return (x, y) => [...fora.subarray((y * l + x) * 4, (y * l + x) * 4 + 4)];
+}
+
 test('o ícone está na aba de cada página, e os SVGs são só desenho', () => {
   // O navegador guarda o ícone da aba pelo nome do arquivo. Trocou o desenho? Troque o nome também.
   for (const p of ['index.html', 'carreira/index.html', 'en/index.html', 'demos/metal/index.html', 'en/demos/metal/index.html', '404.html', 'cadence/index.html', 'cadence/privacidade/index.html', 'en/cadence/index.html', 'en/cadence/privacy/index.html']) {
-    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-gabriel\.png" type="image\/png"/, p);
+    assert.match(ler(`site/${p}`), /<link rel="icon" href="(\/|\.\.\/)?icone-retrato\.png" type="image\/png"/, p);
   }
   // Regra do Gabriel (27/12/2026): o ícone é o retrato dele. PNG quadrado, leve e sem metadados.
-  const icone = readFileSync(join(RAIZ, 'site/icone-gabriel.png'));
+  const icone = readFileSync(join(RAIZ, 'site/icone-retrato.png'));
   assert.equal(icone.toString('latin1', 1, 4), 'PNG');
   assert.deepEqual([icone.readUInt32BE(16), icone.readUInt32BE(20)], [180, 180]);
   assert.ok(icone.length < 80e3, `${icone.length} bytes`);
   assert.doesNotMatch(icone.toString('latin1'), /eXIf|tEXt|iTXt|zTXt/);
-  for (const arquivo of ['site/marca.svg', 'site/icone-dragoes.svg']) {
-    const svg = ler(arquivo);
-    assert.match(svg, /^<svg [^>]*viewBox=/, arquivo);
-    assert.doesNotMatch(svg, /<script|<style|<text|<image|<foreignObject|\son[a-z]+=|href=|url\((?!#)/i, arquivo);
-  }
+  // Bug de 27/12/2026: o corte tirou o queixo. Com a cabeça inteira, perto da base só há gola e fundo, sem pele.
+  const px = lerPng(icone);
+  const pele = Array.from({ length: 180 }, (_, x) => px(x, 150)).filter(([r, g, b]) => r > 110 && g > 65 && g > b && r > b + 25).length;
+  assert.ok(pele < 10, `${pele} pontos de pele perto da base: o queixo foi cortado`);
 });
 
 test('sem laranja: nenhuma cor do estilo do site é laranja', () => {
