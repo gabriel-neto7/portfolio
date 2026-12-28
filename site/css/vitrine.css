@@ -10,7 +10,7 @@
   --claro: #D6D4CE;
   --palavra: #DDDBD4;
   --texto: #1D2023;
-  --acento: #B8410F;
+  --acento: #8A1538;
   --margem: clamp(1.1rem, 3vw, 2.75rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
